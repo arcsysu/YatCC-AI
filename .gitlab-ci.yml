@@ -25,6 +25,7 @@ generate:
         echo "External deployment trigger succeeded."
       else
         echo "Error: external deployment trigger failed or timed out;"
+        exit 1
       fi
 
 
