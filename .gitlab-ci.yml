@@ -1,23 +1,30 @@
-default:
-  image: node:22
+workflow:
+  name: yatcc-ai-new-deploy
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
+    - when: never
 
-deploy_preview:
-  stage: deploy
-  except:
-    - main
-  script:
-    - npm install --global vercel
-    - vercel pull --yes --environment=preview --token=$VERCEL_TOKEN
-    - vercel build --token=$VERCEL_TOKEN
-    - vercel deploy --prebuilt  --token=$VERCEL_TOKEN
+stages:
+  - generate
 
-deploy_production:
-  stage: deploy
-  only:
-    - main
+generate:
+  stage: generate
+  allow_failure: true
+  image: harbor.arcsysu.cn/docker/curlimages/curl:latest
   script:
-    - npm install --global vercel
-    - vercel pull --yes --environment=production --token=$VERCEL_TOKEN
-    - vercel build --prod --token=$VERCEL_TOKEN
-    - vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN
+    - |
+      set -eu
+      if curl --fail --show-error --silent \
+        --connect-timeout 10 \
+        --max-time 30 \
+        --retry 2 \
+        --retry-delay 3 \
+        -X POST https://portal.m.arcsysu.cn/trigger/yatcc-ai-new \
+        -H "X-API-KEY: $YATCC_AI_NEW_TRIGGER_KEY" \
+        -H "Content-Type: application/json"; then
+        echo "External deployment trigger succeeded."
+      else
+        echo "Error: external deployment trigger failed or timed out;"
+      fi
+
 
