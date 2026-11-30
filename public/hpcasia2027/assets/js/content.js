@@ -118,6 +118,10 @@ window.YatccTutorialContent = {
       "en": "Get the materials",
       "zh": "获取材料"
     },
+    "hero.try_now": {
+      "en": "Try now",
+      "zh": "即刻试用"
+    },
     "hero.bring_your_browser_no_personal_gpu": {
       "en": "Bring your browser. No personal GPU required.",
       "zh": "携带笔记本和浏览器即可，无需自备 GPU"
