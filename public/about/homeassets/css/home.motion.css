@@ -1,0 +1,230 @@
+/*
+ * YatCC 轻量视觉动效
+ * ------------------------------------------------------------
+ * 只移动插画、浮签和图片光泽，正文始终完整显示
+ * .is-in-view 由 home.js 管理；离开视口或页面隐藏时暂停
+ * 使用 translate / transform / opacity，不引入动画库或帧循环
+ */
+
+/* 01. 参数：调整这里即可统一控制幅度与节奏 */
+:root {
+  --motion-hero-rise: -6px;
+  --motion-chip-rise: -4px;
+  --motion-image-drift: 0.55%;
+  --motion-hero-duration: 12s;
+  --motion-chip-duration: 9s;
+  --motion-image-duration: 14s;
+}
+
+/* 02. 首屏：主图缓慢浮动，三个技术浮签以不同相位呼应 */
+.hero-image {
+  animation: workspace-float var(--motion-hero-duration) ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.hero-chip {
+  animation: capability-float var(--motion-chip-duration) ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.hero-chip::after {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid #a0f1cf;
+  border-radius: inherit;
+  opacity: 0.08;
+  content: "";
+  pointer-events: none;
+  animation: capability-glow var(--motion-chip-duration) ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.chip-compute,
+.chip-compute::after {
+  animation-delay: -0.8s;
+}
+
+.chip-intelligence,
+.chip-intelligence::after {
+  animation-delay: -3.6s;
+}
+
+.chip-data,
+.chip-data::after {
+  animation-delay: -6.1s;
+}
+
+/* 03. 案例插画：图片仅微幅平移，轻光带短暂掠过后保持较长静止间隔 */
+.workspace-card {
+  --motion-image-phase: 0s;
+  --motion-sheen-phase: 0s;
+}
+
+.code-card {
+  --motion-image-phase: -3s;
+  --motion-sheen-phase: -3s;
+}
+
+.hpc-card {
+  --motion-image-phase: -7s;
+  --motion-sheen-phase: -6s;
+}
+
+.embodied-card {
+  --motion-image-phase: -10s;
+  --motion-sheen-phase: -9s;
+}
+
+.workspace-card .workspace-image img {
+  /* 预留少量裁切余量，平移时图片边缘不会露出底色 */
+  transform: scale(1.035);
+  animation: illustration-drift var(--motion-image-duration) ease-in-out infinite;
+  animation-delay: var(--motion-image-phase);
+  animation-play-state: paused;
+}
+
+.teaching-card .workspace-image img {
+  transform: scale(1.045);
+}
+
+.workspace-image::before {
+  position: absolute;
+  z-index: 1;
+  inset: -12% auto -12% -72%;
+  width: 64%;
+  background: linear-gradient(110deg, transparent 26%, #e7fff522 50%, transparent 74%);
+  opacity: 0;
+  content: "";
+  pointer-events: none;
+  animation: illustration-sheen 12s ease-in-out infinite;
+  animation-delay: var(--motion-sheen-phase);
+  animation-play-state: paused;
+}
+
+.workspace-category {
+  z-index: 2;
+}
+
+.workspace-card:focus-within {
+  transform: translateY(-4px);
+}
+
+.workspace-card:hover .workspace-image img,
+.workspace-card:focus-within .workspace-image img {
+  transform: scale(1.055);
+}
+
+.teaching-card:hover .workspace-image img,
+.teaching-card:focus-within .workspace-image img {
+  transform: scale(1.065);
+}
+
+/* 04. 可见性控制：无脚本时保留静态视觉，滚动到画面内才播放 */
+.hero-visual.is-in-view .hero-image,
+.hero-visual.is-in-view .hero-chip,
+.hero-visual.is-in-view .hero-chip::after,
+.workspace-card.is-in-view .workspace-image img,
+.workspace-card.is-in-view .workspace-image::before {
+  animation-play-state: running;
+}
+
+html.motion-paused .hero-image,
+html.motion-paused .hero-chip,
+html.motion-paused .hero-chip::after,
+html.motion-paused .workspace-image img,
+html.motion-paused .workspace-image::before {
+  animation-play-state: paused !important;
+}
+
+@keyframes workspace-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 var(--motion-hero-rise);
+  }
+}
+
+@keyframes capability-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 var(--motion-chip-rise);
+  }
+}
+
+@keyframes capability-glow {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.34;
+  }
+}
+
+@keyframes illustration-drift {
+  0%,
+  100% {
+    translate: calc(-1 * var(--motion-image-drift)) 0;
+  }
+  50% {
+    translate: var(--motion-image-drift) 0;
+  }
+}
+
+@keyframes illustration-sheen {
+  0%,
+  74% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.5;
+  }
+  95%,
+  100% {
+    transform: translateX(280%);
+    opacity: 0;
+  }
+}
+
+/* 05. 窄屏降低运动幅度；减少动态效果时禁用所有新增动画和位移 */
+@media (max-width: 700px) {
+  :root {
+    --motion-hero-rise: -3px;
+    --motion-chip-rise: -2px;
+    --motion-image-drift: 0.3%;
+    --motion-hero-duration: 15s;
+    --motion-image-duration: 17s;
+  }
+
+  .workspace-image::before {
+    animation-duration: 16s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image,
+  .hero-chip,
+  .hero-chip::after,
+  .workspace-card .workspace-image img,
+  .workspace-image::before {
+    animation: none !important;
+    translate: none;
+  }
+
+  .workspace-image::before {
+    opacity: 0;
+  }
+
+  .workspace-card:focus-within,
+  .workspace-card:hover .workspace-image img,
+  .workspace-card:focus-within .workspace-image img,
+  .teaching-card .workspace-image img {
+    transform: none;
+  }
+}

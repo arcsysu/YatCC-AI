@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08251e" />
+    <!-- 先恢复主题偏好，再加载样式，减少暗色模式首屏闪烁 -->
+    <script src="./homeassets/js/theme-init.js"></script>
+    <meta
+      name="description"
+      content="YatCC，面向教学、科研与工程的智能工作平台，以 OL Lab、AI Hub 和 DT Fab 连接算力、智能与数据，将模型、Agent 和工具组织到具体工作空间"
+      data-en-content="YatCC is an intelligent workspace platform for teaching, research, and engineering, connecting compute, intelligence, and data through OL Lab, AI Hub, and DT Fab to bring models, agents, and tools into task-focused workspaces"
+    />
+    <title data-en="YatCC · Intelligence, put to work">YatCC · 让智能真正工作</title>
+    <!-- 所有新增资源统一置于 homeassets，避免与现有官网及场景资源目录冲突。 -->
+    <link rel="icon" type="image/png" href="./homeassets/images/brand.png" />
+    <link rel="stylesheet" href="./homeassets/css/home.css" />
+    <link rel="stylesheet" href="./homeassets/css/home.theme.css" />
+    <link rel="stylesheet" href="./homeassets/css/home.motion.css" />
+    <script src="./homeassets/js/home.js" defer></script>
+    <!-- 双语维护：中文写在元素正文，英文写在 data-en；图片和无障碍属性使用 data-en-alt / data-en-aria-label / data-en-content -->
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-en="Skip to main content">跳转到主要内容</a>
+
+    <!-- 通用图标：图形由SVG定义，使用currentColor随组件配色，无外部图标依赖。 -->
+    <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="icon-compute" viewbox="0 0 24 24">
+          <rect x="5" y="5" width="14" height="14" rx="3"></rect>
+          <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+          <path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"></path>
+        </symbol>
+        <symbol id="icon-intelligence" viewbox="0 0 24 24">
+          <path d="m12 2 2.8 6.6L22 12l-7.2 3.4L12 22l-2.8-6.6L2 12l7.2-3.4Z"></path>
+          <path d="m12 8 1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2Z"></path>
+        </symbol>
+        <symbol id="icon-data" viewbox="0 0 24 24">
+          <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+          <path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"></path>
+        </symbol>
+        <symbol id="icon-workspace" viewbox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <path d="M3 8h18M9 8v13M6 5.5h.01M9 5.5h.01"></path>
+        </symbol>
+        <symbol id="icon-book" viewbox="0 0 24 24">
+          <path d="M12 5v16M3 3c4 0 6 0 9 2 3-2 5-2 9-2v16c-4 0-6 0-9 2-3-2-5-2-9-2Z"></path>
+        </symbol>
+        <symbol id="icon-check" viewbox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol>
+        <symbol id="icon-code" viewbox="0 0 24 24">
+          <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-15-2 20"></path>
+        </symbol>
+        <symbol id="icon-layers" viewbox="0 0 24 24">
+          <path d="m3 7 9-4 9 4-9 4Zm0 5 9 4 9-4M3 17l9 4 9-4"></path>
+        </symbol>
+        <symbol id="icon-menu" viewbox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          ></path>
+        </symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24">
+          <path d="M20.8 14.4A9 9 0 0 1 9.6 3.2a9 9 0 1 0 11.2 11.2Z"></path>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- 01. 全局导航：平台入口、页内锚点与本页语言切换 -->
+    <header class="site-header" id="site-header">
+      <div class="nav wrap">
+        <a class="brand" href="#top" aria-label="YatCC 首页" data-en-aria-label="YatCC home">
+          <img src="./homeassets/images/brand.png" width="38" height="38" alt="" />
+          <span>YatCC</span><span class="brand-divider"></span><small></small>
+        </a>
+        <nav
+          class="nav-links"
+          id="primary-nav"
+          aria-label="主导航"
+          data-en-aria-label="Main navigation"
+        >
+          <a href="#workspaces" data-en="Workspaces">示范场景</a>
+          <a href="#foundation" data-en="Foundations">技术底座</a>
+          <a href="#research" data-en="Research">研究与实践</a>
+          <a href="#news" data-en="News">最新动态</a>
+        </nav>
+        <div class="nav-actions">
+          <!-- 原生开关：选中表示暗色，太阳与月亮提示两种外观 -->
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="暗色模式"
+            title="切换为暗色模式"
+          >
+            <svg class="icon theme-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+            <svg class="icon theme-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+          </button>
+          <button
+            class="language-link"
+            type="button"
+            data-language-toggle=""
+            lang="en"
+            aria-label="切换为英文"
+            id="language-toggle"
+          >
+            EN
+          </button>
+          <a
+            class="button button-header"
+            href="https://ol.yatcc.arcsysu.cn/"
+            target="_blank"
+            rel="noopener"
+            data-en="Open platform"
+            >进入平台</a
+          >
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="打开导航菜单"
+            data-en-aria-label="Open navigation menu"
+          >
+            <svg class="icon"><use href="#icon-menu"></use></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- 02. 首屏：先说用户价值，再说明算力、智能、数据如何支撑；配图为品牌概念示意。 -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow on-dark">AI-NATIVE COMPUTING WORKSPACES</p>
+            <h1 id="hero-title">
+              <span class="i18n-text" data-en="Intelligence,">让智能，</span><br /><em
+                data-en="put to work"
+                >真正工作</em
+              >
+            </h1>
+            <p
+              class="hero-position"
+              data-en="Intelligent workspaces for teaching, research, and engineering"
+            >
+              面向教学、科研与工程的智能工作平台
+            </p>
+            <p class="hero-description">
+              <span class="i18n-text" data-en="Unify compute, intelligence, and data"
+                >以统一工作空间汇聚算力、智能与数据，</span
+              ><br /><span class="i18n-text" data-en="Bring models, agents, and tools together"
+                >驱动模型、智能体与工具协同，</span
+              ><br /><span
+                class="i18n-text"
+                data-en="Advance exploration and put innovation into practice"
+                >让探索持续深入，让创新付诸行动</span
+              >
+            </p>
+            <div class="hero-actions">
+              <a
+                class="button button-mint"
+                href="https://ol.yatcc.arcsysu.cn/"
+                target="_blank"
+                rel="noopener"
+                ><svg class="icon"><use href="#icon-workspace"></use></svg
+                ><span class="i18n-text" data-en="Open a workspace">进入工作空间</span></a
+              >
+              <a class="button button-ghost" href="#workspaces" data-en="Explore workspaces"
+                >探索示范场景</a
+              >
+            </div>
+            <p class="hero-tagline">
+              <span class="i18n-text" data-en="Tokens make intelligence accessible; "
+                >Token 让智能可调用，</span
+              ><strong data-en="workspaces move work forward">Workspace 让工作可推进</strong>
+            </p>
+          </div>
+          <div class="hero-visual">
+            <img
+              class="hero-image"
+              src="./homeassets/images/workspace.webp"
+              width="1440"
+              height="960"
+              alt="YatCC 智能工作空间概念图：计算工作台连接科学仿真、代码流程和机器人实验"
+              fetchpriority="high"
+              data-en-alt="YatCC workspace concept: a computing workbench connects scientific simulation, coding workflows, and robotics experiments"
+            />
+            <div class="hero-chip chip-compute">
+              <svg class="icon"><use href="#icon-compute"></use></svg>
+              <div>
+                <strong>OL Lab</strong><span data-en="Compute and runtime">算力与运行环境</span>
+              </div>
+            </div>
+            <div class="hero-chip chip-intelligence">
+              <svg class="icon"><use href="#icon-intelligence"></use></svg>
+              <div>
+                <strong>AI Hub</strong><span data-en="Models and AI services">模型与智能服务</span>
+              </div>
+            </div>
+            <div class="hero-chip chip-data">
+              <svg class="icon"><use href="#icon-data"></use></svg>
+              <div>
+                <strong>DT Fab</strong><span data-en="Data and artifacts">数据与工作产物</span>
+              </div>
+            </div>
+            <p class="visual-caption">UNIFIED WORKSPACE · CONNECTED CAPABILITIES</p>
+          </div>
+        </div>
+        <div class="wrap hero-bottom">
+          <span data-en="Sun Yat-sen University · SYSU">中山大学 · SYSU</span>
+          <div class="hero-keywords">
+            <span data-en="Ready-to-use environments">环境即开</span
+            ><span data-en="Connected intelligence">智能接入</span
+            ><span data-en="Data in context">数据随行</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. 平台规模：沿用官网公开统计，编辑时请同步核对统计口径与来源。 -->
+      <section
+        class="metrics-section"
+        aria-label="平台公开数据"
+        data-en-aria-label="Public platform figures"
+      >
+        <div class="wrap metrics">
+          <div class="metric-intro">
+            <span class="eyebrow">BUILT IN PRACTICE</span>
+            <p>
+              <span class="i18n-text" data-en="Built through use,">从真实使用中</span><br /><strong
+                data-en="growing through practice"
+                >持续生长</strong
+              >
+            </p>
+            <a
+              href="https://yatcc-ai.com/zh/"
+              target="_blank"
+              rel="noopener"
+              data-en="Public platform figures"
+              >平台公开数据</a
+            >
+          </div>
+          <dl class="metric">
+            <dt data-en="Registered users">注册用户</dt>
+            <dd>700<span>+</span></dd>
+          </dl>
+          <dl class="metric">
+            <dt data-en="Tokens served">累计 Token 调用量</dt>
+            <dd><data value="50000000000" data-en="50">500</data><span data-en="B+">亿+</span></dd>
+          </dl>
+          <dl class="metric">
+            <dt data-en="Container image instances">容器镜像实例</dt>
+            <dd>900<span>+</span></dd>
+          </dl>
+          <dl class="metric">
+            <dt data-en="Workspace types">示范工作空间</dt>
+            <dd>4<span data-en="">类</span></dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 04. 四个示范场景：一张卡片对应一种任务、一类成果和一个真实入口。 -->
+      <section
+        class="workspace-section section-space"
+        id="workspaces"
+        aria-labelledby="workspaces-title"
+      >
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">EXPLORE THE WORKSPACES</p>
+              <h2 id="workspaces-title">
+                <span class="i18n-text" data-en="Put capabilities">把能力，</span
+                ><br class="desktop-break" /><span class="i18n-text" data-en="to work"
+                  >放进具体任务</span
+                >
+              </h2>
+            </div>
+            <div class="section-intro">
+              <p
+                data-en="Explore how YatCC brings together teaching, code generation, scientific computing, and embodied AI workflows"
+              >
+                从教学实践、代码生成到科学计算与具身研究，探索 YatCC 如何组织具体任务
+              </p>
+              <a
+                class="text-link"
+                href="https://yatcc-ai.com/cases/"
+                target="_blank"
+                rel="noopener"
+                data-en="Browse all workspaces"
+                >浏览全部示范</a
+              >
+            </div>
+          </div>
+          <div class="workspace-grid">
+            <article class="workspace-card teaching-card">
+              <div class="workspace-image">
+                <img
+                  src="./homeassets/images/teaching.webp"
+                  width="1000"
+                  height="500"
+                  alt="编译教学中的语法结构与实践任务示意"
+                  loading="lazy"
+                  data-en-alt="Syntax structures and practical tasks in compiler education"
+                /><span class="workspace-category" data-en="Teaching and practice">教学实践</span>
+              </div>
+              <div class="workspace-body">
+                <p class="workspace-name">Teaching Workspace</p>
+                <h3>
+                  <span class="i18n-text" data-en="From coursework">从课程任务，</span><br /><span
+                    class="i18n-text"
+                    data-en="to working systems"
+                    >到系统作品</span
+                  >
+                </h3>
+                <p
+                  class="workspace-description"
+                  data-en="Bring together lab guides, starter code, development environments, and assessment so students can focus on design, implementation, and validation"
+                >
+                  连接实验指引、框架源码、开发环境与评测，让学生专注设计、实现和验证
+                </p>
+                <p class="workspace-outcome">
+                  <span data-en="Example task">典型任务</span
+                  ><span class="i18n-text" data-en="Compiler construction">编译器构造实践</span>
+                </p>
+                <a
+                  class="workspace-link"
+                  href="https://yatcc-ai.com/cases/teaching/"
+                  target="_blank"
+                  rel="noopener"
+                  ><span class="i18n-text" data-en="Explore teaching">探索教学工作空间</span
+                  ><svg class="icon"><use href="#icon-book"></use></svg
+                ></a>
+              </div>
+            </article>
+            <article class="workspace-card code-card">
+              <div class="workspace-image">
+                <img
+                  src="./homeassets/images/codegen.webp"
+                  width="900"
+                  height="490"
+                  alt="GPU 芯片与矩阵计算单元示意"
+                  loading="lazy"
+                  data-en-alt="Illustration of a GPU chip and matrix compute units"
+                /><span class="workspace-category" data-en="Agentic code generation"
+                  >智能代码生成</span
+                >
+              </div>
+              <div class="workspace-body">
+                <p class="workspace-name">Agentic Code Workspace</p>
+                <h3>
+                  <span class="i18n-text" data-en="From generated code">从生成代码，</span
+                  ><br /><span class="i18n-text" data-en="to validation and refinement"
+                    >到验证与迭代</span
+                  >
+                </h3>
+                <p
+                  class="workspace-description"
+                  data-en="Bring reference implementations, candidate kernels, and diagnostic feedback into one task to explore optimization through compilers and agents"
+                >
+                  将参考实现、候选内核与诊断反馈放入同一任务，探索编译和 Agent 协同优化
+                </p>
+                <p class="workspace-outcome">
+                  <span data-en="Example task">典型任务</span
+                  ><span class="i18n-text" data-en="Tensor Core kernel generation"
+                    >Tensor Core 内核生成</span
+                  >
+                </p>
+                <a
+                  class="workspace-link"
+                  href="https://yatcc-ai.com/cases/codegen/"
+                  target="_blank"
+                  rel="noopener"
+                  ><span class="i18n-text" data-en="Explore code generation">探索代码工作空间</span
+                  ><svg class="icon"><use href="#icon-code"></use></svg
+                ></a>
+              </div>
+            </article>
+            <article class="workspace-card hpc-card">
+              <div class="workspace-image">
+                <img
+                  src="./homeassets/images/hpc.webp"
+                  width="900"
+                  height="490"
+                  alt="球体绕流科学计算的流线可视化示意"
+                  loading="lazy"
+                  data-en-alt="Streamline visualization of flow around a sphere"
+                /><span class="workspace-category" data-en="Scientific computing">科学计算</span>
+              </div>
+              <div class="workspace-body">
+                <p class="workspace-name">HPC Workspace</p>
+                <h3>
+                  <span class="i18n-text" data-en="From scientific questions">从科学问题，</span
+                  ><br /><span class="i18n-text" data-en="to reproducible experiments"
+                    >到可复现实验</span
+                  >
+                </h3>
+                <p
+                  class="workspace-description"
+                  data-en="Organize research around parameters, simulation jobs, and result checks, preserving the evidence behind each computation"
+                >
+                  围绕参数、模拟作业与结果核验组织科研流程，让每次计算保留依据
+                </p>
+                <p class="workspace-outcome">
+                  <span data-en="Example task">典型任务</span
+                  ><span class="i18n-text" data-en="Flow around a sphere with VirtualFluids"
+                    >VirtualFluids 球体绕流</span
+                  >
+                </p>
+                <a
+                  class="workspace-link"
+                  href="https://yatcc-ai.com/cases/hpc/"
+                  target="_blank"
+                  rel="noopener"
+                  ><span class="i18n-text" data-en="Explore scientific computing"
+                    >探索科学工作空间</span
+                  ><svg class="icon"><use href="#icon-layers"></use></svg
+                ></a>
+              </div>
+            </article>
+            <article class="workspace-card embodied-card">
+              <div class="workspace-image">
+                <img
+                  src="./homeassets/images/embodied.webp"
+                  width="900"
+                  height="490"
+                  alt="Microduck 机器人与具身智能实验示意"
+                  loading="lazy"
+                  data-en-alt="Illustration of Microduck robots and embodied AI experiments"
+                /><span class="workspace-category" data-en="Embodied AI">具身智能</span>
+              </div>
+              <div class="workspace-body">
+                <p class="workspace-name">Embodied Workspace</p>
+                <h3>
+                  <span class="i18n-text" data-en="From interaction">从交互体验，</span><br /><span
+                    class="i18n-text"
+                    data-en="to policy experiments"
+                    >到策略实验</span
+                  >
+                </h3>
+                <p
+                  class="workspace-description"
+                  data-en="Connect simulation, training configurations, and policy evaluation to support comparable robotics experiments"
+                >
+                  连接仿真体验、训练配置与策略评测，为机器人研究建立可比较的实验过程
+                </p>
+                <p class="workspace-outcome">
+                  <span data-en="Example task">典型任务</span
+                  ><span class="i18n-text" data-en="Microduck motion policies"
+                    >Microduck 运动策略</span
+                  >
+                </p>
+                <a
+                  class="workspace-link"
+                  href="https://yatcc-ai.com/cases/embodied/"
+                  target="_blank"
+                  rel="noopener"
+                  ><span class="i18n-text" data-en="Explore embodied AI">探索具身工作空间</span
+                  ><svg class="icon"><use href="#icon-workspace"></use></svg
+                ></a>
+              </div>
+            </article>
+          </div>
+          <p
+            class="section-note"
+            data-en="These workspaces showcase teaching and research scenarios; see each page for its available features and demo scope"
+          >
+            以上为教学与研究示范入口，具体功能与交互演示范围请见各场景页面
+          </p>
+        </div>
+      </section>
+
+      <!-- 05. 技术体系：Workspace是工作入口；三张卡片分别解释算力、智能、数据职责。 -->
+      <section
+        class="foundation-section section-space"
+        id="foundation"
+        aria-labelledby="foundation-title"
+      >
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">COMPUTE · MODEL · DATA</p>
+              <h2 id="foundation-title">
+                <span class="i18n-text" data-en="One workspace,">一个工作空间，</span><br /><span
+                  class="i18n-text"
+                  data-en="three foundations"
+                  >三类技术支撑</span
+                >
+              </h2>
+            </div>
+            <p
+              class="section-intro"
+              data-en="OL Lab provides compute and runtime environments, AI Hub connects models and AI services, and DT Fab organizes data and artifacts"
+            >
+              OL Lab 提供算力与运行环境，AI Hub 连接模型与智能服务，DT Fab 组织数据与工作产物
+            </p>
+          </div>
+          <div class="workspace-hub">
+            <div class="hub-title">
+              <span class="hub-icon"
+                ><svg class="icon"><use href="#icon-workspace"></use></svg
+              ></span>
+              <div>
+                <strong>YatCC Workspace</strong
+                ><span data-en="You focus on the task; the platform connects the capabilities"
+                  >用户面向任务，平台连接能力</span
+                >
+              </div>
+            </div>
+            <div class="hub-capabilities">
+              <span data-en="Agent collaboration">Agent 协作</span
+              ><span data-en="Tool use">工具调用</span
+              ><span data-en="Task context">任务上下文</span>
+            </div>
+          </div>
+          <div class="foundation-connectors" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="foundation-grid">
+            <article class="foundation-card compute-card">
+              <div class="foundation-top">
+                <span class="foundation-icon"
+                  ><svg class="icon"><use href="#icon-compute"></use></svg></span
+                ><span class="foundation-label" data-en="COMPUTE">COMPUTE / 算力</span>
+              </div>
+              <h3>OL Lab</h3>
+              <p class="foundation-value" data-en="Run your tasks">让任务跑起来</p>
+              <p
+                class="foundation-description"
+                data-en="Ready-to-use toolchains, containers, and compute resources reduce setup effort and connect development, testing, and execution"
+              >
+                预置工具链、容器环境与计算资源，减少准备和配置成本，衔接开发、测试与运行
+              </p>
+              <ul class="feature-list">
+                <li data-en="Prebuilt images and toolchains">预置镜像与开发工具链</li>
+                <li data-en="Cloud development and lab environments">云端开发和实验环境</li>
+                <li data-en="Compute tasks and runtime resources">计算任务与运行资源</li>
+              </ul>
+              <a
+                class="foundation-link"
+                href="https://ol.yatcc.arcsysu.cn/"
+                target="_blank"
+                rel="noopener"
+                data-en="Open OL Lab"
+                >进入 OL Lab</a
+              >
+            </article>
+            <article class="foundation-card intelligence-card">
+              <div class="foundation-top">
+                <span class="foundation-icon"
+                  ><svg class="icon"><use href="#icon-intelligence"></use></svg></span
+                ><span class="foundation-label" data-en="MODEL">MODEL / 模型</span>
+              </div>
+              <h3>AI Hub</h3>
+              <p class="foundation-value" data-en="Put intelligence to use">让智能用起来</p>
+              <p
+                class="foundation-description"
+                data-en="Access multiple models through a unified interface, with managed and observable model and token services for agents and applications"
+              >
+                用统一接口连接多种模型，为 Agent 与应用提供可管理、可观测的模型与 Token 服务
+              </p>
+              <ul class="feature-list">
+                <li data-en="Unified model access">统一模型接口与灵活接入</li>
+                <li data-en="Project keys and access control">项目密钥和访问控制</li>
+                <li data-en="Token usage and cost visibility">Token 用量与成本观测</li>
+              </ul>
+              <a
+                class="foundation-link"
+                href="https://token.aihub.arcsysu.cn/"
+                target="_blank"
+                rel="noopener"
+                data-en="Open AI Hub"
+                >访问 AI Hub</a
+              >
+            </article>
+            <article class="foundation-card data-card">
+              <div class="foundation-top">
+                <span class="foundation-icon"
+                  ><svg class="icon"><use href="#icon-data"></use></svg></span
+                ><span class="foundation-label" data-en="DATA">DATA / 数据</span>
+              </div>
+              <h3>DT Fab</h3>
+              <p class="foundation-value" data-en="Preserve results for reuse">让成果沉淀下来</p>
+              <p
+                class="foundation-description"
+                data-en="Organize inputs, experiment records, and artifacts by project, keeping the context needed for further analysis and iteration"
+              >
+                围绕项目组织输入资料、实验记录与工作产物，让后续分析和迭代保留完整上下文
+              </p>
+              <ul class="feature-list">
+                <li data-en="Data access and project organization">数据接入与项目化组织</li>
+                <li data-en="Linked inputs, configurations, and logs">关联输入、配置和日志</li>
+                <li data-en="Artifact archiving and reuse">实验产物归档与复用</li>
+              </ul>
+              <a class="foundation-link" href="#workspaces" data-en="Explore workspaces"
+                >查看应用场景</a
+              >
+            </article>
+          </div>
+
+          <!-- 底座协同：保留一句整体关系说明，具体任务在上方场景入口展开 -->
+          <p
+            class="foundation-summary"
+            data-en="A unified workspace connects models, tools, and data to support task execution and reuse of results"
+          >
+            由 Workspace 统一组织模型、工具与数据，支撑任务执行与成果复用
+          </p>
+        </div>
+      </section>
+
+      <!-- 06. 研究与实践：保留原页面的实践认可，移除未提供图片的占位框。 -->
+      <section
+        class="research-section section-space"
+        id="research"
+        aria-labelledby="research-title"
+      >
+        <div class="wrap research-grid">
+          <div class="research-copy">
+            <p class="eyebrow on-dark">RESEARCH INTO PRACTICE</p>
+            <h2 id="research-title">
+              <span class="i18n-text" data-en="Systems research,">系统研究，</span><br /><span
+                class="i18n-text"
+                data-en="grounded in real work"
+                >在真实工作中开展</span
+              >
+            </h2>
+            <p
+              data-en="Bring systems research into teaching, research, and engineering through compilers and runtimes, GPU resource management, model inference, and agent workflows"
+            >
+              围绕编译与运行时、GPU
+              资源管理、模型推理与智能体工作流，将系统研究融入教学、科研与工程实践
+            </p>
+            <div class="research-tags">
+              <span data-en="Compilers and runtimes">编译与运行时</span
+              ><span data-en="Heterogeneous computing">异构计算</span
+              ><span data-en="Model inference">模型推理</span
+              ><span data-en="Agent workflows">Agent 工作流</span>
+            </div>
+            <div class="research-links">
+              <a
+                class="text-link on-dark"
+                href="https://arcsysu.tech/"
+                target="_blank"
+                rel="noopener"
+                data-en="About arcSYSu Lab"
+                >了解 arcSYSu Lab</a
+              >
+            </div>
+          </div>
+          <div class="recognition">
+            <p class="recognition-label" data-en="Platform and teaching practice">平台与教学实践</p>
+            <ul class="recognition-list">
+              <li>
+                <svg class="icon"><use href="#icon-check"></use></svg>
+                <div>
+                  <span data-en="Platform case">平台案例</span>
+                  <h3 data-en="National Supercomputing Application Case">全国超算典型应用案例</h3>
+                </div>
+              </li>
+              <li>
+                <svg class="icon"><use href="#icon-check"></use></svg>
+                <div>
+                  <span data-en="Service innovation">服务创新</span>
+                  <h3 data-en="Trusted Token Cloud Service Innovation Case">
+                    可信 Token 云服务创新实践案例
+                  </h3>
+                </div>
+              </li>
+              <li>
+                <svg class="icon"><use href="#icon-check"></use></svg>
+                <div>
+                  <span data-en="Teaching innovation">教学创新</span>
+                  <h3 data-en="AI Adoption in Teaching Case">教师人工智能应用培育案例</h3>
+                </div>
+              </li>
+              <li>
+                <svg class="icon"><use href="#icon-check"></use></svg>
+                <div>
+                  <span data-en="Supporting contribution">支撑成果</span>
+                  <h3 data-en="Guangdong Special Prize for Undergraduate Teaching Achievement">
+                    广东省本科教学成果特等奖
+                  </h3>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. 动态：直接维护HTML中的日期与文字，来源为官网已公开信息。 -->
+      <section class="news-section section-space" id="news" aria-labelledby="news-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LATEST FROM YATCC</p>
+              <h2 id="news-title" data-en="Evolving through open exchange">持续演进，持续开放</h2>
+            </div>
+            <a
+              class="text-link"
+              href="https://yatcc-ai.com/zh/news/"
+              target="_blank"
+              rel="noopener"
+              data-en="All news"
+              >全部动态</a
+            >
+          </div>
+          <div class="news-grid">
+            <article class="news-card">
+              <div class="news-meta">
+                <time datetime="2026-11-27">2026.11.27</time
+                ><span data-en="Platform in practice">平台实践</span>
+              </div>
+              <h3 data-en="YatCC at CHTF: token-driven intelligent services">
+                YatCC 亮相高交会，分享 Token 驱动的智能服务实践
+              </h3>
+              <p
+                data-en="Sharing work on model serving and task-focused workspaces at the Trusted Token Cloud Services Forum"
+              >
+                在可信 Token 云服务论坛交流模型服务与场景化工作空间的探索
+              </p>
+            </article>
+            <article class="news-card">
+              <div class="news-meta">
+                <time datetime="2026-11-01">2026.11.01</time
+                ><span data-en="International exchange">国际交流</span>
+              </div>
+              <h3 data-en="Intelligent HPC Workspace tutorial accepted at HPC Asia 2027">
+                智能 HPC 工作空间 Tutorial 入选 HPC Asia 2027
+              </h3>
+              <p
+                data-en="Sharing YatCC methods and practice, from model access to scientific workflows"
+              >
+                从模型接入到科学工作流，分享 YatCC 的平台方法与实践
+              </p>
+              <a
+                class="text-link"
+                href="https://yatcc-ai.com/hpcasia2027/"
+                target="_blank"
+                rel="noopener"
+                data-en="View tutorial"
+                >查看 Tutorial</a
+              >
+            </article>
+            <article class="news-card">
+              <div class="news-meta">
+                <time datetime="2026-09-18">2026.09.18</time
+                ><span data-en="Technology update">技术进展</span>
+              </div>
+              <h3 data-en="On-premises Qwen deployment with our gLLM framework">
+                基于自研 gLLM 框架，支持 Qwen 模型私有部署
+              </h3>
+              <p
+                data-en="Bringing inference runtime research into model serving to support local AI applications"
+              >
+                将推理运行时研究接入模型服务，为本地智能应用提供支撑
+              </p>
+              <a
+                class="text-link"
+                href="https://dl.acm.org/doi/10.1145/3712285.3759823"
+                target="_blank"
+                rel="noopener"
+                data-en="Explore the research"
+                >了解相关研究</a
+              >
+            </article>
+          </div>
+          <div class="endcap">
+            <div>
+              <p class="eyebrow">YOUR NEXT WORKSPACE</p>
+              <h2 data-en="Your next task starts here">下一项工作，从这里开始</h2>
+              <p data-en="Start working on the platform, or explore a workspace to discover YatCC">
+                进入平台开展实践，或先从示范场景了解 YatCC
+              </p>
+            </div>
+            <div class="endcap-actions">
+              <a
+                class="button button-dark"
+                href="https://ol.yatcc.arcsysu.cn/"
+                target="_blank"
+                rel="noopener"
+                data-en="Open YatCC"
+                >进入 YatCC</a
+              ><a
+                class="text-link"
+                href="https://docs.yatcc-ai.com/"
+                target="_blank"
+                rel="noopener"
+                data-en="Read the docs"
+                >阅读使用文档</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 08. 页脚：平台、文档、实验室入口与本页语言切换 -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="#top"
+              ><img src="./homeassets/images/brand.png" width="34" height="34" alt="" /><span
+                >YatCC</span
+              ><small></small
+            ></a>
+            <p>
+              <span class="i18n-text" data-en="Connecting compute, intelligence, and data"
+                >连接算力、智能与数据</span
+              ><br /><span class="i18n-text" data-en="Serving teaching, research, and engineering"
+                >服务教学、科研与工程</span
+              >
+            </p>
+          </div>
+          <nav class="footer-links" aria-label="页脚导航" data-en-aria-label="Footer navigation">
+            <div>
+              <strong data-en="Platform">平台</strong
+              ><a href="#foundation" data-en="Foundations">技术底座</a
+              ><a href="https://ol.yatcc.arcsysu.cn/" target="_blank" rel="noopener">OL Lab</a
+              ><a href="https://token.aihub.arcsysu.cn/" target="_blank" rel="noopener">AI Hub</a>
+            </div>
+            <div>
+              <strong data-en="Explore">探索</strong
+              ><a
+                href="https://yatcc-ai.com/cases/"
+                target="_blank"
+                rel="noopener"
+                data-en="Workspaces"
+                >示范场景</a
+              ><a
+                href="https://docs.yatcc-ai.com/"
+                target="_blank"
+                rel="noopener"
+                data-en="Documentation"
+                >使用文档</a
+              ><a
+                href="https://yatcc-ai.com/zh/news/"
+                target="_blank"
+                rel="noopener"
+                data-en="Platform news"
+                >平台动态</a
+              >
+            </div>
+            <div>
+              <strong data-en="About">关于</strong
+              ><a href="https://arcsysu.tech/" target="_blank" rel="noopener">arcSYSu Lab</a
+              ><a href="https://github.com/arcsysu/YatCC-AI" target="_blank" rel="noopener"
+                >GitHub</a
+              ><button
+                class="footer-language"
+                type="button"
+                data-language-toggle=""
+                lang="en"
+                aria-label="切换为英文"
+              >
+                English
+              </button>
+            </div>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 YatCC · Sun Yat-sen University</span
+          ><a
+            href="https://beian.miit.gov.cn/"
+            target="_blank"
+            rel="noopener"
+            data-en="Guangdong ICP No. 2025390388"
+            >粤 ICP 备 2025390388 号</a
+          >
+        </div>
+      </div>
+    </footer>
+    <p class="sr-only" id="language-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="sr-only" id="theme-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  </body>
+</html>

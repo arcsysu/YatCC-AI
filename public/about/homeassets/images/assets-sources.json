@@ -1,0 +1,77 @@
+{
+  "source_repository": "https://github.com/arcsysu/YatCC-AI",
+  "processing": "Original image bytes copied without resizing, editing or regeneration. Visual placement is handled in page CSS.",
+  "assets": [
+    {
+      "file": "teaching.webp",
+      "source_url": "https://raw.githubusercontent.com/arcsysu/YatCC-AI/main/public/cases/teaching/edassets/syntax.webp",
+      "repository_path": "public/cases/teaching/edassets/syntax.webp",
+      "width": 1000,
+      "height": 500,
+      "mode": "RGB",
+      "bytes": 12012,
+      "notes": "教学场景的现有语法树示意，建议以周边HTML/CSS卡片提升视觉层次。",
+      "suggested_alt": "编译原理表达式的语法树示意"
+    },
+    {
+      "file": "hpc.webp",
+      "source_url": "https://raw.githubusercontent.com/arcsysu/YatCC-AI/main/public/cases/hpc/hpassets/flow.webp",
+      "repository_path": "public/cases/hpc/hpassets/flow.webp",
+      "width": 900,
+      "height": 490,
+      "mode": "RGB",
+      "bytes": 76106,
+      "notes": "对应VirtualFluids球体绕流场景，流线画面适合宽卡片。",
+      "suggested_alt": "球体绕流的流线示意"
+    },
+    {
+      "file": "codegen.webp",
+      "source_url": "https://raw.githubusercontent.com/arcsysu/YatCC-AI/main/public/cases/codegen/coassets/chip.webp",
+      "repository_path": "public/cases/codegen/coassets/chip.webp",
+      "width": 900,
+      "height": 490,
+      "mode": "RGB",
+      "bytes": 68926,
+      "notes": "对应GPU内核与Agentic Code主题，等距芯片画面适合卡片。",
+      "suggested_alt": "用于内核生成场景的芯片示意"
+    },
+    {
+      "file": "embodied.webp",
+      "source_url": "https://raw.githubusercontent.com/arcsysu/YatCC-AI/main/public/cases/embodied/emassets/robot.webp",
+      "repository_path": "public/cases/embodied/emassets/robot.webp",
+      "width": 900,
+      "height": 490,
+      "mode": "RGB",
+      "bytes": 31226,
+      "notes": "对应Microduck场景，双机器人主体直观可辨。",
+      "suggested_alt": "Microduck机器人场景插画"
+    },
+    {
+      "file": "workspace.webp",
+      "source_url": "https://raw.githubusercontent.com/arcsysu/YatCC-AI/main/public/cases/atlasassets/workspace.webp",
+      "repository_path": "public/cases/atlasassets/workspace.webp",
+      "width": 1440,
+      "height": 960,
+      "mode": "RGB",
+      "bytes": 133870,
+      "notes": "高质感深绿YatCC工作台宣传图，含机器人与仿真屏幕，适合首屏或研究区。",
+      "suggested_alt": "YatCC工作空间概念插画"
+    },
+    {
+      "file": "brand.png",
+      "source_url": "https://raw.githubusercontent.com/arcsysu/YatCC-AI/main/public/yatcc-icon.png",
+      "repository_path": "public/yatcc-icon.png",
+      "width": 160,
+      "height": 158,
+      "mode": "RGBA",
+      "bytes": 24647,
+      "notes": "实际YatCC龙形图标；RGBA透明背景，可直接用于白底，深色底可用CSS brightness(0) invert(1)转白。",
+      "suggested_alt": "YatCC标志",
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    }
+  ],
+  "source_tree_sha": "aa0cf19ade972415cfcaf2c020d099f039eb19e4"
+}
