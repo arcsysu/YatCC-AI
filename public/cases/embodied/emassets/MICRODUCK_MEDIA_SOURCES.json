@@ -1,0 +1,26 @@
+{
+  "retrieved": "2026-12-01",
+  "credit": "Pollen Robotics / Hugging Face, official Microduck press kit",
+  "press_kit": "https://pollen-robotics.com/microduck/press-kit/",
+  "license_note": "Official press assets provided for stories about Microduck. No separate Creative Commons license was identified for these photos and clips; do not label them Apache-2.0. Software and robot mesh licenses are separate.",
+  "files": [
+    {
+      "file": "microduck-squad.webp",
+      "source": "https://pollen-robotics.com/assets/microduck/squad.webp",
+      "bytes": 149162,
+      "sha256": "07697da85e127859b6b90d1d845a1ebc7269e3069833636c06a35ecc5e0e1991"
+    },
+    {
+      "file": "microduck-playtime.jpg",
+      "source": "https://pollen-robotics.com/assets/microduck/press/photos/microduck-playtime.jpg",
+      "bytes": 682146,
+      "sha256": "cc0d8d498a70503694b11ff9ea91f8107b6051ae64e386202f493153a96f8f81"
+    },
+    {
+      "file": "microduck-roller-skating.mp4",
+      "source": "https://pollen-robotics.com/assets/microduck/gallery/roller-skating.mp4",
+      "bytes": 428279,
+      "sha256": "d657d29e5f7030fc26ab4b730b38fb519e7320665e08c69cfdd82f9a52cddd9d"
+    }
+  ]
+}

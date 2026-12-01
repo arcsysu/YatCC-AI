@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101d20" />
+    <title>YatCC · 场景总览</title>
+    <link rel="stylesheet" href="atlasassets/atlas.css" />
+    <link rel="stylesheet" href="atlasassets/series.css" />
+    <script defer src="atlasassets/series.js"></script>
+    <script defer src="atlasassets/legacy-links.js"></script>
+  </head>
+  <body data-title-zh="YatCC · 场景总览" data-title-en="Workspace Atlas · YatCC">
+    <a class="ws-bypass" href="#main"><span data-english="Skip to content">跳至正文</span></a>
+
+    <!-- series-nav:start -->
+    <header class="ws-shell">
+      <div class="ws-wrap ws-shell-inner">
+        <a class="ws-home" data-route href="index.html"
+           aria-label="YatCC Workspace Atlas">
+          <svg class="ws-logo" viewBox="0 0 36 36" aria-hidden="true"
+               fill="none" stroke="currentColor" stroke-width="4">
+            <path d="m3 5 14 14v12M12 4l10 10L32 4M26 17l6-6"/>
+          </svg>
+          <strong>YatCC</strong>
+          <span class="ws-wordmark">Workspace Atlas</span>
+        </a>
+        <div class="ws-toolbar">
+          <nav class="ws-menu" aria-label="工作空间导航"
+               data-aria-zh="工作空间导航" data-aria-en="Workspace navigation">
+            <a data-route href="index.html" aria-current="page"
+               data-english="Index">总览</a>
+            <a data-route href="teaching/index.html"
+               data-english="Teaching">教学实践</a>
+            <a data-route href="hpc/index.html"
+               data-english="HPC">科学计算</a>
+            <a data-route href="embodied/index.html"
+               data-english="Embodied">具身智能</a>
+            <a data-route href="codegen/index.html"
+               data-english="Code Gen">代码生成</a>
+          </nav>
+          <button type="button" class="ws-language" data-language-toggle
+                  aria-label="Switch to English">EN</button>
+        </div>
+      </div>
+    </header>
+    <!-- series-nav:end -->
+    <main id="main">
+      <section class="at-hero">
+        <div class="ws-wrap at-hero-grid">
+          <div class="at-copy">
+            <p class="ws-eyebrow" data-english="YATCC WORKSPACE SHOWCASE">
+              YATCC 智能工作空间 · 示范导览
+            </p>
+            <h1 lang="en">Workspace <em>Atlas.</em></h1>
+            <p
+              data-english="Build a compiler, analyze a flow field, test a robot policy or refine a GPU kernel. Choose a workspace that fits your task."
+            >
+              构造编译器、分析流场、试验机器人策略，或优化 GPU 内核；
+              从你的任务出发，找到对应的工作空间
+            </p>
+            <a class="ws-button" href="#workspaces"
+              ><span data-english="Explore workspaces">浏览示范场景</span></a
+            >
+          </div>
+          <figure class="at-plate">
+            <img src="atlasassets/workspace.webp" width="1000" height="696" alt="" />
+            <figcaption>
+              <span data-english="Intelligent workspace · Concept">智能工作空间 · 概念图</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="ws-wrap ws-section" id="workspaces">
+        <p class="ws-eyebrow">Workspace index</p>
+        <h2 class="ws-h2" data-english="Choose a workspace">选择工作空间</h2>
+        <div class="at-cards">
+          <a class="at-card" data-route href="teaching/index.html">
+            <img src="atlasassets/syntax.webp" width="900" height="490" alt="" />
+            <div class="at-card-body">
+              <span class="at-type" lang="en">Teaching Workspace</span>
+              <h3 data-english="Teaching practice">教学实践</h3>
+              <p
+                data-english="Find guides, source and assessment criteria for each compiler lab, from lexing to LLVM IR."
+              >
+                从词法分析到 LLVM IR，按课程任务找到实验指引、框架源码与评测方法
+              </p>
+              <span class="at-open"
+                ><span data-english="Explore the teaching lab">查看教学实践</span></span
+              >
+            </div></a
+          >
+          <a class="at-card" data-route href="hpc/index.html">
+            <img src="atlasassets/flow.webp" width="900" height="490" alt="" />
+            <div class="at-card-body">
+              <span class="at-type" lang="en">HPC Workspace</span>
+              <h3 data-english="Scientific computing">科学计算</h3>
+              <p
+                data-english="Compare flow at two Reynolds numbers, review parameters, follow a simulated job and validate its results."
+              >
+                比较不同雷诺数下的球体绕流，审查参数、跟踪模拟作业并核验结果
+              </p>
+              <span class="at-open"
+                ><span data-english="Explore the flow study">查看绕流案例</span></span
+              >
+            </div></a
+          >
+          <a class="at-card" data-route href="embodied/index.html">
+            <img src="atlasassets/robot.webp" width="900" height="490" alt="" />
+            <div class="at-card-body">
+              <span class="at-type" lang="en">Embodied Workspace</span>
+              <h3 data-english="Embodied intelligence">具身智能</h3>
+              <p
+                data-english="Try the Microduck simulator, configure training or fine-tuning, and compare policy evaluations."
+              >
+                体验 Microduck 浏览器仿真，配置训练或微调实验，比较运动策略的评测结果
+              </p>
+              <span class="at-open"
+                ><span data-english="Explore the robot case">查看机器人案例</span></span
+              >
+            </div></a
+          >
+          <a class="at-card" data-route href="codegen/index.html">
+            <img src="atlasassets/chip.webp" width="900" height="490" alt="" />
+            <div class="at-card-body">
+              <span class="at-type" lang="en">Agentic Code Workspace</span>
+              <h3 data-english="Agentic code generation">智能代码生成</h3>
+              <p
+                data-english="Trace a Tensor Core candidate from a reference implementation through layout diagnosis and revision."
+              >
+                从参考实现生成 Tensor Core 候选内核，定位布局错误，查看代码如何修正
+              </p>
+              <span class="at-open"
+                ><span data-english="Explore the kernel case">查看内核生成案例</span></span
+              >
+            </div></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- series-related:start -->
+    <!-- series-related:end -->
+    <footer class="ws-footer">
+      <div class="ws-wrap ws-footer-inner">
+        <div>
+          YatCC · <a href="https://arcsysu.tech/">arcSYSu Lab</a> ·
+          <span data-english="Sun Yat-sen University">中山大学</span>
+        </div>
+        <a href="https://pollen-robotics.com/microduck/press-kit/" data-english="Microduck imagery · Pollen Robotics / Hugging Face">Microduck 图片 · Pollen Robotics / Hugging Face</a>
+        <a href="https://yatcc-ai.com/"><span data-english="YatCC home">YatCC 官网</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

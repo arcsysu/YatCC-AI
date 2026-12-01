@@ -1,0 +1,39 @@
+{
+  "atlas": {
+    "directory": ".",
+    "assets": "atlasassets",
+    "label": "场景总览",
+    "shortEn": "Index",
+    "name": "Workspace Atlas",
+    "shortZh": "总览"
+  },
+  "teaching": {
+    "directory": "teaching",
+    "assets": "edassets",
+    "label": "教学实践",
+    "shortEn": "Teaching",
+    "name": "Teaching Workspace"
+  },
+  "hpc": {
+    "directory": "hpc",
+    "assets": "hpassets",
+    "label": "科学计算",
+    "shortEn": "HPC",
+    "name": "HPC Workspace"
+  },
+  "embodied": {
+    "directory": "embodied",
+    "assets": "emassets",
+    "label": "具身智能",
+    "shortEn": "Embodied",
+    "name": "Embodied Workspace"
+  },
+  "codegen": {
+    "directory": "codegen",
+    "assets": "coassets",
+    "label": "智能代码生成",
+    "shortEn": "Code Gen",
+    "name": "Agentic Code Workspace",
+    "shortZh": "代码生成"
+  }
+}

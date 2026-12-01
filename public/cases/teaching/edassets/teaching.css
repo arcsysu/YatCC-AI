@@ -1,0 +1,31 @@
+.ed-example {
+  padding: 20px;
+  background: #173239;
+  border-radius: 7px;
+  color: #e6f3e9;
+}
+.ed-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ed-tabs button {
+  font: inherit;
+  padding: 5px 13px;
+  border: 1px solid #72988c;
+  border-radius: 4px;
+  background: transparent;
+  color: #d8e9df;
+  cursor: pointer;
+}
+.ed-tabs button[aria-pressed="true"] {
+  background: #b7f0cf;
+  color: #183129;
+}
+.ed-example pre {
+  margin: 18px 0 0;
+  overflow: auto;
+  min-height: 6em;
+  color: #d6e9da;
+  font: 1rem/1.6 var(--ws-mono);
+}
