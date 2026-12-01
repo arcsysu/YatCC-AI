@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f8f7f1" />
     <meta
       name="description"
-      content="面向广东工贸职业技术学院艺术与教育学院的创新创业课程设计提案。依托 YatCC 探索 AI 共创、原型试用与创业验证。"
+      content="面向广东工贸职业技术学院艺术与教育学院的创新创业课程设计提案；由教师主讲，学生结合专业文创与 AI 共创，在校园和社区完成原型试用与创业验证"
     />
     <title>艺术设计与 AI 创新创业 · 岭南 AI 创意工坊</title>
     <link rel="stylesheet" href="courseassets/css/base.css" />
@@ -41,7 +41,8 @@
               创新创业
             </h1>
             <p class="promise">
-              从身边的需求出发，用 AI 探索设计方案，用原型和真实反馈检验创意的价值。
+              学生从校园和社区寻找需求，把岭南文化融入设计，用 AI
+              比较创意，再用一件作品检验它能为谁解决问题
             </p>
             <div class="hero-links">
               <a class="primary-link" href="#lesson">查看课程路径</a>
@@ -69,15 +70,15 @@
             <ol class="path-steps">
               <li>
                 <strong>发现需求</strong>
-                <span>用户访谈与需求卡</span>
+                <span>结对访谈与文化采集</span>
               </li>
               <li>
                 <strong>AI 共创</strong>
-                <span>创意草图与方案取舍</span>
+                <span>手绘初稿与 AI 备选</span>
               </li>
               <li>
                 <strong>打样试用</strong>
-                <span>可用原型与修改记录</span>
+                <span>同伴试用与修改记录</span>
               </li>
               <li>
                 <strong>创业验证</strong>
@@ -86,144 +87,166 @@
             </ol>
           </div>
         </section>
-        <!-- 卡片默认只展示题目；展开后可查看交付要求、验收方法和任务书。 -->
+        <!-- 每张卡片的工作台入口常显。项目要求与任务书可独立展开。 -->
         <section id="projects" class="frame course-section" aria-labelledby="projects-title">
           <div class="section-intro">
             <div>
               <h2 id="projects-title">项目选题</h2>
-              <p>从三种委托中选一个，也可以带着自己的题目开始。</p>
+              <p>选一个委托进入工作台，或下载模板自拟选题</p>
             </div>
             <button type="button" class="outline-link" id="blank-brief">下载自拟选题模板</button>
           </div>
           <div class="project-gallery">
-            <details
-              class="project"
-              id="project-tea"
-              name="course-project"
-              data-project="广府早茶点单卡"
-            >
-              <summary>
-                <img
-                  src="courseassets/images/kit.webp"
-                  width="1500"
-                  height="1000"
-                  loading="lazy"
-                  alt="广府点心插画卡、纸套与印刷样张"
-                />
-                <span class="card-info">
-                  <span class="category">文创产品</span>
-                  <strong>广府早茶点单卡</strong>
-                  <span class="expand-icon" aria-hidden="true"></span>
-                </span>
-              </summary>
-              <div class="project-content">
-                <p class="commission">让第一次喝广府早茶的游客，看图就能点对两款点心。</p>
-                <dl>
-                  <div>
-                    <dt>做什么</dt>
-                    <dd>3 张点心图卡、一只纸套和单套报价。</dd>
+            <div class="project-tile">
+              <details
+                class="project"
+                id="project-tea"
+                name="course-project"
+                data-project="广府早茶点单卡"
+              >
+                <summary>
+                  <img
+                    src="courseassets/images/kit.webp"
+                    width="1500"
+                    height="1000"
+                    loading="lazy"
+                    alt="广府点心插画卡、纸套与印刷样张"
+                  />
+                  <span class="card-info">
+                    <span class="category">文创产品</span>
+                    <strong>广府早茶点单卡</strong>
+                    <span class="expand-icon" aria-hidden="true"></span>
+                  </span>
+                </summary>
+                <div class="project-content">
+                  <p class="commission">让第一次喝广府早茶的游客，看图就能点对两款点心</p>
+                  <dl>
+                    <div>
+                      <dt>做什么</dt>
+                      <dd>3 张点心图卡、一只纸套和单套报价</dd>
+                    </div>
+                    <div>
+                      <dt>怎样试</dt>
+                      <dd>请 3 位体验者限时 30 秒点单。记录误认，再改一版</dd>
+                    </div>
+                    <div>
+                      <dt>谁会买</dt>
+                      <dd>向文化摊位询问订量，比较两种印量下的单套成本</dd>
+                    </div>
+                    <div>
+                      <dt>怎样协作</dt>
+                      <dd>
+                        一人向熟悉本地饮食的人核对点心名称，一人据此修订 AI 草图，再交换检查
+                      </dd>
+                    </div>
+                  </dl>
+                  <div class="project-links">
+                    <button type="button" class="download-brief">下载任务书</button>
                   </div>
-                  <div>
-                    <dt>怎样试</dt>
-                    <dd>请 3 位体验者限时 30 秒点单。记录误认，再改一版。</dd>
-                  </div>
-                  <div>
-                    <dt>谁会买</dt>
-                    <dd>向文化摊位询问订量，比较两种印量下的单套成本。</dd>
-                  </div>
-                </dl>
-                <div class="project-links">
-                  <a class="inline-action" href="#studio">进入早茶工作台</a>
-                  <button type="button" class="download-brief">下载任务书</button>
                 </div>
-              </div>
-            </details>
-            <details
-              class="project"
-              id="project-art"
-              name="course-project"
-              data-project="社区触感拼贴课"
-            >
-              <summary>
-                <img
-                  src="courseassets/images/collage.webp"
-                  width="800"
-                  height="550"
-                  loading="lazy"
-                  alt="由布片、瓦楞纸和彩色图形组成的美育拼贴材料"
-                />
-                <span class="card-info">
-                  <span class="category">美育服务</span>
-                  <strong>社区触感拼贴课</strong>
-                  <span class="expand-icon" aria-hidden="true"></span>
-                </span>
-              </summary>
-              <div class="project-content">
-                <p class="commission">
-                  为社区亲子活动设计一堂 15 分钟的拼贴课，让新手也能独立带领。
-                </p>
-                <dl>
-                  <div>
-                    <dt>做什么</dt>
-                    <dd>一套触感材料、一页带领脚本和一份活动预算。</dd>
+              </details>
+              <a class="workbench-entry" href="#studio">进入早茶工作台</a>
+            </div>
+            <div class="project-tile">
+              <details
+                class="project"
+                id="project-art"
+                name="course-project"
+                data-project="社区触感拼贴课"
+              >
+                <summary>
+                  <img
+                    src="courseassets/images/collage.webp"
+                    width="800"
+                    height="550"
+                    loading="lazy"
+                    alt="由布片、瓦楞纸和彩色图形组成的美育拼贴材料"
+                  />
+                  <span class="card-info">
+                    <span class="category">美育服务</span>
+                    <strong>社区触感拼贴课</strong>
+                    <span class="expand-icon" aria-hidden="true"></span>
+                  </span>
+                </summary>
+                <div class="project-content">
+                  <p class="commission">
+                    为社区亲子活动设计一堂 15 分钟的拼贴课，让新手也能独立带领
+                  </p>
+                  <dl>
+                    <div>
+                      <dt>做什么</dt>
+                      <dd>一套触感材料、一页带领脚本和一份活动预算</dd>
+                    </div>
+                    <div>
+                      <dt>怎样试</dt>
+                      <dd>请一位成人按脚本带另一人完成作品，记录停顿和追问</dd>
+                    </div>
+                    <div>
+                      <dt>谁会买</dt>
+                      <dd>按 6 人活动核算材料、场地和带领工时，向社区活动点询价</dd>
+                    </div>
+                    <div>
+                      <dt>怎样协作</dt>
+                      <dd>设计者与带领者互换角色，把一次停顿改写成初学者听得懂的指令</dd>
+                    </div>
+                  </dl>
+                  <div class="project-links">
+                    <button type="button" class="download-brief">下载任务书</button>
                   </div>
-                  <div>
-                    <dt>怎样试</dt>
-                    <dd>请一位成人按脚本带另一人完成作品，记录停顿和追问。</dd>
-                  </div>
-                  <div>
-                    <dt>谁会买</dt>
-                    <dd>按 6 人活动核算材料、场地和带领工时，向社区活动点询价。</dd>
-                  </div>
-                </dl>
-                <div class="project-links">
-                  <button type="button" class="download-brief">下载任务书</button>
                 </div>
-              </div>
-            </details>
-            <details
-              class="project"
-              id="project-media"
-              name="course-project"
-              data-project="校园修补摊招募短片"
-            >
-              <summary>
-                <img
-                  src="courseassets/images/repair.webp"
-                  width="800"
-                  height="550"
-                  loading="lazy"
-                  alt="用手机为修补工作台上的风扇拍摄短片"
-                />
-                <span class="card-info">
-                  <span class="category">数字传播</span>
-                  <strong>校园修补摊招募短片</strong>
-                  <span class="expand-icon" aria-hidden="true"></span>
-                </span>
-              </summary>
-              <div class="project-content">
-                <p class="commission">
-                  帮校园修补摊招募第一批体验者，让观众看完就知道带什么、去哪里。
-                </p>
-                <dl>
-                  <div>
-                    <dt>做什么</dt>
-                    <dd>一条 15 秒样片、两版结尾和制作报价。</dd>
+              </details>
+              <a class="workbench-entry" href="#studio-art">进入拼贴工作台</a>
+            </div>
+            <div class="project-tile">
+              <details
+                class="project"
+                id="project-media"
+                name="course-project"
+                data-project="校园修补摊招募短片"
+              >
+                <summary>
+                  <img
+                    src="courseassets/images/repair.webp"
+                    width="800"
+                    height="550"
+                    loading="lazy"
+                    alt="用手机为修补工作台上的风扇拍摄短片"
+                  />
+                  <span class="card-info">
+                    <span class="category">数字传播</span>
+                    <strong>校园修补摊招募短片</strong>
+                    <span class="expand-icon" aria-hidden="true"></span>
+                  </span>
+                </summary>
+                <div class="project-content">
+                  <p class="commission">
+                    帮校园修补摊招募第一批体验者，让观众看完就知道带什么、去哪里
+                  </p>
+                  <dl>
+                    <div>
+                      <dt>做什么</dt>
+                      <dd>一条 15 秒样片、两版结尾和制作报价</dd>
+                    </div>
+                    <div>
+                      <dt>怎样试</dt>
+                      <dd>请同学各看一版，复述地点和参与方式，再比较理解差异</dd>
+                    </div>
+                    <div>
+                      <dt>谁会买</dt>
+                      <dd>与摊主核对传播渠道和可接受的服务费，用工时核算报价</dd>
+                    </div>
+                    <div>
+                      <dt>怎样协作</dt>
+                      <dd>编导和摊主一起核对招募信息，请同伴复述旧物修补的参与方式</dd>
+                    </div>
+                  </dl>
+                  <div class="project-links">
+                    <button type="button" class="download-brief">下载任务书</button>
                   </div>
-                  <div>
-                    <dt>怎样试</dt>
-                    <dd>请同学各看一版，复述地点和参与方式，再比较理解差异。</dd>
-                  </div>
-                  <div>
-                    <dt>谁会买</dt>
-                    <dd>与摊主核对传播渠道和可接受的服务费，用工时核算报价。</dd>
-                  </div>
-                </dl>
-                <div class="project-links">
-                  <button type="button" class="download-brief">下载任务书</button>
                 </div>
-              </div>
-            </details>
+              </details>
+              <a class="workbench-entry" href="#studio-media">进入短片工作台</a>
+            </div>
           </div>
         </section>
         <!-- 教师参考：授课、平台接入与评价材料按需展开，也可统一打印。 -->
@@ -231,36 +254,44 @@
           <div class="frame resource-grid">
             <div class="resource-heading">
               <h2 id="resource-title">教师资源</h2>
-              <p>课程安排、平台支持与评价依据。</p>
+              <p>授课提要与学生作品评价</p>
               <button type="button" class="outline-link" id="print-plan">打印授课提要</button>
             </div>
             <div class="resource-list">
               <details id="schedule">
                 <summary>
-                  课堂组织与交付物
+                  怎样组织项目教学
                   <span class="expand-icon" aria-hidden="true"></span>
                 </summary>
                 <div class="resource-detail">
                   <p>
-                    建议以 16 学时试教，四个模块各 4 学时，可按校方课表调整。每组 3–4
-                    人，轮换调研、设计、制作和记录职责。
+                    建议以 16 学时试教，四个模块各 4 学时，可按校方课表调整；每组 3–4
+                    人；教师负责组织分工、联系试用者、主持复盘；按选题可邀请专业教师点评工艺或分镜，由社区或校园体验者试用作品。
                   </p>
                   <dl>
                     <div>
                       <dt>需求</dt>
-                      <dd>访谈潜在使用者，比较一种现有做法，写下可检验的需求假设。</dd>
+                      <dd>
+                        学生结对访谈，注明纹样、称谓或故事的出处；教师追问：这件作品具体帮谁？
+                      </dd>
                     </div>
                     <div>
                       <dt>共创</dt>
-                      <dd>先手绘，再用 AI 提出备选。每人解释一次采纳或放弃的理由。</dd>
+                      <dd>
+                        先手绘，再向 AI 征集备选；组员分别从文化表达、材料和受众角度选稿，说明取舍。
+                      </dd>
                     </div>
                     <div>
                       <dt>试用</dt>
-                      <dd>用纸笔或手机做首稿，请目标用户试用，把观察落实为一次修改。</dd>
+                      <dd>
+                        轮换制作、带领与观察角色，请试用者完成任务；每人记录自己推动的一处改动。
+                      </dd>
                     </div>
                     <div>
                       <dt>验证</dt>
-                      <dd>用实际询价修正成本，说明购买者与渠道，做 90 秒路演并回应质询。</dd>
+                      <dd>
+                        用实际询价修正成本；90 秒路演讲清谁会采用、愿付多少，再回应一条同伴质询。
+                      </dd>
                     </div>
                   </dl>
                 </div>
@@ -272,8 +303,8 @@
                 </summary>
                 <div class="resource-detail">
                   <p>
-                    备课时，老师可将授权素材、需求卡和评价表放入项目包。上课时，可在 YatCC AI Hub
-                    中向模型委托两项任务：
+                    备课时，教师可将授权文化素材、需求卡和评价表放入项目包；上课时，可在 YatCC AI
+                    Hub 中向模型委托两项任务：
                   </p>
                   <dl>
                     <div>
@@ -286,8 +317,8 @@
                     </div>
                   </dl>
                   <p>
-                    本页的早茶工作台可在浏览器中打样、算价和导出版本。按组配置模型预算、通过 OL Lab
-                    分发模板及汇总班级档案属于拟接入服务。
+                    三个工作台分别支持纸样打样、活动编排和短片分镜，均可导出课堂记录；按组配置模型预算、通过
+                    OL Lab 分发模板及汇总班级档案属于拟接入服务。
                     <a href="https://yatcc-ai.com/zh/">YatCC 平台介绍</a>
                   </p>
                 </div>
@@ -299,14 +330,15 @@
                 </summary>
                 <div class="resource-detail">
                   <p>
-                    建议量规满分 100 分。需求证据 25 分，设计表达 25 分，原型与迭代 30
+                    建议量规满分 100 分；需求证据 25 分，设计表达 25 分，原型与迭代 30
                     分，成本定价与路演 20 分。
                   </p>
                   <p>
-                    保留首稿、试用记录和二稿，两位教师匿名、打乱版本独立评分。用「二稿解决的问题数／可验证问题数」描述改进；后续可用等时、同题的平行班比较反馈方式。
+                    教师收集首稿、AI
+                    取舍说明、同伴反馈和二稿；看学生能否核对文化细节、回应他人需求，并指出自己促成的一处修改；可邀请专业教师对匿名的前后稿独立评分，比较试用发现的问题有多少在二稿得到解决。
                   </p>
                   <p>
-                    经授权的前后稿可编入教学案例集，报价单和路演材料可用于大创或竞赛。公开作品前另行取得同意，试用记录匿名化。
+                    经授权的前后稿可编入教学案例集，报价单和路演材料可用于大创或竞赛；公开作品前另行取得同意，试用记录匿名化。
                   </p>
                 </div>
               </details>
@@ -315,11 +347,17 @@
         </section>
       </div>
       <!-- 案例工作台：控件 ID 对应 studio.js 中的事件、估算与导出逻辑。 -->
-      <section class="studio page section" id="studio" hidden aria-labelledby="studio-title">
+      <section
+        class="studio page section"
+        id="studio"
+        data-workbench
+        hidden
+        aria-labelledby="studio-title"
+      >
         <a class="case-back" href="#project-tea">返回课程选题</a>
         <div class="section-head">
           <div>
-            <p class="overline">文创产品 · 可选教学案例</p>
+            <p class="overline">文创产品 · 广府饮食文化</p>
             <h2 id="studio-title">广府早茶工作台</h2>
           </div>
           <p>选择一种委托，调整样稿、试算成本，记录试用后的修改。</p>
@@ -455,6 +493,13 @@
               maxlength="400"
               placeholder="哪条 AI 建议被采用或放弃？具体改了哪里？"
             ></textarea>
+            <label class="field" for="team-review">分工与同伴反馈</label>
+            <textarea
+              id="team-review"
+              rows="2"
+              maxlength="500"
+              placeholder="谁核对了文化细节？同伴的哪条意见促成了修改？"
+            ></textarea>
             <div class="actions compact">
               <button type="button" class="small-button dark" id="save-note">
                 保存当前版本与记录
@@ -470,6 +515,438 @@
         </p>
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </section>
+      <!-- 美育与传播工作台各自保留可直接编辑的表单，共用草稿与导出脚本。 -->
+
+      <section
+        class="studio page section practice-sheet"
+        id="studio-art"
+        data-workbench
+        hidden
+        aria-labelledby="art-heading"
+      >
+        <a class="case-back" href="#project-art">返回课程选题</a>
+        <div class="sheet-intro">
+          <div>
+            <p class="overline">美育服务 · 社区活动</p>
+            <h2 id="art-heading">社区触感拼贴工作台</h2>
+            <p>
+              把岭南街巷的质感做成一堂 15 分钟的拼贴课。与同伴交换带领单，看看新手能否照着完成。
+            </p>
+          </div>
+          <img
+            src="courseassets/images/collage.webp"
+            alt="布片、瓦楞纸和彩色图形构成的触感拼贴材料"
+            width="800"
+            height="550"
+          />
+        </div>
+        <form
+          class="sheet-form"
+          data-key="yatcc.lingnan.practice.art.v1"
+          data-document="活动带领单"
+          data-unit="分钟"
+          data-target="15"
+        >
+          <div class="sheet-columns">
+            <div>
+              <fieldset class="sheet-panel">
+                <legend>材料与预算</legend>
+                <div class="sheet-fields">
+                  <div class="sheet-field">
+                    <label for="art-source">文化线索与材料清单</label>
+                    <textarea
+                      id="art-source"
+                      name="source"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder="写下自己观察到的街巷细节、出处和可触摸的材料。"
+                    ></textarea>
+                  </div>
+                  <div class="sheet-field">
+                    <label for="art-budget">六人活动预算</label>
+                    <textarea
+                      id="art-budget"
+                      name="budget"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder="材料、场地、带领工时各多少？每人分摊多少？"
+                    ></textarea>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="sheet-panel">
+                <legend>带领流程</legend>
+                <div class="timed-row">
+                  <div class="sheet-field">
+                    <label for="art-step-1">触摸与观察</label>
+                    <textarea
+                      id="art-step-1"
+                      name="step-1"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder=""
+                    >
+传看瓦楞纸与布片，用手势或一个词描述两种质感。</textarea
+                    >
+                  </div>
+                  <div class="sheet-field">
+                    <label for="art-duration-1">环节1时长（分钟）</label>
+                    <input
+                      type="number"
+                      name="duration-1"
+                      id="art-duration-1"
+                      data-duration
+                      min="1"
+                      max="99"
+                      step="1"
+                      required
+                      value="3"
+                    />
+                  </div>
+                </div>
+                <div class="timed-row">
+                  <div class="sheet-field">
+                    <label for="art-step-2">拼贴与组合</label>
+                    <textarea
+                      id="art-step-2"
+                      name="step-2"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder=""
+                    >
+从实地观察的窗格轮廓中选一种，用两种材料拼出来。</textarea
+                    >
+                  </div>
+                  <div class="sheet-field">
+                    <label for="art-duration-2">环节2时长（分钟）</label>
+                    <input
+                      type="number"
+                      name="duration-2"
+                      id="art-duration-2"
+                      data-duration
+                      min="1"
+                      max="99"
+                      step="1"
+                      required
+                      value="8"
+                    />
+                  </div>
+                </div>
+                <div class="timed-row">
+                  <div class="sheet-field">
+                    <label for="art-step-3">分享与收拾</label>
+                    <textarea
+                      id="art-step-3"
+                      name="step-3"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder=""
+                    >
+两人互看作品，各指出一处自己认得的街巷细节。</textarea
+                    >
+                  </div>
+                  <div class="sheet-field">
+                    <label for="art-duration-3">环节3时长（分钟）</label>
+                    <input
+                      type="number"
+                      name="duration-3"
+                      id="art-duration-3"
+                      data-duration
+                      min="1"
+                      max="99"
+                      step="1"
+                      required
+                      value="4"
+                    />
+                  </div>
+                </div>
+                <output class="sheet-total" aria-live="polite" data-total></output>
+              </fieldset>
+            </div>
+            <div>
+              <fieldset class="sheet-panel">
+                <legend>试用与协作记录</legend>
+                <div class="sheet-fields">
+                  <div class="sheet-field">
+                    <label for="art-ai">AI 建议与专业取舍</label>
+                    <textarea
+                      id="art-ai"
+                      name="ai"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder="哪种材料或指令适合这群参与者？写下采纳或舍弃的理由。"
+                    ></textarea>
+                  </div>
+                  <div class="sheet-field">
+                    <label for="art-peer">试带观察与同伴分工</label>
+                    <textarea
+                      id="art-peer"
+                      name="peer"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder="一人带领、一人观察。新手在哪一步停住或追问？"
+                    ></textarea>
+                  </div>
+                  <div class="sheet-field">
+                    <label for="art-revision">二稿怎样调整</label>
+                    <textarea
+                      id="art-revision"
+                      name="revision"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder="根据试带反馈，具体改写哪句指令或替换哪种材料？"
+                    ></textarea>
+                  </div>
+                </div>
+              </fieldset>
+              <details class="panel">
+                <summary>
+                  给 AI 的设计委托
+                  <span>可带入 YatCC AI Hub</span>
+                </summary>
+                <div class="panel-body">
+                  <blockquote>
+                    我将补充自己的街巷观察、材料清单和带领脚本。请为其中最难理解的一步写两种口头指令，并建议一种低成本替代材料。说明各自适合谁，标出需要试带核实的地方。
+                  </blockquote>
+                  <button type="button" class="small-button" data-copy>复制委托</button>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div class="sheet-actions">
+            <button type="submit" class="primary-link">保存草稿</button>
+            <button type="button" class="outline-link" data-export>导出活动带领单</button>
+            <span class="note">保存在当前浏览器，带走作品请导出。</span>
+          </div>
+          <p class="sheet-status" role="status"></p>
+        </form>
+      </section>
+
+      <section
+        class="studio page section practice-sheet"
+        id="studio-media"
+        data-workbench
+        hidden
+        aria-labelledby="media-heading"
+      >
+        <a class="case-back" href="#project-media">返回课程选题</a>
+        <div class="sheet-intro">
+          <div>
+            <p class="overline">数字传播 · 校园生活</p>
+            <h2 id="media-heading">校园修补摊短片工作台</h2>
+            <p>
+              用 15 秒讲清旧物修补摊能帮谁。拍同一组镜头，换两种结尾，请同学复述下一步该做什么。
+            </p>
+          </div>
+          <img
+            src="courseassets/images/repair.webp"
+            alt="用手机拍摄校园修补摊桌面上的旧物"
+            width="800"
+            height="550"
+          />
+        </div>
+        <form
+          class="sheet-form"
+          data-key="yatcc.lingnan.practice.media.v1"
+          data-document="拍摄分镜单"
+          data-unit="秒"
+          data-target="15"
+        >
+          <div class="sheet-columns">
+            <div>
+              <fieldset class="sheet-panel">
+                <legend>招募任务</legend>
+                <div class="sheet-fields">
+                  <div class="sheet-field">
+                    <label for="media-brief">受众与摊主确认的信息</label>
+                    <textarea
+                      id="media-brief"
+                      name="brief"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder="招募谁？什么物件能修？填写确认后的时间、地点与参与方式。"
+                    ></textarea>
+                  </div>
+                  <div class="sheet-field">
+                    <label for="media-cost">制作报价与渠道</label>
+                    <textarea
+                      id="media-cost"
+                      name="cost"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder="核算拍摄、剪辑工时，写下拟发布渠道和给摊主的报价。"
+                    ></textarea>
+                  </div>
+                  <div class="sheet-field">
+                    <label for="media-ending-a">结尾 A · 从物件切入</label>
+                    <textarea
+                      id="media-ending-a"
+                      name="ending-a"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder="写一句可静音阅读的招募字幕。"
+                    ></textarea>
+                  </div>
+                  <div class="sheet-field">
+                    <label for="media-ending-b">结尾 B · 从使用者切入</label>
+                    <textarea
+                      id="media-ending-b"
+                      name="ending-b"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder="保留相同的参与信息，换一种表达。"
+                    ></textarea>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="sheet-panel">
+                <legend>镜头与字幕</legend>
+                <div class="timed-row">
+                  <div class="sheet-field">
+                    <label for="media-step-1">开场镜头</label>
+                    <textarea
+                      id="media-step-1"
+                      name="step-1"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder=""
+                    >
+旧物特写。字幕问：这把伞还能用吗？</textarea
+                    >
+                  </div>
+                  <div class="sheet-field">
+                    <label for="media-duration-1">镜头1时长（秒）</label>
+                    <input
+                      type="number"
+                      name="duration-1"
+                      id="media-duration-1"
+                      data-duration
+                      min="1"
+                      max="99"
+                      step="1"
+                      required
+                      value="4"
+                    />
+                  </div>
+                </div>
+                <div class="timed-row">
+                  <div class="sheet-field">
+                    <label for="media-step-2">修补镜头</label>
+                    <textarea
+                      id="media-step-2"
+                      name="step-2"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder=""
+                    >
+拍手部操作，从受损处切到修补后的细节。</textarea
+                    >
+                  </div>
+                  <div class="sheet-field">
+                    <label for="media-duration-2">镜头2时长（秒）</label>
+                    <input
+                      type="number"
+                      name="duration-2"
+                      id="media-duration-2"
+                      data-duration
+                      min="1"
+                      max="99"
+                      step="1"
+                      required
+                      value="7"
+                    />
+                  </div>
+                </div>
+                <div class="timed-row">
+                  <div class="sheet-field">
+                    <label for="media-step-3">招募镜头</label>
+                    <textarea
+                      id="media-step-3"
+                      name="step-3"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder=""
+                    >
+定格修好的伞，留出摊位地点和参与方式的字幕位置。</textarea
+                    >
+                  </div>
+                  <div class="sheet-field">
+                    <label for="media-duration-3">镜头3时长（秒）</label>
+                    <input
+                      type="number"
+                      name="duration-3"
+                      id="media-duration-3"
+                      data-duration
+                      min="1"
+                      max="99"
+                      step="1"
+                      required
+                      value="4"
+                    />
+                  </div>
+                </div>
+                <output class="sheet-total" aria-live="polite" data-total></output>
+              </fieldset>
+            </div>
+            <div>
+              <fieldset class="sheet-panel">
+                <legend>试用与协作记录</legend>
+                <div class="sheet-fields">
+                  <div class="sheet-field">
+                    <label for="media-ai">AI 建议与编辑取舍</label>
+                    <textarea
+                      id="media-ai"
+                      name="ai"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder="哪条建议会使观众误解？你如何核对信息或调整镜头？"
+                    ></textarea>
+                  </div>
+                  <div class="sheet-field">
+                    <label for="media-peer">A/B 试播与分工</label>
+                    <textarea
+                      id="media-peer"
+                      name="peer"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder="编导、剪辑、观察者分别做了什么？两组观众各自记住了什么？"
+                    ></textarea>
+                  </div>
+                  <div class="sheet-field">
+                    <label for="media-revision">二稿选用的结尾</label>
+                    <textarea
+                      id="media-revision"
+                      name="revision"
+                      rows="2"
+                      maxlength="1200"
+                      placeholder="说明选 A、选 B 或重写的依据，并记录对声音或字幕的修改。"
+                    ></textarea>
+                  </div>
+                </div>
+              </fieldset>
+              <details class="panel">
+                <summary>
+                  给 AI 的设计委托
+                  <span>可带入 YatCC AI Hub</span>
+                </summary>
+                <div class="panel-body">
+                  <blockquote>
+                    我将补充摊主确认的信息和三段分镜。请为同一条 15
+                    秒短片拟两版招募结尾，分别从物件与使用者切入。给出静音可读的字幕，地点和时间使用我提供的信息，缺项标为待确认。
+                  </blockquote>
+                  <button type="button" class="small-button" data-copy>复制委托</button>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div class="sheet-actions">
+            <button type="submit" class="primary-link">保存草稿</button>
+            <button type="button" class="outline-link" data-export>导出拍摄分镜单</button>
+            <span class="note">保存在当前浏览器，带走作品请导出。</span>
+          </div>
+          <p class="sheet-status" role="status"></p>
+        </form>
+      </section>
     </main>
     <footer class="frame course-footer">
       <span>
@@ -483,6 +960,7 @@
     <!-- 普通脚本按依赖顺序加载，可直接双击本地 HTML 运行。 -->
     <script src="courseassets/js/studio-data.js"></script>
     <script src="courseassets/js/studio.js"></script>
+    <script src="courseassets/js/practice.js"></script>
     <script src="courseassets/js/course.js"></script>
   </body>
 </html>

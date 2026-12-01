@@ -17,9 +17,9 @@
     [
       "AI HUB · HUMAN INTENT",
       "Turn a goal into an experiment.",
-      "把行为目标，变成实验问题。",
+      "把行为目标，变成实验问题",
       "Describe the behavior, terrain and constraints. A model-assisted plan should identify a task, a compatible policy starting point and measurable acceptance criteria.",
-      "描述目标行为、地形与约束。借助模型形成实验计划，明确任务、兼容的策略起点和可测量的验收指标。",
+      "描述目标行为、地形与约束；借助模型形成实验计划，明确任务、兼容的策略起点和可测量的验收指标",
       "A reviewed task specification",
       "经过审查的任务说明",
     ],
@@ -28,7 +28,7 @@
       "Prepare a reproducible environment.",
       "准备可复现的运行环境。",
       "Pin the upstream revision, container, task configuration and random seeds. AI assistance can explain reward terms and suggest edits for researcher review.",
-      "固定上游版本、容器、任务配置与随机种子。AI 辅助解释奖励项、提出修改建议，由研究者审查后进入执行。",
+      "固定上游版本、容器、任务配置与随机种子；AI 辅助解释奖励项、提出修改建议，由研究者审查后进入执行",
       "Environment + configuration + resource request",
       "环境、配置与算力需求",
     ],
@@ -37,7 +37,7 @@
       "Train, resume or adapt a policy.",
       "训练、续训或适配运动策略。",
       "Run PPO with parallel MuJoCo Warp environments on a CUDA GPU. Resume a compatible checkpoint, or warm-start an adaptation after checking observation/action compatibility and curriculum state.",
-      "在 CUDA GPU 上运行 PPO 与并行 MuJoCo Warp 环境。使用兼容检查点续训；适配任务时，检查观测、动作兼容性及课程状态后热启动。",
+      "在 CUDA GPU 上运行 PPO 与并行 MuJoCo Warp 环境；使用兼容检查点续训；适配任务时，检查观测、动作兼容性及课程状态后热启动",
       "Training checkpoints + logs",
       "训练检查点与日志",
     ],
@@ -46,7 +46,7 @@
       "Check behavior under matched conditions.",
       "在统一条件下验证行为。",
       "Measure velocity tracking, falls and episode duration; inspect video and interact with an exported policy. Custom policy upload requires the connected deployment or a compatible upstream viewer.",
-      "测量速度跟踪、跌倒率与回合时长，检查视频并与导出策略交互。自定义策略上传需使用接入后的部署或支持该能力的上游查看器。",
+      "测量速度跟踪、跌倒率与回合时长，检查视频并与导出策略交互；自定义策略上传需使用接入后的部署或支持该能力的上游查看器",
       "Evaluation report + policy preview",
       "评测报告与策略预览",
     ],
@@ -55,7 +55,7 @@
       "Keep what makes the result reproducible.",
       "保存结果，也保存复现依据。",
       "Store the checkpoint, ONNX export, code revision, seeds, commands and evaluation artifacts together. The next experiment begins from a traceable baseline.",
-      "统一保存检查点、ONNX 导出、代码版本、随机种子、命令与评测材料，让下一次实验从可追溯的基线开始。",
+      "统一保存检查点、ONNX 导出、代码版本、随机种子、命令与评测材料，让下一次实验从可追溯的基线开始",
       "A versioned experiment package",
       "具有版本记录的实验包",
     ],
@@ -88,7 +88,7 @@
     if (simStarted)
       $("sim-status").textContent = say(
         "Simulator embedded. If loading stalls, use the link above to open the official Space.",
-        "已嵌入官方仿真器。如加载停滞，可通过上方链接打开官方 Space。",
+        "已嵌入官方仿真器；如加载停滞，可通过上方链接打开官方 Space",
       );
   }
   document.addEventListener("workspace:language", (event) => {
@@ -140,12 +140,12 @@
     $("simulator").append(frame);
     $("sim-status").textContent = say(
       "Loading the official simulator. First load may take a moment; a new-tab link is available above.",
-      "正在加载官方仿真器。首次加载可能需要一些时间，也可通过上方链接单独打开。",
+      "正在加载官方仿真器；首次加载可能需要一些时间，也可通过上方链接单独打开",
     );
     frame.addEventListener("load", () => {
       $("sim-status").textContent = say(
         "Simulator embedded. If loading stalls, open the official Space in a new tab.",
-        "已嵌入仿真器。如加载停滞，请在新标签页打开官方 Space。",
+        "已嵌入仿真器；如加载停滞，请在新标签页打开官方 Space",
       );
     });
   });

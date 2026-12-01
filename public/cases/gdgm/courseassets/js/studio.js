@@ -5,7 +5,7 @@
   const { projects, palettes } = lingnanTeaStudioData;
   const byId = (id) => document.getElementById(id);
   const storageKey = "yatcc.lingnan.creative-studio.v1";
-  const inputIds = ["caption", "fixed", "cost", "price", "observation", "decision"];
+  const inputIds = ["caption", "fixed", "cost", "price", "observation", "decision", "team-review"];
   const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
   const defaults = (key) => {
     const project = projects[key];
@@ -17,6 +17,7 @@
       price: String(project.price),
       observation: "",
       decision: "",
+      "team-review": "",
     };
   };
 
@@ -470,7 +471,7 @@
       "## AI 共创指令",
       promptText(),
       "## 结课材料",
-      "独立草图、首稿和二稿、匿名试用观察、个人设计取舍、实际询价和 90 秒路演。",
+      "独立草图和文化素材出处、首稿和二稿、匿名试用观察、AI 取舍、同伴反馈与个人贡献、实际询价和 90 秒路演。",
       "## 课堂评价",
       "需求 25 分、设计 25 分、原型与迭代 30 分、创业表达 20 分。",
     ].join("\n\n");

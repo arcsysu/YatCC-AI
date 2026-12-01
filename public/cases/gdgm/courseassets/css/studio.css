@@ -304,3 +304,103 @@ textarea {
     padding-block: 32px;
   }
 }
+
+/* 活动带领单和分镜单共用的工作纸布局，文本与示例均在 HTML 表单中。 */
+.sheet-intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(160px, 26%);
+  align-items: center;
+  gap: clamp(18px, 4vw, 64px);
+  margin-bottom: 24px;
+  border-block: 1px solid var(--line);
+  padding-block: 18px;
+}
+.sheet-intro img {
+  display: block;
+  width: 100%;
+  height: clamp(100px, 12vw, 170px);
+  border-radius: 3px 26px 3px 3px;
+  object-fit: cover;
+}
+.sheet-intro h2 {
+  margin: 7px 0 12px;
+}
+.sheet-intro p:last-child {
+  max-width: 34em;
+  color: var(--mute);
+}
+.sheet-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 44px);
+}
+.sheet-panel {
+  min-width: 0;
+  padding: 14px 0 20px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.sheet-panel legend {
+  padding-right: 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.sheet-fields,
+.sheet-field {
+  display: grid;
+  gap: 5px;
+}
+.sheet-fields {
+  gap: 12px;
+}
+.sheet-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.timed-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8em;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.sheet-total {
+  color: var(--blue);
+  font-weight: 650;
+}
+.sheet-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.sheet-actions .primary-link {
+  border: 0;
+}
+.sheet-status {
+  min-height: 1.7em;
+  margin-top: 6px;
+  color: var(--mute);
+}
+@media (max-width: 690px) {
+  .sheet-intro,
+  .sheet-columns {
+    grid-template-columns: 1fr;
+  }
+  .sheet-intro img {
+    height: 125px;
+  }
+  .sheet-columns {
+    gap: 0;
+  }
+  .timed-row {
+    grid-template-columns: minmax(0, 1fr) 6.4em;
+  }
+}
+@media print {
+  .practice-sheet {
+    display: none !important;
+  }
+}

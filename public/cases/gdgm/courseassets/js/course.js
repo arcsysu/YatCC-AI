@@ -3,20 +3,24 @@
   "use strict";
 
   const home = document.getElementById("course-home");
-  const studio = document.getElementById("studio");
+  const workbenches = Array.from(document.querySelectorAll("[data-workbench]"));
+  const courseTitle = document.title;
   const projectCards = Array.from(document.querySelectorAll("details[data-project]"));
   const resourcePanels = Array.from(document.querySelectorAll(".resource-list details"));
   const status = document.getElementById("course-status");
 
   function showLocation(moveFocus) {
     const target = document.getElementById(location.hash.slice(1));
-    const inStudio = Boolean(target && studio.contains(target));
-    const changedView = studio.hidden === inStudio;
-    home.hidden = inStudio;
-    studio.hidden = !inStudio;
-    document.title = inStudio
-      ? "广府早茶工作台 · 岭南 AI 创意工坊"
-      : "艺术设计与 AI 创新创业 · 岭南 AI 创意工坊";
+    const active = target?.closest("[data-workbench]") || null;
+    const previous = workbenches.find((view) => !view.hidden) || null;
+    const changedView = previous !== active;
+    home.hidden = Boolean(active);
+    workbenches.forEach((view) => {
+      view.hidden = view !== active;
+    });
+    document.title = active
+      ? active.querySelector("h2").textContent + " · 岭南 AI 创意工坊"
+      : courseTitle;
     if (!target) return;
     if (target instanceof HTMLDetailsElement) target.open = true;
     // 目标原先隐藏时，等视图切换完成再定位锚点。
@@ -51,7 +55,8 @@
   }
 
   const commonSections = [
-    "## AI 共创记录\n我的初稿：\nAI 给出的备选：\n我采纳或放弃的建议与理由：",
+    "## AI 共创记录\n文化素材及出处：\n我的初稿：\nAI 给出的备选：\n我采纳或放弃的建议与理由：",
+    "## 小组协作\n我的岗位与实际贡献：\n同伴给出的建议：\n辅导员复盘追问与回应：",
     "## 版本与试用\n首稿：\n测试任务与匿名观察：\n二稿修改与依据：",
     "## 成本与价值\n实际询价：\n单位成本与定价：\n购买者与渠道：\n下一项待验证的假设：",
   ];

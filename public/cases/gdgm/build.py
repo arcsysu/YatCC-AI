@@ -1,5 +1,6 @@
 """将可编辑的课程页面与本地素材打包为一个离线 HTML。仅使用 Python 标准库。"""
 
+import argparse
 import base64
 from html import escape
 from html.parser import HTMLParser
@@ -54,6 +55,9 @@ class CourseAssets(HTMLParser):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUTPUT, help="输出 HTML 文件路径")
+    output = parser.parse_args().output.resolve()
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     assets = CourseAssets()
     assets.feed(html)
@@ -61,9 +65,9 @@ def main():
     for original, replacement in assets.replacements:
         html = html.replace(original, replacement, 1)
 
-    OUTPUT.parent.mkdir(exist_ok=True)
-    OUTPUT.write_bytes(html.encode("utf-8"))
-    print(f"已生成 {OUTPUT.relative_to(ROOT)}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_bytes(html.encode("utf-8"))
+    print(f"已生成 {output}")
 
 
 if __name__ == "__main__":

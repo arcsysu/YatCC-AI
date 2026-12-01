@@ -686,3 +686,19 @@ details[open] > summary .expand-icon:after {
     color: black;
   }
 }
+
+/* 三个选题始终可直接进入。展开任务说明和打开工作台为两个独立操作。 */
+.workbench-entry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 2px;
+  color: var(--blue);
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.workbench-entry:hover {
+  color: var(--ink);
+}
