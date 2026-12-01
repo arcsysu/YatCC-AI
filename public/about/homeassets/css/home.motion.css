@@ -14,6 +14,10 @@
   --motion-hero-duration: 12s;
   --motion-chip-duration: 9s;
   --motion-image-duration: 14s;
+  --motion-sheen-duration: 12s;
+  /* 光效颜色供皮肤单独覆盖，运动轨迹和可见性控制共用 */
+  --motion-chip-glow: #a0f1cf;
+  --motion-sheen: #e7fff522;
 }
 
 /* 02. 首屏：主图缓慢浮动，三个技术浮签以不同相位呼应 */
@@ -30,7 +34,7 @@
 .hero-chip::after {
   position: absolute;
   inset: -1px;
-  border: 1px solid #a0f1cf;
+  border: 1px solid var(--motion-chip-glow);
   border-radius: inherit;
   opacity: 0.08;
   content: "";
@@ -92,11 +96,11 @@
   z-index: 1;
   inset: -12% auto -12% -72%;
   width: 64%;
-  background: linear-gradient(110deg, transparent 26%, #e7fff522 50%, transparent 74%);
+  background: linear-gradient(110deg, transparent 26%, var(--motion-sheen) 50%, transparent 74%);
   opacity: 0;
   content: "";
   pointer-events: none;
-  animation: illustration-sheen 12s ease-in-out infinite;
+  animation: illustration-sheen var(--motion-sheen-duration) ease-in-out infinite;
   animation-delay: var(--motion-sheen-phase);
   animation-play-state: paused;
 }
@@ -200,10 +204,7 @@ html.motion-paused .workspace-image::before {
     --motion-image-drift: 0.3%;
     --motion-hero-duration: 15s;
     --motion-image-duration: 17s;
-  }
-
-  .workspace-image::before {
-    animation-duration: 16s;
+    --motion-sheen-duration: 16s;
   }
 }
 

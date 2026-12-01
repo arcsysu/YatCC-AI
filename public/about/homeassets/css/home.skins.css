@@ -1,0 +1,806 @@
+/*
+ * YatCC · 星云紫皮肤
+ * ------------------------------------------------------------
+ * 加载顺序：基础 / 明暗 / 动效 / Yatty / 流场 / 助手 → 本文件 → 外观选择器
+ * data-skin 管配色，data-theme 管明暗，两项可以独立组合
+ * 绿色保持原样；紫色以官网 #715ec2 为主色，中性画布承载正文
+ * 修改顺序：语义颜色 → 分区 → 图像照明 → 动效变量；无需复制 HTML
+ */
+
+/* 01 · 色彩与字体：正文保证对比度，紫色主要用于品牌、交互及层次 */
+html[data-skin="purple"] {
+  --skin-page: #fcfbfe;
+  --skin-section: #f4f2fa;
+  --skin-surface: #ffffff;
+  --skin-surface-raised: #f2eefb;
+  --skin-surface-soft: #ebe5f7;
+  --skin-ink: #27213a;
+  --skin-muted: #665f77;
+  --skin-subtle: #776f85;
+  --skin-border: #e1dcec;
+  --skin-border-strong: #b6a8d5;
+  --skin-accent: #715ec2;
+  --skin-accent-hover: #58449f;
+  --skin-on-accent: #ffffff;
+  --skin-accent-soft: #eee8fc;
+  --skin-shadow: #32204d10;
+  --skin-hero: #171326;
+  --skin-hero-muted: #c1b9d6;
+  --skin-hero-subtle: #a59abf;
+  --skin-hero-line: #c6b7ec2b;
+  --skin-focus: #9e83ed;
+  --skin-scene-filter: hue-rotate(118deg) saturate(0.76) brightness(1.06);
+
+  --color-ink: var(--skin-ink);
+  --color-deep: #211631;
+  --color-forest: #332348;
+  --color-green: var(--skin-accent);
+  --color-mint: #ccbbff;
+  --color-mint-light: #e9e1ff;
+  --color-muted: var(--skin-muted);
+  --color-line: var(--skin-border);
+  --color-paper: var(--skin-section);
+  --font-sans:
+    "Avenir Next", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-display:
+    "Avenir Next", "Aptos Display", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+}
+
+html[data-skin="purple"][data-theme="dark"] {
+  --skin-page: #100d1a;
+  --skin-section: #161220;
+  --skin-surface: #211c30;
+  --skin-surface-raised: #2b233e;
+  --skin-surface-soft: #332948;
+  --skin-ink: #f1edf8;
+  --skin-muted: #c0b9d0;
+  --skin-subtle: #a79dbb;
+  --skin-border: #393148;
+  --skin-border-strong: #6e5c8d;
+  --skin-accent: #c7b5ff;
+  --skin-accent-hover: #e7dcff;
+  --skin-on-accent: #25173f;
+  --skin-accent-soft: #332548;
+  --skin-shadow: #00000024;
+  --skin-hero: #0d0a17;
+  --skin-hero-muted: #c5bcd9;
+  --skin-hero-subtle: #a69cbe;
+  --skin-hero-line: #a18eb930;
+  --skin-focus: #bd9ffa;
+  --skin-scene-filter: hue-rotate(118deg) saturate(0.84) brightness(0.96);
+
+  /* 兼容既有深色组件：统一从本皮肤的语义色取值 */
+  --theme-page: var(--skin-page);
+  --theme-section: var(--skin-section);
+  --theme-surface: var(--skin-surface);
+  --theme-surface-raised: var(--skin-surface-raised);
+  --theme-surface-soft: var(--skin-surface-soft);
+  --theme-header: #100c1bf5;
+  --theme-hero: var(--skin-hero);
+  --theme-footer: #0d0915;
+  --theme-border: var(--skin-border);
+  --theme-border-strong: var(--skin-border-strong);
+  --theme-text: var(--skin-ink);
+  --theme-muted: var(--skin-muted);
+  --theme-subtle: var(--skin-subtle);
+  --theme-accent: var(--skin-accent);
+  --theme-accent-bright: var(--skin-accent-hover);
+  --theme-on-accent: var(--skin-on-accent);
+}
+
+html[data-skin="purple"] body {
+  color: var(--skin-ink);
+  background: var(--skin-page);
+}
+
+html[data-skin="purple"] :is(h1, h2, h3, .brand, .metric dd) {
+  font-family: var(--font-display);
+}
+
+html[data-skin="purple"] :is(h1, h2) {
+  letter-spacing: -0.035em;
+}
+
+html[data-skin="purple"] h3 {
+  letter-spacing: -0.018em;
+}
+
+html[data-skin="purple"] .hero h1 {
+  font-weight: 730;
+  letter-spacing: -0.055em;
+}
+
+html[data-skin="purple"][lang="en"] .hero h1 {
+  letter-spacing: -0.06em;
+}
+
+html[data-skin="purple"] :is(button, a, [tabindex]):focus-visible {
+  outline-color: var(--skin-focus);
+}
+
+html[data-skin="purple"] ::selection {
+  color: #27173d;
+  background: #decfff;
+}
+
+html[data-skin="purple"] .section-note {
+  color: var(--skin-subtle);
+}
+
+html[data-skin="purple"] .text-link:hover {
+  color: var(--skin-accent-hover);
+}
+
+/* 02 · 导航和操作：两种明暗都保留克制的深紫品牌栏 */
+html[data-skin="purple"] .site-header {
+  color: #f9f6ff;
+  background: #171326f5;
+  border-bottom-color: #c6b7ec23;
+}
+
+html[data-skin="purple"][data-theme="dark"] .site-header {
+  background: #0d0a17f5;
+}
+
+html[data-skin="purple"] .brand small {
+  color: #c7bada;
+}
+
+html[data-skin="purple"] .brand-divider {
+  background: #d0bfe646;
+}
+
+html[data-skin="purple"] :is(.nav-links, .language-link) {
+  color: #cec5df;
+}
+
+html[data-skin="purple"] :is(.nav-links a, .language-link):hover,
+html[data-skin="purple"] .nav-links a[aria-current="location"] {
+  color: #ffffff;
+  text-decoration-color: #c4adff;
+}
+
+html[data-skin="purple"] .menu-toggle {
+  color: #f6f0ff;
+  border-color: #b7a1dc55;
+}
+
+html[data-skin="purple"] .button-header {
+  color: #302044;
+  background: #e3d9fa;
+}
+
+html[data-skin="purple"] .button-header:hover {
+  background: #f4efff;
+}
+
+html[data-skin="purple"] .button-mint {
+  color: #28173d;
+  background: linear-gradient(115deg, #dacbff, #bcb8ff);
+  border-color: #e9dfff4a;
+  box-shadow: 0 5px 22px #8064ce24;
+}
+
+html[data-skin="purple"] .button-mint:hover {
+  background: linear-gradient(115deg, #ebdfff, #d3cfff);
+  box-shadow: 0 10px 30px #a48ad84d;
+}
+
+html[data-skin="purple"] .button-ghost {
+  color: #efe9fc;
+  background: #ffffff04;
+  border-color: #bb9ddb63;
+}
+
+html[data-skin="purple"] .button-ghost:hover {
+  background: #d8c5ff0d;
+  border-color: #d5baff;
+}
+
+html[data-skin="purple"] .button-dark {
+  color: var(--skin-on-accent);
+  background: var(--skin-accent);
+  border-color: transparent;
+}
+
+html[data-skin="purple"] .button-dark:hover {
+  background: var(--skin-accent-hover);
+}
+
+html[data-skin="purple"] .theme-toggle {
+  color: #c5b7d8;
+  border-color: #b9a2d767;
+}
+
+html[data-skin="purple"] .theme-toggle::before {
+  background: #e6d8fa;
+}
+
+html[data-skin="purple"] .theme-toggle .theme-sun {
+  color: #3b2455;
+}
+
+html[data-skin="purple"] .theme-toggle .theme-moon {
+  color: #c9b9e2;
+}
+
+html[data-skin="purple"] .theme-toggle:hover {
+  border-color: #d4b9fa;
+}
+
+html[data-skin="purple"][data-theme="dark"] .theme-toggle::before {
+  background: #d0b9ef;
+}
+
+html[data-skin="purple"][data-theme="dark"] .theme-toggle .theme-sun {
+  color: #b5a4c9;
+}
+
+html[data-skin="purple"][data-theme="dark"] .theme-toggle .theme-moon {
+  color: #342047;
+}
+
+/* 03 · 首屏：墨紫环境光与浅紫字阶；图像单独着色，Yatty 保留身份色 */
+html[data-skin="purple"] .hero {
+  color: #fbf8ff;
+  background: var(--skin-hero);
+}
+
+html[data-skin="purple"] .hero-glow {
+  background:
+    radial-gradient(ellipse at 78% 41%, #715ec22c, transparent 56%),
+    radial-gradient(ellipse at 24% 100%, #a451bf14, transparent 56%),
+    radial-gradient(ellipse at 94% 0, #536ac314, transparent 45%);
+}
+
+html[data-skin="purple"][data-theme="dark"] .hero-glow {
+  background:
+    radial-gradient(ellipse at 78% 41%, #715ec226, transparent 56%),
+    radial-gradient(ellipse at 24% 100%, #a451bf12, transparent 56%);
+}
+
+html[data-skin="purple"] .hero h1 em {
+  color: #cbb8ff;
+  background: linear-gradient(105deg, #e1d1ff 4%, #beb8ff 68%, #b6d9ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-skin="purple"] :is(.eyebrow.on-dark, .text-link.on-dark) {
+  color: #c8b5ee;
+}
+
+html[data-skin="purple"] .text-link.on-dark:hover {
+  color: #eee3ff;
+}
+
+html[data-skin="purple"] .hero-position {
+  color: #e6def2;
+  font-weight: 550;
+}
+
+html[data-skin="purple"] .hero-description {
+  color: var(--skin-hero-muted);
+}
+
+html[data-skin="purple"] :is(.hero-tagline, .visual-caption) {
+  color: var(--skin-hero-subtle);
+}
+
+html[data-skin="purple"] .hero-tagline strong {
+  color: #d7c9eb;
+}
+
+/* 两种明暗都淡化主图外缘，避免紫色环境中显露原图的矩形边界 */
+html[data-skin="purple"] .hero-image {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 82%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* 只处理两个背景图层，滤镜数值必须相同，保持原机器人补景无缝 */
+html[data-skin="purple"] :is(.hero-scene-base, .hero-scene-cleanplate) {
+  filter: var(--skin-scene-filter);
+}
+
+html[data-skin="purple"] .hero-chip {
+  color: #d4c2f6;
+  background: #2b203de6;
+  border-color: #a88bce65;
+  box-shadow:
+    0 12px 36px #07031135,
+    inset 0 1px 0 #e6d4ff0a;
+}
+
+html[data-skin="purple"][data-theme="dark"] .hero-chip {
+  background: #1c152ce8;
+  border-color: #9475b965;
+}
+
+html[data-skin="purple"] .hero-chip strong {
+  color: #faf6ff;
+}
+
+html[data-skin="purple"] .hero-chip span {
+  color: #c2b5d6;
+}
+
+html[data-skin="purple"] .chip-intelligence > .icon {
+  color: #bec9f8;
+}
+
+html[data-skin="purple"] .chip-data > .icon {
+  color: #dcb9df;
+}
+
+html[data-skin="purple"] .hero-bottom {
+  color: #b3a4c6;
+  border-color: var(--skin-hero-line);
+}
+
+html[data-skin="purple"] .hero-keywords {
+  color: #d7cce5;
+}
+
+html[data-skin="purple"] .hero-keywords span + span {
+  border-color: var(--skin-hero-line);
+}
+
+/* 04 · 数据与场景：中性色承载阅读，案例保留各自题材，统一紫色照明 */
+html[data-skin="purple"] .metrics-section {
+  background: var(--skin-surface);
+  border-color: var(--skin-border);
+}
+
+html[data-skin="purple"] :is(.metric-intro p, .metric dt) {
+  color: var(--skin-muted);
+}
+
+html[data-skin="purple"] .metric-intro a {
+  color: var(--skin-subtle);
+}
+
+html[data-skin="purple"] .metric {
+  border-color: var(--skin-border);
+}
+
+html[data-skin="purple"] .metric dd {
+  color: var(--skin-ink);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+}
+
+html[data-skin="purple"] .metric dd span {
+  color: var(--skin-accent);
+}
+
+html[data-skin="purple"] :is(.workspace-section, .news-section) {
+  background: var(--skin-page);
+}
+
+html[data-skin="purple"] .workspace-card {
+  background: var(--skin-surface);
+  border-color: var(--skin-border);
+  box-shadow: 0 5px 20px var(--skin-shadow);
+}
+
+html[data-skin="purple"] .workspace-card:hover {
+  border-color: var(--skin-border-strong);
+  box-shadow: 0 18px 36px var(--skin-shadow);
+}
+
+html[data-skin="purple"] .workspace-image {
+  background: #29213e;
+}
+
+html[data-skin="purple"] .workspace-image::after {
+  inset: 0;
+  background: linear-gradient(145deg, #6e4ba415, #8071c440 72%, #2b173164);
+  mix-blend-mode: color;
+}
+
+html[data-skin="purple"] .teaching-card .workspace-image img {
+  filter: hue-rotate(35deg) saturate(0.7) brightness(0.98);
+}
+
+html[data-skin="purple"] .code-card .workspace-image img {
+  filter: hue-rotate(58deg) saturate(0.76) brightness(1.03);
+}
+
+html[data-skin="purple"] .hpc-card .workspace-image img {
+  filter: hue-rotate(118deg) saturate(0.8) brightness(1.04);
+}
+
+html[data-skin="purple"] .embodied-card .workspace-image img {
+  /* 原图含橙黄机身与米色背景，不旋转色相，保留机器人本色 */
+  filter: grayscale(0.34) saturate(0.66) brightness(1.03) contrast(1.02);
+}
+
+html[data-skin="purple"] .embodied-card .workspace-image::after {
+  /* 低强度冷紫照明统一环境，避免把橙黄硬件映射成荧光绿 */
+  background: linear-gradient(135deg, #8974b25c, #8695b547);
+}
+
+html[data-skin="purple"] .workspace-category {
+  color: #f1e9ff;
+  background: #241734d9;
+  border-color: #d6c0ef40;
+}
+
+html[data-skin="purple"] :is(.workspace-name, .workspace-outcome > span:not(.i18n-text)) {
+  color: var(--skin-subtle);
+}
+
+html[data-skin="purple"] .workspace-body h3 {
+  color: var(--skin-ink);
+}
+
+html[data-skin="purple"] :is(.workspace-description, .workspace-outcome) {
+  color: var(--skin-muted);
+  border-color: var(--skin-border);
+}
+
+html[data-skin="purple"] .workspace-link {
+  color: var(--skin-accent);
+}
+
+html[data-skin="purple"] .workspace-link:hover {
+  color: var(--skin-accent-hover);
+}
+
+/* 05 · 三类底座：紫、冷青、暖紫分别标识计算、模型与数据 */
+html[data-skin="purple"] .foundation-section {
+  background: radial-gradient(ellipse at 45% 0, #c6b5ee27, transparent 48%), var(--skin-section);
+  border-color: var(--skin-border);
+}
+
+html[data-skin="purple"] .workspace-hub {
+  color: var(--skin-ink);
+  background: linear-gradient(110deg, var(--skin-surface-raised), var(--skin-surface));
+  border-color: var(--skin-border-strong);
+  box-shadow: 0 7px 24px var(--skin-shadow);
+}
+
+html[data-skin="purple"] .hub-icon {
+  color: #e8deff;
+  background: #614b9d;
+}
+
+html[data-skin="purple"] .hub-title > div > span {
+  color: var(--skin-muted);
+}
+
+html[data-skin="purple"] .hub-capabilities span {
+  color: var(--skin-muted);
+  background: var(--skin-surface-raised);
+  border-color: var(--skin-border);
+}
+
+html[data-skin="purple"] .foundation-connectors i {
+  background: var(--skin-border-strong);
+}
+
+html[data-skin="purple"] .foundation-card {
+  background: var(--skin-surface);
+  border-color: var(--skin-border);
+}
+
+html[data-skin="purple"] .foundation-icon {
+  color: #7351aa;
+  background: #f2ebfc;
+  border-color: #e2d4f4;
+}
+
+html[data-skin="purple"] .intelligence-card .foundation-icon {
+  color: #397b87;
+  background: #eaf4f7;
+  border-color: #cde4e9;
+}
+
+html[data-skin="purple"] .data-card .foundation-icon {
+  color: #966194;
+  background: #f8eef8;
+  border-color: #ecd8ed;
+}
+
+html[data-skin="purple"][data-theme="dark"] .foundation-icon {
+  color: #c9acf2;
+  background: #30233f;
+  border-color: #59416e;
+}
+
+html[data-skin="purple"][data-theme="dark"] .intelligence-card .foundation-icon {
+  color: #a9d9e1;
+  background: #1c303b;
+  border-color: #3e5764;
+}
+
+html[data-skin="purple"][data-theme="dark"] .data-card .foundation-icon {
+  color: #deb4dc;
+  background: #39253b;
+  border-color: #644768;
+}
+
+html[data-skin="purple"] .foundation-label {
+  color: var(--skin-subtle);
+}
+
+html[data-skin="purple"] :is(.foundation-card h3, .foundation-value) {
+  color: var(--skin-ink);
+}
+
+html[data-skin="purple"] :is(.foundation-description, .feature-list) {
+  color: var(--skin-muted);
+}
+
+html[data-skin="purple"] .feature-list li::before {
+  border-color: var(--skin-border-strong);
+}
+
+html[data-skin="purple"] .foundation-link {
+  color: var(--skin-accent);
+}
+
+/* 06 · 研究、动态与页脚：跨分区仍沿用同一套文字灰阶 */
+html[data-skin="purple"] .research-section {
+  color: #f2ecfb;
+  background: radial-gradient(ellipse at 16% 70%, #715ec22a, transparent 54%), #1b142b;
+}
+
+html[data-skin="purple"][data-theme="dark"] .research-section {
+  background: radial-gradient(ellipse at 16% 70%, #715ec21d, transparent 54%), #130f1f;
+}
+
+html[data-skin="purple"] .research-copy > p:not(.eyebrow) {
+  color: #c2b5d3;
+}
+
+html[data-skin="purple"] .research-tags span {
+  color: #d0bde4;
+  background: #c4a8ed08;
+  border-color: #a68ac451;
+}
+
+html[data-skin="purple"] :is(.recognition, .recognition-list li + li) {
+  border-color: #b59ac636;
+}
+
+html[data-skin="purple"] :is(.recognition-label, .recognition-list span) {
+  color: #baa4cf;
+}
+
+html[data-skin="purple"] .recognition-list .icon {
+  color: #d2b6ef;
+  border-color: #a07cbd78;
+}
+
+html[data-skin="purple"] .recognition-list h3 {
+  color: #ece1f4;
+}
+
+html[data-skin="purple"] .news-card {
+  border-color: var(--skin-border-strong);
+}
+
+html[data-skin="purple"] :is(.news-meta, .news-meta span) {
+  color: var(--skin-subtle);
+}
+
+html[data-skin="purple"] .news-card h3 {
+  color: var(--skin-ink);
+}
+
+html[data-skin="purple"] .news-card p {
+  color: var(--skin-muted);
+}
+
+html[data-skin="purple"] .endcap {
+  background:
+    radial-gradient(ellipse at 95% 15%, #b39ae52b, transparent 65%), var(--skin-surface-raised);
+  border-color: var(--skin-border);
+}
+
+html[data-skin="purple"] .endcap h2 {
+  color: var(--skin-ink);
+}
+
+html[data-skin="purple"] .endcap p:not(.eyebrow) {
+  color: var(--skin-muted);
+}
+
+html[data-skin="purple"] .site-footer {
+  color: #b6a5c6;
+  background: #17101f;
+}
+
+html[data-skin="purple"][data-theme="dark"] .site-footer {
+  background: #0e0a15;
+}
+
+html[data-skin="purple"] :is(.site-footer .brand small, .footer-top > div > p) {
+  color: #b2a0c4;
+}
+
+html[data-skin="purple"] .footer-links strong {
+  color: #e0d1ec;
+}
+
+html[data-skin="purple"] :is(.footer-links a, .footer-language) {
+  color: #beaad2;
+}
+
+html[data-skin="purple"] :is(.footer-links a, .footer-language, .footer-bottom a):hover {
+  color: #f2e7fc;
+}
+
+html[data-skin="purple"] .footer-bottom {
+  color: #a492b6;
+  border-color: #a08bb02d;
+}
+
+/* 07 · Yatty 面板与角色照明：角色本色不变，互动文字与皮肤保持一致 */
+html[data-skin="purple"] .assistant-widget {
+  --assistant-paper: #f8f6fd;
+  --assistant-surface: #ffffff;
+  --assistant-soft: #f0ebf8;
+  --assistant-ink: #2e233f;
+  --assistant-muted: #6d5f7f;
+  --assistant-line: #d8cce8;
+  --assistant-accent: #6a4ba6;
+  --assistant-accent-soft: #eee3fb;
+  --assistant-user: #6a4aa2;
+}
+
+html[data-skin="purple"][data-theme="dark"] .assistant-widget {
+  --assistant-paper: #171020;
+  --assistant-surface: #241a31;
+  --assistant-soft: #30233f;
+  --assistant-ink: #f3eafc;
+  --assistant-muted: #c9b7dc;
+  --assistant-line: #4c385f;
+  --assistant-accent: #d6b7ff;
+  --assistant-accent-soft: #39224d;
+  --assistant-user: #624384;
+}
+
+html[data-skin="purple"] .assistant-panel {
+  box-shadow:
+    0 26px 72px #1808253d,
+    0 2px 8px #1808251a;
+}
+
+html[data-skin="purple"] .assistant-avatar {
+  filter: drop-shadow(0 6px 8px #351d4a38);
+}
+
+html[data-skin="purple"] :is(.assistant-launcher-label, .assistant-invite) {
+  box-shadow: 0 8px 26px #351d4a25;
+}
+
+html[data-skin="purple"] .assistant-send {
+  color: #ffffff;
+  background: #7050a7;
+  border-color: #9073b8;
+}
+
+html[data-skin="purple"] .assistant-send:hover {
+  background: #805db9;
+}
+
+html[data-skin="purple"] .assistant-message[data-role="user"] .assistant-message-body {
+  color: #fbf7ff;
+}
+
+html[data-skin="purple"] :is(.assistant-launcher, .assistant-panel button, .assistant-panel a),
+html[data-skin="purple"] .assistant-compose textarea {
+  outline-color: var(--skin-focus);
+}
+
+/* 08 · 动画调色板：由原动效模块消费，切换皮肤无需重建动画或 Canvas */
+html[data-skin="purple"] {
+  --motion-chip-glow: #d2b4ff;
+  --motion-sheen: #e6d6ff2b;
+  --motion-hero-duration: 14s;
+  --motion-chip-duration: 10.5s;
+  --motion-image-duration: 16s;
+  --motion-sheen-duration: 14s;
+
+  --robot-eye-core: #fffaff;
+  --robot-eye-inner: #d9dcff;
+  --robot-eye-mid: #a7aeffc9;
+  --robot-eye-edge: #9b79dc2b;
+  --robot-eye-glow: #c9d6ff;
+  --robot-eye-outer-glow: #b094f5a6;
+  --robot-eye-aura: #b7a0f338;
+  --robot-focus: #d7bdff;
+  --robot-shadow-color: #180d2470;
+  --robot-speech-text: #35224b;
+  --robot-speech-background: #f0e4ff;
+  --robot-speech-border: #d3b6ec;
+  --robot-speech-shadow: #200d3533;
+  --robot-idle-duration: 9s;
+  --robot-blink-duration: 8.1s;
+  --robot-eye-duration: 4.2s;
+
+  --flow-line: rgba(185, 159, 245, 0.18);
+  --flow-particle: #c6b2ff;
+  --flow-bright: #bde7ff;
+  --flow-ripple: #ead7ff;
+  --simulation-focus: #dbc2ff;
+  --simulation-focus-fill: #c8a6ff08;
+  --simulation-text: #e1d4f8;
+  --simulation-surface: #211330cc;
+  --simulation-border: #c3a5e53d;
+  --simulation-shadow: #1a0d261c;
+  --simulation-muted: #cfbfe3;
+  --simulation-mode-surface: #27153694;
+  --simulation-wake: #c6e9ff;
+  --simulation-pause-border: #c3a5e552;
+  --simulation-hover-text: #fcf4ff;
+  --simulation-hover-surface: #4b2f62ed;
+  --simulation-hover-border: #dec2ff;
+  --simulation-ring: #e9d6ff;
+  --simulation-hint-text: #eadcf8;
+  --simulation-hint-surface: #211330d9;
+  --simulation-hint-border: #cfb1ef33;
+}
+
+html[data-skin="purple"][data-theme="dark"] {
+  --motion-chip-glow: #cba0ff;
+  --motion-sheen: #e6d6ff35;
+  --flow-line: rgba(193, 165, 255, 0.2);
+  --flow-particle: #cdb4ff;
+  --flow-bright: #d6eeff;
+  --robot-eye-outer-glow: #b79affb8;
+}
+
+/* 09 · 窄屏与无障碍：保持既有布局，减少动画偏好由原模块统一处理 */
+@media (max-width: 980px) {
+  html[data-skin="purple"] .nav-links {
+    background: #21172f;
+    border-bottom-color: #8d71af70;
+    box-shadow: 0 15px 30px #160b2335;
+  }
+
+  html[data-skin="purple"][data-theme="dark"] .nav-links {
+    background: #171020;
+  }
+
+  html[data-skin="purple"] .nav-links a:hover {
+    background: #c5a8ef0c;
+  }
+}
+
+@media (max-width: 700px) {
+  html[data-skin="purple"] {
+    --motion-hero-duration: 16s;
+    --motion-image-duration: 18s;
+    --motion-sheen-duration: 18s;
+  }
+
+  html[data-skin="purple"] .hero h1 {
+    letter-spacing: -0.05em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="purple"] :is(.hero-scene-base, .hero-scene-cleanplate, .workspace-image img) {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  html[data-skin="purple"] .hero h1 em {
+    color: CanvasText;
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+  }
+}

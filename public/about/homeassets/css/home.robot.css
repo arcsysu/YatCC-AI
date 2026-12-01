@@ -6,6 +6,26 @@
  * 素材替换后优先调整位置变量及眼睛中心，不修改动画关键帧
  */
 
+/* 00 · 角色光效：绿为默认，配色皮肤只覆盖变量，不改变角色坐标与动作 */
+:root {
+  --robot-focus: #b6f6d6;
+  --robot-shadow-color: #03140a70;
+  --robot-eye-core: #f4fff8;
+  --robot-eye-inner: #a0ffdc;
+  --robot-eye-mid: #36ecc0c9;
+  --robot-eye-edge: #34d4b22b;
+  --robot-eye-glow: #97ffe2;
+  --robot-eye-outer-glow: #57f2cda6;
+  --robot-eye-aura: #6cffda38;
+  --robot-speech-text: #0d3826;
+  --robot-speech-background: #d9ffea;
+  --robot-speech-border: #a9e9c8;
+  --robot-speech-shadow: #001c1233;
+  --robot-idle-duration: 8.2s;
+  --robot-blink-duration: 7.6s;
+  --robot-eye-duration: 3.6s;
+}
+
 /* 01 · 图像分层：背景、补景、机器人各自保留独立边界 */
 .hero-scene {
   aspect-ratio: 3 / 2;
@@ -76,7 +96,7 @@
 }
 
 .hero-robot:focus-visible {
-  outline: 2px solid #b6f6d6;
+  outline: 2px solid var(--robot-focus);
   outline-offset: 7px;
 }
 
@@ -85,7 +105,7 @@
   display: block;
   width: 100%;
   transform-origin: 55% 93%;
-  animation: robot-idle 8.2s ease-in-out infinite;
+  animation: robot-idle var(--robot-idle-duration) ease-in-out infinite;
   animation-play-state: paused;
 }
 
@@ -105,10 +125,10 @@
   width: 48%;
   height: 4%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #03140a70, transparent 70%);
+  background: radial-gradient(ellipse, var(--robot-shadow-color), transparent 70%);
   transform: translateY(-50%) rotate(-6deg);
   pointer-events: none;
-  animation: robot-shadow-idle 8.2s ease-in-out infinite;
+  animation: robot-shadow-idle var(--robot-idle-duration) ease-in-out infinite;
   animation-play-state: paused;
 }
 
@@ -121,21 +141,21 @@
   border-radius: 50%;
   background: radial-gradient(
     ellipse,
-    #f4fff8 0 13%,
-    #a0ffdc 24%,
-    #36ecc0c9 48%,
-    #34d4b22b 75%,
+    var(--robot-eye-core) 0 13%,
+    var(--robot-eye-inner) 24%,
+    var(--robot-eye-mid) 48%,
+    var(--robot-eye-edge) 75%,
     transparent 80%
   );
   box-shadow:
-    0 0 5px #97ffe2,
-    0 0 12px #57f2cda6;
+    0 0 5px var(--robot-eye-glow),
+    0 0 12px var(--robot-eye-outer-glow);
   opacity: 0;
   transform: translate(-50%, -50%) rotate(var(--eye-tilt));
   translate: var(--robot-look-x, 0px) var(--robot-look-y, 0px);
   pointer-events: none;
   transition: opacity 440ms ease;
-  animation: robot-blink 7.6s ease-in-out infinite;
+  animation: robot-blink var(--robot-blink-duration) ease-in-out infinite;
   animation-play-state: paused;
 }
 
@@ -143,10 +163,10 @@
   position: absolute;
   inset: -55%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #6cffda38, transparent 70%);
+  background: radial-gradient(ellipse, var(--robot-eye-aura), transparent 70%);
   content: "";
   pointer-events: none;
-  animation: robot-eye-breathe 3.6s ease-in-out infinite;
+  animation: robot-eye-breathe var(--robot-eye-duration) ease-in-out infinite;
   animation-play-state: paused;
 }
 
@@ -175,15 +195,15 @@ html[data-theme="dark"] .robot-eye {
   width: max-content;
   max-width: 180px;
   padding: 9px 13px;
-  color: #0d3826;
+  color: var(--robot-speech-text);
   font-size: 14px;
   font-weight: 650;
   line-height: 1.35;
   white-space: nowrap;
-  background: #d9ffea;
-  border: 1px solid #a9e9c8;
+  background: var(--robot-speech-background);
+  border: 1px solid var(--robot-speech-border);
   border-radius: 12px;
-  box-shadow: 0 7px 20px #001c1233;
+  box-shadow: 0 7px 20px var(--robot-speech-shadow);
   opacity: 0;
   transform: translate(-50%, 6px);
   pointer-events: none;
@@ -198,9 +218,9 @@ html[data-theme="dark"] .robot-eye {
   bottom: -5px;
   width: 8px;
   height: 8px;
-  background: #d9ffea;
-  border-right: 1px solid #a9e9c8;
-  border-bottom: 1px solid #a9e9c8;
+  background: var(--robot-speech-background);
+  border-right: 1px solid var(--robot-speech-border);
+  border-bottom: 1px solid var(--robot-speech-border);
   content: "";
   transform: rotate(45deg);
 }
@@ -365,7 +385,7 @@ html.motion-paused .robot-eye::after {
     left: -5px;
     bottom: auto;
     border-right: 0;
-    border-left: 1px solid #a9e9c8;
+    border-left: 1px solid var(--robot-speech-border);
   }
 }
 

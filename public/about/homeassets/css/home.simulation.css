@@ -6,6 +6,31 @@
  * 控件与流场均是本地视觉演示，不表示后台计算任务或实时科研数据
  */
 
+/* 00 · 共享调色板：Canvas 缓存读取 flow 变量，控件沿用同一视觉主题 */
+:root {
+  --flow-line: rgba(128, 245, 205, 0.15);
+  --flow-particle: #8dffdc;
+  --flow-bright: #d5f79b;
+  --flow-ripple: #b0ffdd;
+  --simulation-focus: #aef6d2;
+  --simulation-focus-fill: #7fe5ba06;
+  --simulation-text: #c7f3dd;
+  --simulation-surface: #06251acc;
+  --simulation-border: #8ad5b43d;
+  --simulation-shadow: #001a151c;
+  --simulation-muted: #b5dbcb;
+  --simulation-mode-surface: #04291a94;
+  --simulation-wake: #dcf6b4;
+  --simulation-pause-border: #8ad5b452;
+  --simulation-hover-text: #effff5;
+  --simulation-hover-surface: #164b32ed;
+  --simulation-hover-border: #b4f7d5;
+  --simulation-ring: #c9fce1;
+  --simulation-hint-text: #d8f5e6;
+  --simulation-hint-surface: #06251ad9;
+  --simulation-hint-border: #9de7bf33;
+}
+
 /* 01 · 透视平面：需要更换主图时，只校准这一组位置与角度 */
 .simulation-surface {
   --screen-left: 31.75%;
@@ -64,9 +89,9 @@ html[data-theme="dark"] .simulation-canvas {
 }
 
 .simulation-hitbox:focus-visible {
-  outline: 2px solid #aef6d2;
+  outline: 2px solid var(--simulation-focus);
   outline-offset: -3px;
-  background: #7fe5ba06;
+  background: var(--simulation-focus-fill);
 }
 
 .simulation-bar {
@@ -78,7 +103,7 @@ html[data-theme="dark"] .simulation-canvas {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #c7f3dd;
+  color: var(--simulation-text);
   font-size: 12px;
   line-height: 1.3;
   white-space: nowrap;
@@ -87,21 +112,21 @@ html[data-theme="dark"] .simulation-canvas {
 
 .simulation-tag {
   padding: 5px 8px;
-  background: #06251acc;
-  border: 1px solid #8ad5b43d;
+  background: var(--simulation-surface);
+  border: 1px solid var(--simulation-border);
   border-radius: 6px;
-  box-shadow: 0 2px 8px #001a151c;
+  box-shadow: 0 2px 8px var(--simulation-shadow);
 }
 
 .simulation-mode {
   padding: 3px 6px;
-  color: #b5dbcb;
-  background: #04291a94;
+  color: var(--simulation-muted);
+  background: var(--simulation-mode-surface);
   border-radius: 4px;
 }
 
 .simulation-surface[data-flow-mode="wake"] .simulation-mode {
-  color: #dcf6b4;
+  color: var(--simulation-wake);
 }
 
 .simulation-pause {
@@ -114,9 +139,9 @@ html[data-theme="dark"] .simulation-canvas {
   width: 32px;
   height: 32px;
   padding: 0;
-  color: #c7f3dd;
-  background: #06251acc;
-  border: 1px solid #8ad5b452;
+  color: var(--simulation-text);
+  background: var(--simulation-surface);
+  border: 1px solid var(--simulation-pause-border);
   border-radius: 8px;
   appearance: none;
   cursor: pointer;
@@ -149,13 +174,13 @@ html[data-theme="dark"] .simulation-canvas {
 
 .simulation-pause:hover,
 .simulation-pause:focus-visible {
-  color: #effff5;
-  background: #164b32ed;
-  border-color: #b4f7d5;
+  color: var(--simulation-hover-text);
+  background: var(--simulation-hover-surface);
+  border-color: var(--simulation-hover-border);
 }
 
 .simulation-pause:focus-visible {
-  outline: 2px solid #c9fce1;
+  outline: 2px solid var(--simulation-ring);
   outline-offset: 2px;
 }
 
@@ -171,11 +196,11 @@ html[data-theme="dark"] .simulation-canvas {
   right: 10px;
   bottom: 49px;
   padding: 5px 8px;
-  color: #d8f5e6;
+  color: var(--simulation-hint-text);
   font-size: 12px;
   line-height: 1.3;
-  background: #06251ad9;
-  border: 1px solid #9de7bf33;
+  background: var(--simulation-hint-surface);
+  border: 1px solid var(--simulation-hint-border);
   border-radius: 6px;
   opacity: 0;
   transform: translateY(3px);

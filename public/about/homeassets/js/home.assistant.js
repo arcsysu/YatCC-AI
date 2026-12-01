@@ -69,11 +69,11 @@
   const topics = {
     welcome: {
       zh: [
-        "你好，我是 Yatty，YatCC 的工作空间向导",
+        "你好，我是 Yatty!",
         "从一个想法开始，我可以帮你了解平台、选择示范场景，或找到算力、模型与文档入口\n你现在想完成什么工作？",
       ],
       en: [
-        "Hello, I'm Yatty, your YatCC workspace guide",
+        "Hello, I'm Yatty!",
         "Tell me what you want to build or explore. I can introduce the platform, suggest a workspace, and point you to compute, models, and documentation",
       ],
       links: [],

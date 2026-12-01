@@ -33,6 +33,35 @@
   let phase = 0;
   let particles = [];
 
+  // 颜色在首次显示与皮肤变更时读取一次；每帧绘制只使用缓存值
+  // 默认值用于样式尚未提供变量的独立嵌入场景
+  const paletteDefaults = {
+    line: "rgba(128, 245, 205, 0.15)",
+    particle: "#8dffdc",
+    bright: "#d5f79b",
+    ripple: "#b0ffdd",
+  };
+  const palette = { ...paletteDefaults };
+  let paletteSignature = "";
+
+  function readAppearancePalette() {
+    const signature = `${root.dataset.skin || "green"}:${root.dataset.theme || "light"}`;
+    if (signature === paletteSignature) return false;
+    const styles = window.getComputedStyle(root);
+    Object.entries(paletteDefaults).forEach(([name, fallback]) => {
+      palette[name] = styles.getPropertyValue(`--flow-${name}`).trim() || fallback;
+    });
+    paletteSignature = signature;
+    return true;
+  }
+
+  function refreshAppearance() {
+    if (readAppearancePalette()) {
+      // 即使用户已暂停或系统减少动态效果，也立即更新静态流线的配色
+      draw(phase, !canAnimate());
+    }
+  }
+
   const copy = () =>
     root.lang.startsWith("en")
       ? {
@@ -139,7 +168,7 @@
 
     // 少量底层轨迹提供连续性；原图已有丰富流线，不重复填满整个显示屏
     context.lineWidth = 0.85;
-    context.strokeStyle = "rgba(128, 245, 205, 0.15)";
+    context.strokeStyle = palette.line;
     for (let index = 0; index < 17; index += 1) {
       const lane = 0.25 + (index / 16) * 0.61;
       context.beginPath();
@@ -159,7 +188,7 @@
       const alpha = opacityAt(x, y) * (particle.bright ? 0.88 : 0.62);
       if (alpha <= 0) return;
       context.globalAlpha = alpha;
-      context.strokeStyle = particle.bright ? "#d5f79b" : "#8dffdc";
+      context.strokeStyle = particle.bright ? palette.bright : palette.particle;
       context.lineWidth = particle.bright ? 2.1 : 1.6;
       context.lineCap = "round";
       context.beginPath();
@@ -176,7 +205,7 @@
     const age = time - impulse.start;
     if (!staticFrame && age >= 0 && age < 1.1) {
       context.globalAlpha = (1 - age / 1.1) * 0.42;
-      context.strokeStyle = "#b0ffdd";
+      context.strokeStyle = palette.ripple;
       context.lineWidth = 1.4;
       context.beginPath();
       context.ellipse(impulse.x, impulse.y, 12 + age * 86, 9 + age * 50, 0, 0, Math.PI * 2);
@@ -274,11 +303,26 @@
     pointer.active = false;
   });
 
-  const appearanceObserver = new MutationObserver(() => {
+  const appearanceObserver = new MutationObserver((records) => {
+    if (
+      records.some(
+        (record) =>
+          record.target === root &&
+          (record.attributeName === "data-skin" || record.attributeName === "data-theme"),
+      )
+    ) {
+      refreshAppearance();
+    }
     updateControls();
     synchronizePlayback();
   });
-  appearanceObserver.observe(root, { attributes: true, attributeFilter: ["lang", "data-theme"] });
+  appearanceObserver.observe(root, {
+    attributes: true,
+    attributeFilter: ["lang", "data-theme", "data-skin"],
+  });
+  // 外观模块主动通知，属性观察仍兼容直接修改 HTML 的人工维护场景
+  // 签名缓存让事件与属性观察同时发生时不会重复读取计算样式
+  document.addEventListener("yatcc:appearance-change", refreshAppearance);
   appearanceObserver.observe(hero, { attributes: true, attributeFilter: ["class"] });
   document.addEventListener("visibilitychange", synchronizePlayback);
   reducedMotion.addEventListener("change", () => {
@@ -289,6 +333,7 @@
     pointer.active = false;
   });
 
+  readAppearancePalette();
   surface.classList.add("is-ready");
   updateControls();
   resize();

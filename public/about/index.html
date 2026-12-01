@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-skin="green">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,7 +20,11 @@
     <link rel="stylesheet" href="./homeassets/css/home.robot.css" />
     <link rel="stylesheet" href="./homeassets/css/home.simulation.css" />
     <link rel="stylesheet" href="./homeassets/css/home.assistant.css" />
+    <!-- 配色皮肤集中覆盖组件颜色，外观控件单独维护 -->
+    <link rel="stylesheet" href="./homeassets/css/home.skins.css" />
+    <link rel="stylesheet" href="./homeassets/css/home.appearance.css" />
     <script src="./homeassets/js/home.js" defer></script>
+    <script src="./homeassets/js/home.appearance.js" defer></script>
     <script src="./homeassets/js/home.robot.js" defer></script>
     <script src="./homeassets/js/home.simulation.js" defer></script>
     <script src="./homeassets/js/home.assistant.js" defer></script>
@@ -93,6 +97,104 @@
           <a href="#news" data-en="News">最新动态</a>
         </nav>
         <div class="nav-actions">
+          <!-- 外观面板：配色与明暗独立选择，四种组合共享同一套内容与交互 -->
+          <div class="appearance-selector" id="appearance-selector">
+            <button
+              class="appearance-toggle"
+              id="appearance-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="appearance-panel"
+              aria-label="选择页面皮肤"
+              title="选择页面皮肤"
+            >
+              <span class="appearance-swatch" aria-hidden="true"></span>
+              <span id="appearance-label" class="appearance-toggle-label">中大绿</span>
+            </button>
+            <section
+              class="appearance-panel"
+              id="appearance-panel"
+              role="dialog"
+              aria-modal="false"
+              aria-labelledby="appearance-title"
+              hidden
+            >
+              <div class="appearance-heading">
+                <div>
+                  <p class="appearance-kicker">APPEARANCE</p>
+                  <h2 id="appearance-title" data-en="Set the atmosphere">切换工作氛围</h2>
+                </div>
+                <button
+                  class="appearance-close"
+                  id="appearance-close"
+                  type="button"
+                  aria-label="收起外观设置"
+                  data-en-aria-label="Close appearance settings"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 6 12 12M18 6 6 18"></path>
+                  </svg>
+                </button>
+              </div>
+              <fieldset class="appearance-fieldset">
+                <legend data-en="Color palette">品牌配色</legend>
+                <div class="skin-options">
+                  <button
+                    class="skin-option"
+                    type="button"
+                    data-skin-option="green"
+                    aria-pressed="true"
+                  >
+                    <span class="skin-preview skin-preview-green" aria-hidden="true">
+                      <span class="skin-preview-window"><i></i><i></i><i></i></span>
+                      <span class="skin-preview-orbit"></span>
+                    </span>
+                    <span class="skin-option-caption">
+                      <strong data-en="SYSU Green">中大绿</strong>
+                      <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+                    </span>
+                    <span class="skin-option-note" data-en="Grounded &amp; focused"
+                      >沉静 · 专注</span
+                    >
+                  </button>
+                  <button
+                    class="skin-option"
+                    type="button"
+                    data-skin-option="purple"
+                    aria-pressed="false"
+                  >
+                    <span class="skin-preview skin-preview-purple" aria-hidden="true">
+                      <span class="skin-preview-window"><i></i><i></i><i></i></span>
+                      <span class="skin-preview-orbit"></span>
+                    </span>
+                    <span class="skin-option-caption">
+                      <strong data-en="Nebula Violet">星云紫</strong>
+                      <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+                    </span>
+                    <span class="skin-option-note" data-en="Expressive &amp; curious"
+                      >灵感 · 探索</span
+                    >
+                  </button>
+                </div>
+              </fieldset>
+              <fieldset class="appearance-fieldset appearance-mode-fieldset">
+                <legend data-en="Brightness">明暗模式</legend>
+                <div class="appearance-modes">
+                  <button type="button" data-mode-option="light" aria-pressed="true">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>
+                    <span data-en="Light">明色</span>
+                  </button>
+                  <button type="button" data-mode-option="dark" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+                    <span data-en="Dark">暗色</span>
+                  </button>
+                </div>
+              </fieldset>
+              <p class="appearance-footnote" data-en="Instant preview · Your choice is remembered">
+                即时切换 · 自动记忆
+              </p>
+            </section>
+          </div>
           <!-- 原生开关：选中表示暗色，太阳与月亮提示两种外观 -->
           <button
             class="theme-toggle"
@@ -713,7 +815,7 @@
               <span class="i18n-text" data-en="Systems research,">系统研究，</span><br /><span
                 class="i18n-text"
                 data-en="grounded in real work"
-                >在真实工作中开展</span
+                >连接前沿与实践</span
               >
             </h2>
             <p
@@ -762,7 +864,7 @@
                 <svg class="icon"><use href="#icon-check"></use></svg>
                 <div>
                   <span data-en="Teaching innovation">教学创新</span>
-                  <h3 data-en="AI Adoption in Teaching Case">教师人工智能应用培育案例</h3>
+                  <h3 data-en="AI Adoption in Teaching Case">教育部人工智能应用推荐案例</h3>
                 </div>
               </li>
               <li>
