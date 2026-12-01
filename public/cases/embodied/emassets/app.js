@@ -309,11 +309,11 @@
       reportSource === "example"
         ? say(
             "ILLUSTRATIVE DATA · These numbers demonstrate the report format. They are not measured YatCC results.",
-            "示例数据 · 下列数值仅用于演示报告格式，并非 YatCC 实测结果。",
+            "示例数据 · 下列数值仅用于演示报告格式，并非 YatCC 实测结果",
           )
         : say(
             "USER-PROVIDED DATA · Displayed locally in your browser; not uploaded or independently verified.",
-            "用户提供的数据 · 仅在浏览器本地展示，未上传，也未经独立核验。",
+            "用户提供的数据 · 仅在浏览器本地展示，未上传，也未经独立核验",
           );
     const body = $("report-rows"),
       bars = $("report-bars");
