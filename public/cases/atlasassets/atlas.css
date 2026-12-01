@@ -1,0 +1,176 @@
+/* 导览首屏。案例页的公共导航与设计变量见同目录的 series.css。 */
+.at-hero {
+  overflow: hidden;
+  background: var(--ws-dark);
+  color: #f8f9ee;
+}
+.at-hero-grid {
+  display: grid;
+  grid-template-columns: 49% 51%;
+  min-height: clamp(350px, 31vw, 470px);
+  align-items: center;
+}
+.at-copy {
+  padding: 30px 0;
+}
+.at-copy .ws-eyebrow {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  color: #c3d9cd;
+}
+.at-copy .ws-eyebrow:before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--ws-mint);
+}
+.at-copy h1 {
+  margin: 15px 0;
+  font: 520 clamp(4rem, 6vw, 6.6rem) / 0.95 var(--ws-sans);
+  letter-spacing: -0.072em;
+}
+.at-copy h1 em {
+  display: block;
+  font:
+    italic 400 1.18em/0.9 "Baskerville",
+    "Times New Roman",
+    serif;
+  color: var(--ws-mint);
+}
+.at-copy p:not(.ws-eyebrow) {
+  color: #c7d4cb;
+  font-size: 1.04rem;
+  max-width: 32em;
+  margin: 0;
+}
+.at-plate {
+  margin: 0;
+  position: relative;
+  align-self: stretch;
+  background: radial-gradient(ellipse at center, #213b39, transparent 70%);
+}
+.at-plate:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#9fbea81a 1px, transparent 1px),
+    linear-gradient(90deg, #9fbea81a 1px, transparent 1px);
+  background-size: 41px 41px;
+  mask-image: radial-gradient(ellipse, black 10%, transparent 72%);
+}
+.at-plate img {
+  position: absolute;
+  inset: 2% 0;
+  width: 100%;
+  height: 96%;
+  object-fit: contain;
+}
+.at-plate figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+  color: #b0c4ba;
+  font: 0.75rem var(--ws-mono);
+}
+.at-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 23px);
+}
+.at-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fcfdf7;
+  color: var(--ws-ink);
+  text-decoration: none;
+  border: 1px solid var(--ws-rule);
+  border-radius: 6px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.at-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px #1c302718;
+}
+.at-card img {
+  height: auto;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.95;
+  object-fit: cover;
+}
+.at-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(15px, 1.4vw, 22px);
+}
+.at-type {
+  color: #48635a;
+  font: 600 0.76rem/1.5 var(--ws-mono);
+  text-transform: uppercase;
+}
+.at-card h3 {
+  margin: 6px 0;
+  font: 640 clamp(1.32rem, 1.75vw, 1.9rem) / 1.23 var(--ws-sans);
+  letter-spacing: -0.04em;
+}
+.at-card p {
+  color: var(--ws-muted);
+  margin: 0 0 16px;
+  line-height: 1.65;
+}
+.at-open {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--ws-rule);
+  font-size: 0.93rem;
+  font-weight: 650;
+}
+@media (max-width: 1090px) {
+  .at-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .at-hero-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .at-copy {
+    padding: 24px 0 0;
+  }
+  .at-copy h1 {
+    font-size: clamp(3.1rem, 10vw, 4.1rem);
+  }
+  .at-copy h1 em {
+    display: inline;
+    font-size: 1.03em;
+  }
+  .at-plate {
+    height: 180px;
+  }
+  .at-plate img {
+    left: 6%;
+  }
+}
+@media (max-width: 520px) {
+  .at-cards {
+    grid-template-columns: 1fr;
+  }
+  .at-card img {
+    aspect-ratio: 2.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-card {
+    transition: none;
+  }
+  .at-card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101d20" />
+    <title>YatCC · 具身智能</title>
+    <link rel="stylesheet" href="emassets/styles.css" />
+    <link rel="stylesheet" href="emassets/series.css" />
+    <script defer src="emassets/series.js"></script>
+    <script defer src="emassets/app.js"></script>
+  </head>
+  <body data-title-zh="YatCC · 具身智能" data-title-en="Embodied Workspace · YatCC">
+    <a class="ws-bypass" href="#main"><span data-english="Skip to content">跳至正文</span></a>
+
+    <!-- series-nav:start -->
+    <header class="ws-shell">
+      <div class="ws-wrap ws-shell-inner">
+        <a class="ws-home" data-route href="../index.html"
+           aria-label="YatCC Workspace Atlas">
+          <svg class="ws-logo" viewBox="0 0 36 36" aria-hidden="true"
+               fill="none" stroke="currentColor" stroke-width="4">
+            <path d="m3 5 14 14v12M12 4l10 10L32 4M26 17l6-6"/>
+          </svg>
+          <strong>YatCC</strong>
+          <span class="ws-wordmark">Workspace Atlas</span>
+        </a>
+        <div class="ws-toolbar">
+          <nav class="ws-menu" aria-label="工作空间导航"
+               data-aria-zh="工作空间导航" data-aria-en="Workspace navigation">
+            <a data-route href="../index.html"
+               data-english="Index">总览</a>
+            <a data-route href="../teaching/index.html"
+               data-english="Teaching">教学实践</a>
+            <a data-route href="../hpc/index.html"
+               data-english="HPC">科学计算</a>
+            <a data-route href="index.html" aria-current="page"
+               data-english="Embodied">具身智能</a>
+            <a data-route href="../codegen/index.html"
+               data-english="Code Gen">代码生成</a>
+          </nav>
+          <button type="button" class="ws-language" data-language-toggle
+                  aria-label="Switch to English">EN</button>
+        </div>
+      </div>
+    </header>
+    <!-- series-nav:end -->
+    <main id="main">
+      <!-- 场景标题、摘要、主操作及插图。 -->
+      <section class="ws-intro">
+        <div class="ws-wrap ws-intro-grid">
+          <div>
+            <p class="ws-eyebrow" lang="en">Embodied Workspace</p>
+            <h1 data-english="Microduck motion policies">Microduck 运动策略</h1>
+            <p
+              class="ws-lede"
+              data-english="Watch Microduck move in the browser, configure a training or fine-tuning experiment, and compare policies using the same metrics."
+            >
+              在浏览器中观察机器人行走，配置训练或微调实验，再用相同指标比较策略表现
+            </p>
+            <a class="ws-button" href="#workspace"
+              ><span data-english="Explore the robotics lab">体验机器人实验台</span></a
+            >
+          </div>
+          <figure class="ws-art">
+            <img src="emassets/robot.webp" width="900" height="490" alt="" />
+            <figcaption class="ws-caption">
+              <span data-english="Microduck · Pollen Robotics">Microduck · Pollen Robotics</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <!-- 以下为本场景的独立实验内容。 -->
+      <section class="section wrap" id="workspace">
+        <div class="section-heading">
+          <div>
+            <p
+              class="eyebrow"
+              data-en="Your browser. Your experiment."
+              data-zh="一个浏览器，一次完整探索"
+            >
+              一个浏览器，一次完整探索
+            </p>
+            <h2 data-en="Meet. Train. Make it yours." data-zh="体验、训练，创造新技能">
+              体验、训练，创造新技能
+            </h2>
+          </div>
+          <p
+            class="section-intro"
+            data-en="Try the official simulator, prepare a training configuration, and explore how policies are evaluated."
+            data-zh="体验官方仿真，准备训练配置，了解如何验证和比较运动策略"
+          >
+            体验官方仿真，准备训练配置，了解如何验证和比较运动策略
+          </p>
+        </div>
+        <div class="workbench">
+          <div class="workbench-bar">
+            <div class="tablist" role="tablist" aria-label="Workspace views">
+              <button
+                class="tab active"
+                id="tab-play"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-play"
+                data-tab="play"
+                data-en="Play &amp; interact"
+                data-zh="仿真交互"
+              >
+                仿真交互
+              </button>
+              <button
+                class="tab"
+                id="tab-train"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-train"
+                tabindex="-1"
+                data-tab="train"
+                data-en="Train &amp; adapt"
+                data-zh="训练与微调"
+              >
+                训练与微调
+              </button>
+              <button
+                class="tab"
+                id="tab-evaluate"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-evaluate"
+                tabindex="-1"
+                data-tab="evaluate"
+                data-en="Evaluate"
+                data-zh="策略评测"
+              >
+                策略评测
+              </button>
+            </div>
+            <span class="preview-badge" data-en="Reference workspace" data-zh="示范工作空间"
+              >示范工作空间</span
+            >
+          </div>
+
+          <!-- 04.1 · 官方浏览器仿真；iframe 由脚本按需加载 -->
+          <div class="panel active" id="panel-play" role="tabpanel" aria-labelledby="tab-play">
+            <div class="simulator" id="simulator">
+              <div class="sim-placeholder" id="sim-placeholder">
+                <div class="sim-grid"></div>
+                <img
+                  src="emassets/microduck-squad.webp"
+                  alt="Microduck official robot lineup"
+                  width="1839"
+                  height="638"
+                  loading="lazy"
+                />
+                <div class="sim-welcome">
+                  <span class="micro-label">MUJOCO × ONNX</span>
+                  <h3 data-en="Take your first steps." data-zh="迈出第一步">迈出第一步</h3>
+                  <p
+                    data-en="A real physics simulation, running in your browser."
+                    data-zh="在浏览器中运行真实的物理仿真"
+                  >
+                    在浏览器中运行真实的物理仿真
+                  </p>
+                  <button
+                    class="button mint"
+                    id="load-simulator"
+                    type="button"
+                    data-en="Launch official simulator"
+                    data-zh="启动官方仿真器"
+                  >
+                    启动官方仿真器
+                  </button>
+                </div>
+              </div>
+            </div>
+            <aside class="sim-sidebar">
+              <p class="eyebrow" data-en="Browser interaction" data-zh="浏览器交互">浏览器交互</p>
+              <h3
+                data-en="Get a feel&lt;br&gt;for the robot."
+                data-zh="从交互中，&lt;br&gt;理解机器人。"
+              >
+                从交互中，<br />理解机器人
+              </h3>
+              <p
+                data-en="Explore a trained policy before starting your own experiment. Move, turn, sit and stand using the simulator’s controls."
+                data-zh="先体验已有运动策略，再开始自己的实验。使用仿真器内的控制，尝试移动、转向、坐下与起立"
+              >
+                先体验已有运动策略，再开始自己的实验。使用仿真器内的控制，尝试移动、转向、坐下与起立
+              </p>
+              <div class="key-row">
+                <kbd>W</kbd>
+                <kbd>A</kbd>
+                <kbd>S</kbd>
+                <kbd>D</kbd>
+                <span data-en="Move" data-zh="移动">移动</span>
+              </div>
+              <div class="key-row">
+                <kbd>R</kbd>
+                <span data-en="Sit / stand" data-zh="坐下 / 起立">坐下 / 起立</span>
+              </div>
+              <div class="key-row">
+                <kbd>Space</kbd>
+                <span data-en="Reset" data-zh="重置">重置</span>
+              </div>
+              <a
+                class="text-link"
+                href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator"
+                target="_blank"
+                rel="noopener"
+                data-en="Open simulator in a new tab"
+                data-zh="在新标签页打开仿真器"
+                >在新标签页打开仿真器</a
+              >
+              <p
+                class="small-note"
+                data-en="Official Pollen Robotics Space. Loading depends on your network and device. This simulator runs locally in the browser; it is not a YatCC GPU training session."
+                data-zh="由 Pollen Robotics 官方 Space 提供。加载取决于网络和设备；此处仿真在浏览器本地运行，并非 YatCC GPU 训练作业"
+              >
+                由 Pollen Robotics 官方 Space
+                提供。加载取决于网络和设备；此处仿真在浏览器本地运行，并非 YatCC GPU 训练作业
+              </p>
+              <p id="sim-status" class="small-note" role="status" aria-live="polite"></p>
+            </aside>
+          </div>
+
+          <!-- 04.2 · 训练与微调表单；仅生成本地配置 -->
+          <div class="panel" id="panel-train" role="tabpanel" aria-labelledby="tab-train" hidden>
+            <div class="training-form">
+              <p class="eyebrow" data-en="Experiment setup" data-zh="实验准备">实验准备</p>
+              <h3
+                data-en="Give the next skill a starting point."
+                data-zh="为下一个技能，准备起点"
+              >
+                为下一个技能，准备起点
+              </h3>
+              <p
+                data-en="Build a reviewable configuration for OL Lab. The setup below generates files locally; GPU training and AI Hub calls require a connected YatCC project."
+                data-zh="为 OL Lab 准备可审查的实验配置。这里在本地生成文件；实际 GPU 训练与 AI Hub 调用需要接入 YatCC 项目"
+              >
+                为 OL Lab 准备可审查的实验配置。这里在本地生成文件；实际 GPU 训练与 AI Hub
+                调用需要接入 YatCC 项目
+              </p>
+              <form id="experiment-form">
+                <div class="field-grid">
+                  <label>
+                    <span data-en="Behavior" data-zh="目标行为">目标行为</span>
+                    <select id="task">
+                      <option
+                        value="Mjlab-Velocity-Flat-MicroDuck"
+                        data-en="Walk · flat terrain"
+                        data-zh="行走 · 平坦地形"
+                      >
+                        行走 · 平坦地形
+                      </option>
+                      <option
+                        value="Mjlab-Velocity-Rough-MicroDuck"
+                        data-en="Walk · rough terrain"
+                        data-zh="行走 · 复杂地形"
+                      >
+                        行走 · 复杂地形
+                      </option>
+                      <option
+                        value="Mjlab-StandUp-Flat-MicroDuck"
+                        data-en="Stand up · recovery"
+                        data-zh="起立 · 跌倒恢复"
+                      >
+                        起立 · 跌倒恢复
+                      </option>
+                    </select>
+                  </label>
+                  <label>
+                    <span data-en="Training mode" data-zh="训练方式">训练方式</span>
+                    <select id="mode">
+                      <option value="train" data-en="Train a new policy" data-zh="从头训练策略">
+                        从头训练策略
+                      </option>
+                      <option
+                        value="resume"
+                        data-en="Resume the same task"
+                        data-zh="同任务继续训练"
+                      >
+                        同任务继续训练
+                      </option>
+                      <option
+                        value="adapt"
+                        data-en="Adapt from a checkpoint"
+                        data-zh="基于检查点微调适配"
+                      >
+                        基于检查点微调适配
+                      </option>
+                    </select>
+                  </label>
+                  <label>
+                    <span data-en="Parallel environments" data-zh="并行仿真环境数"
+                      >并行仿真环境数</span
+                    >
+                    <select id="envs">
+                      <option>512</option>
+                      <option>1024</option>
+                      <option selected>4096</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span data-en="Compute request" data-zh="算力需求">算力需求</span>
+                    <input value="1 × CUDA GPU · OL Lab" readonly />
+                  </label>
+                </div>
+                <label id="checkpoint-field" hidden>
+                  <span data-en="Training checkpoint (.pt)" data-zh="训练检查点（.pt）"
+                    >训练检查点（.pt）</span
+                  >
+                  <input
+                    id="checkpoint"
+                    placeholder="/workspace/checkpoints/model.pt"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <small
+                    data-en="Use a compatible training checkpoint. ONNX inference files cannot resume training. For adaptation, review the reward and observation/action definitions."
+                    data-zh="需使用兼容的训练检查点，ONNX 推理文件不能直接用于续训；策略适配时需审查奖励函数及观测、动作定义"
+                    >需使用兼容的训练检查点，ONNX
+                    推理文件不能直接用于续训。策略适配时需审查奖励函数及观测、动作定义</small
+                  >
+                </label>
+                <button
+                  class="button mint"
+                  type="submit"
+                  data-en="Prepare experiment"
+                  data-zh="生成实验配置"
+                >
+                  生成实验配置
+                </button>
+                <p id="form-error" role="alert"></p>
+              </form>
+            </div>
+            <aside class="training-output">
+              <div class="output-label">
+                <span data-en="Review before running" data-zh="执行前审查">执行前审查</span>
+                <span class="outline-chip" data-en="Backend not connected" data-zh="后端待接入"
+                  >后端待接入</span
+                >
+              </div>
+              <div id="plan-empty">
+                <div class="empty-icon">{ }</div>
+                <h4 data-en="Your experiment starts here." data-zh="从一份明确的实验计划开始">
+                  从一份明确的实验计划开始
+                </h4>
+                <p
+                  data-en="Choose a behavior and training mode. Download a configuration and command for your project’s GPU environment."
+                  data-zh="选择目标行为和训练方式，下载配置和命令，在项目的 GPU 环境中运行"
+                >
+                  选择目标行为和训练方式，下载配置和命令，在项目的 GPU 环境中运行
+                </p>
+              </div>
+              <div id="plan-result" hidden>
+                <h4 id="plan-title"></h4>
+                <pre><code id="command-preview"></code></pre>
+                <p id="plan-note"></p>
+                <div class="button-row">
+                  <button
+                    class="button mint small"
+                    id="download-plan"
+                    type="button"
+                    data-en="Download configuration"
+                    data-zh="下载实验配置"
+                  >
+                    下载实验配置
+                  </button>
+                  <button
+                    class="button ghost small"
+                    id="copy-command"
+                    type="button"
+                    data-en="Copy command"
+                    data-zh="复制命令"
+                  >
+                    复制命令
+                  </button>
+                </div>
+                <p class="small-note" id="copy-status" role="status"></p>
+              </div>
+              <div class="assistant-note">
+                <strong>AI Hub</strong>
+                <p
+                  data-en="In the connected workflow, a model helps review reward settings, explain training logs and suggest the next experiment. Token calls support research decisions; the learned policy controls motion."
+                  data-zh="接入后，模型辅助审查奖励配置、解释训练日志和提出下一轮实验建议；Token 服务支撑研究决策，运动控制由训练好的策略完成"
+                >
+                  接入后，模型辅助审查奖励配置、解释训练日志和提出下一轮实验建议；Token
+                  服务支撑研究决策，运动控制由训练好的策略完成
+                </p>
+              </div>
+            </aside>
+          </div>
+
+          <!-- 04.3 · 本地评测报告导入与比较 -->
+          <div
+            class="panel eval-panel"
+            id="panel-evaluate"
+            role="tabpanel"
+            aria-labelledby="tab-evaluate"
+            hidden
+          >
+            <div class="eval-heading">
+              <div>
+                <p class="eyebrow" data-en="Evidence before deployment" data-zh="用证据验证策略">
+                  用证据验证策略
+                </p>
+                <h3
+                  data-en="Compare the behavior.&lt;br&gt;Keep the experiment."
+                  data-zh="比较行为表现，&lt;br&gt;保留实验依据"
+                >
+                  比较行为表现，<br />保留实验依据
+                </h3>
+              </div>
+              <div class="eval-actions">
+                <button
+                  class="button mint small"
+                  id="example-report"
+                  type="button"
+                  data-en="View example report"
+                  data-zh="查看示例报告"
+                >
+                  查看示例报告
+                </button>
+                <label class="button ghost small file-button">
+                  <span data-en="Import evaluation JSON" data-zh="导入评测 JSON"
+                    >导入评测 JSON</span
+                  >
+                  <input id="report-file" type="file" accept=".json,application/json" />
+                </label>
+              </div>
+            </div>
+            <p
+              class="report-status"
+              id="report-status"
+              role="status"
+              data-en="Import your experiment’s summary, or explore an explicitly illustrative report. No training measurements have been collected by this page."
+              data-zh="导入实际实验摘要，或查看明确标注的演示报告；本页面尚未采集训练测量结果"
+            >
+              导入实际实验摘要，或查看明确标注的演示报告；本页面尚未采集训练测量结果
+            </p>
+            <div id="evaluation-results" hidden>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-en="Policy / run" data-zh="策略 / 实验">策略 / 实验</th>
+                      <th data-en="Tracking error ↓" data-zh="速度跟踪误差 ↓">速度跟踪误差 ↓</th>
+                      <th data-en="Fall rate ↓" data-zh="跌倒率 ↓">跌倒率 ↓</th>
+                      <th data-en="Episodes" data-zh="评测回合">评测回合</th>
+                    </tr>
+                  </thead>
+                  <tbody id="report-rows"></tbody>
+                </table>
+              </div>
+              <div
+                id="report-bars"
+                class="report-bars"
+                aria-label="Velocity tracking error comparison"
+              ></div>
+            </div>
+            <div class="evaluation-checks">
+              <div>
+                <strong data-en="Same conditions" data-zh="统一条件">统一条件</strong>
+                <p
+                  data-en="Match terrain, commands, duration and random seeds before comparing policies."
+                  data-zh="在相同地形、指令、时长和随机种子下比较策略"
+                >
+                  在相同地形、指令、时长和随机种子下比较策略
+                </p>
+              </div>
+              <div>
+                <strong data-en="Traceable outputs" data-zh="结果可追溯">结果可追溯</strong>
+                <p
+                  data-en="Keep checkpoints, configurations, videos and software revisions with each run."
+                  data-zh="为每次实验保存检查点、配置、视频与软件版本"
+                >
+                  为每次实验保存检查点、配置、视频与软件版本
+                </p>
+              </div>
+              <div>
+                <strong data-en="Simulation first" data-zh="先仿真验证">先仿真验证</strong>
+                <p
+                  data-en="Export ONNX after validation. Physical-robot deployment remains a separate, supervised step."
+                  data-zh="验证后导出 ONNX；实机部署是需要人员监督的独立环节"
+                >
+                  验证后导出 ONNX；实机部署是需要人员监督的独立环节
+                </p>
+              </div>
+            </div>
+            <details class="schema">
+              <summary data-en="Evaluation file format" data-zh="评测文件格式">
+                评测文件格式
+              </summary>
+              <pre>
+{"runs":[{"name":"my-policy","tracking_error":0.12,"fall_rate":5,"episodes":100}]}</pre
+              >
+              <p
+                data-en="tracking_error: m/s; fall_rate: percentage (0–100). Use measurements from comparable test conditions. Example values above describe the file format only."
+                data-zh="tracking_error 单位为 m/s；fall_rate 为百分数（0—100）。请使用相同测试条件下的测量数据；上方数值仅用于说明文件格式"
+              >
+                tracking_error 单位为 m/s；fall_rate
+                为百分数（0—100）；请使用相同测试条件下的测量数据。上方数值仅用于说明文件格式
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="platform-section" id="platform">
+        <div class="wrap platform-grid">
+          <div>
+            <p class="eyebrow" data-en="Powered by YatCC" data-zh="由 YatCC 连接">由 YatCC 连接</p>
+            <h2
+              data-en="Intelligence meets&lt;br&gt;the infrastructure."
+              data-zh="让智能与算力，&lt;br&gt;进入同一次实验"
+            >
+              让智能与算力，<br />进入同一次实验
+            </h2>
+            <p
+              data-en="The reference architecture separates reasoning, learning and interaction—while keeping them together in one project."
+              data-zh="参考架构明确区分推理、学习和交互，并将它们组织在同一个项目中"
+            >
+              参考架构明确区分推理、学习和交互，并将它们组织在同一个项目中
+            </p>
+          </div>
+          <div class="platform-stack">
+            <article>
+              <span class="module-name">OL Lab</span>
+              <div>
+                <h3 data-en="The place policies learn." data-zh="让运动策略在算力上学习。">
+                  让运动策略在算力上学习
+                </h3>
+                <p
+                  data-en="Container environments, CUDA GPUs and managed training jobs. Run mjlab / MuJoCo Warp + PPO, retain checkpoints and export validated policies."
+                  data-zh="通过容器环境、CUDA GPU 与训练作业管理，运行 mjlab / MuJoCo Warp + PPO，保存检查点并导出已验证策略"
+                >
+                  通过容器环境、CUDA GPU 与训练作业管理，运行 mjlab / MuJoCo Warp +
+                  PPO，保存检查点并导出已验证策略
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="module-name lavender">AI Hub</span>
+              <div>
+                <h3 data-en="A research partner for every run." data-zh="让每轮实验都有智能辅助">
+                  让每轮实验都有智能辅助
+                </h3>
+                <p
+                  data-en="Models and Token services for task planning, configuration assistance, code review and log analysis. Track model usage alongside experiment context."
+                  data-zh="通过模型与 Token 服务辅助任务规划、配置生成、代码审查和日志分析，结合实验上下文记录模型用量"
+                >
+                  通过模型与 Token
+                  服务辅助任务规划、配置生成、代码审查和日志分析，结合实验上下文记录模型用量
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="module-name white-chip" data-en="Browser" data-zh="浏览器">浏览器</span>
+              <div>
+                <h3 data-en="The place you explore." data-zh="交互、观察与判断的入口">
+                  交互、观察与判断的入口
+                </h3>
+                <p
+                  data-en="Interact with the simulated robot, review experiments and compare outcomes. The motion policy runs independently of language-model Token generation."
+                  data-zh="与仿真机器人交互、审查实验并比较结果；运动策略独立执行，不依赖大模型逐帧生成 Token"
+                >
+                  与仿真机器人交互、审查实验并比较结果；运动策略独立执行，不依赖大模型逐帧生成
+                  Token
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap" id="workflow">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-en="From an idea to an experiment" data-zh="从想法到可复现实验">
+              从想法到可复现实验
+            </p>
+            <h2
+              data-en="One project.&lt;br&gt;A complete learning loop."
+              data-zh="一个项目，&lt;br&gt;贯通学习与验证"
+            >
+              一个项目，<br />贯通学习与验证
+            </h2>
+          </div>
+          <p
+            class="section-intro"
+            data-en="A reusable path for research, engineering and teaching. Explore each stage of the proposed integration."
+            data-zh="为科研、工程与教学复用同一条路径；点击查看各阶段的接入方式"
+          >
+            为科研、工程与教学复用同一条路径。点击查看各阶段的接入方式
+          </p>
+        </div>
+        <div class="workflow-buttons" role="group" aria-label="Workflow stages">
+          <button
+            class="workflow-step selected"
+            data-step="0"
+            aria-pressed="true"
+            data-en="Describe"
+            data-zh="描述目标"
+          >
+            描述目标
+          </button>
+          <button
+            class="workflow-step"
+            data-step="1"
+            aria-pressed="false"
+            data-en="Prepare"
+            data-zh="准备实验"
+          >
+            准备实验
+          </button>
+          <button
+            class="workflow-step"
+            data-step="2"
+            aria-pressed="false"
+            data-en="Train &amp; adapt"
+            data-zh="训练适配"
+          >
+            训练适配
+          </button>
+          <button
+            class="workflow-step"
+            data-step="3"
+            aria-pressed="false"
+            data-en="Evaluate"
+            data-zh="评测交互"
+          >
+            评测交互
+          </button>
+          <button
+            class="workflow-step"
+            data-step="4"
+            aria-pressed="false"
+            data-en="Reproduce"
+            data-zh="保存复现"
+          >
+            保存复现
+          </button>
+        </div>
+        <div class="workflow-detail">
+          <div class="workflow-text" aria-live="polite">
+            <span id="step-module" class="eyebrow"></span>
+            <h3 id="step-title"></h3>
+            <p id="step-copy"></p>
+            <div class="step-output">
+              <span data-en="Output" data-zh="产出">产出</span>
+              <strong id="step-output"></strong>
+            </div>
+          </div>
+          <figure class="video-card">
+            <video
+              controls
+              playsinline
+              muted
+              preload="none"
+              poster="emassets/microduck-playtime.jpg"
+            >
+              <source src="emassets/microduck-roller-skating.mp4" type="video/mp4" />
+            </video>
+            <figcaption
+              data-en="Upstream robot footage · Pollen Robotics. Illustrates Microduck behavior, not a YatCC training result."
+              data-zh="上游机器人实拍 · Pollen Robotics；用于展示 Microduck 行为，并非 YatCC 训练成果"
+            >
+              上游机器人实拍 · Pollen Robotics；用于展示 Microduck 行为，并非 YatCC 训练成果
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="foundation-section" id="foundation">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-en="Built on open work" data-zh="立足开放生态">
+                立足开放生态
+              </p>
+              <h2
+                data-en="Open foundations.&lt;br&gt;Room to build."
+                data-zh="开放的基础，&lt;br&gt;持续探索的空间"
+              >
+                开放的基础，<br />持续探索的空间
+              </h2>
+            </div>
+            <p
+              class="section-intro"
+              data-en="Microduck is developed by Pollen Robotics, part of Hugging Face. YatCC contributes the workspace integration design and the path from compute to experimentation."
+              data-zh="Microduck 由 Hugging Face 旗下 Pollen Robotics 开发；YatCC 围绕工作空间集成，连接计算资源与实验流程"
+            >
+              Microduck 由 Hugging Face 旗下 Pollen Robotics 开发；YatCC
+              围绕工作空间集成，连接计算资源与实验流程
+            </p>
+          </div>
+          <div class="source-list">
+            <a href="https://github.com/pollen-robotics/microduck" target="_blank" rel="noopener">
+              <span class="source-type">ROBOT SOFTWARE</span>
+              <strong>pollen-robotics / microduck</strong>
+              <span data-en="Robot control and deployment" data-zh="机器人控制与策略部署"
+                >机器人控制与策略部署</span
+              >
+              <span class="source-link">GitHub</span>
+            </a>
+            <a
+              href="https://github.com/pollen-robotics/microduck_rl"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="source-type">LEARNING</span>
+              <strong>pollen-robotics / microduck_rl</strong>
+              <span
+                data-en="GPU training, checkpoints and ONNX export"
+                data-zh="GPU 训练、检查点与 ONNX 导出"
+                >GPU 训练、检查点与 ONNX 导出</span
+              >
+              <span class="source-link">GitHub</span>
+            </a>
+            <a
+              href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="source-type">INTERACTION</span>
+              <strong>Microduck Simulator</strong>
+              <span data-en="MuJoCo + ONNX in your browser" data-zh="浏览器中的 MuJoCo + ONNX"
+                >浏览器中的 MuJoCo + ONNX</span
+              >
+              <span class="source-link">Hugging Face</span>
+            </a>
+            <a
+              href="https://github.com/pollen-robotics/microduck_rl/blob/develop/docs/training_checkpoints.md"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="source-type">REPRODUCIBILITY</span>
+              <strong data-en="Training checkpoints" data-zh="训练检查点">训练检查点</strong>
+              <span data-en="Resume, warm start and compatibility" data-zh="续训、热启动与兼容性"
+                >续训、热启动与兼容性</span
+              >
+              <span class="source-link">Docs</span>
+            </a>
+          </div>
+          <p
+            class="license-note"
+            data-en="Upstream application code is Apache-2.0. Robot mesh assets have separate license terms; see &lt;a href='https://github.com/pollen-robotics/microduck_rl/blob/develop/LICENSE-MODELS.md' target='_blank' rel='noopener'&gt;LICENSE-MODELS&lt;/a&gt;. Imagery courtesy of Pollen Robotics / Hugging Face, from the &lt;a href='https://pollen-robotics.com/microduck/press-kit/' target='_blank' rel='noopener'&gt;official press kit&lt;/a&gt;."
+            data-zh="上游应用代码采用 Apache-2.0；机器人网格资源适用独立许可，详见 &lt;a href='https://github.com/pollen-robotics/microduck_rl/blob/develop/LICENSE-MODELS.md' target='_blank' rel='noopener'&gt;LICENSE-MODELS&lt;/a&gt;。图片与视频来自 Pollen Robotics / Hugging Face &lt;a href='https://pollen-robotics.com/microduck/press-kit/' target='_blank' rel='noopener'&gt;官方媒体包&lt;/a&gt;。"
+          >
+            上游应用代码采用 Apache-2.0；机器人网格资源适用独立许可，详见
+            <a
+              href="https://github.com/pollen-robotics/microduck_rl/blob/develop/LICENSE-MODELS.md"
+              target="_blank"
+              rel="noopener"
+              >LICENSE-MODELS</a
+            >。图片与视频来自 Pollen Robotics / Hugging Face
+            <a
+              href="https://pollen-robotics.com/microduck/press-kit/"
+              target="_blank"
+              rel="noopener"
+              >官方媒体包</a
+            >。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- series-related:start -->
+    <section class="ws-related" id="ecosystem" aria-labelledby="related-title">
+      <div class="ws-wrap">
+        <div class="ws-related-head">
+          <h2 class="ws-h2" id="related-title" data-english="Other workspaces">其他工作空间</h2>
+          <a data-route href="../index.html#workspaces"
+             data-english="All workspaces">返回场景总览</a>
+        </div>
+        <div class="ws-peers">
+          <a class="ws-peer" data-route href="../teaching/index.html">
+            <strong data-english="Teaching">教学实践</strong>
+            <small lang="en">Teaching Workspace</small>
+          </a>
+          <a class="ws-peer" data-route href="../hpc/index.html">
+            <strong data-english="HPC">科学计算</strong>
+            <small lang="en">HPC Workspace</small>
+          </a>
+          <a class="ws-peer" data-route href="../codegen/index.html">
+            <strong data-english="Code Gen">智能代码生成</strong>
+            <small lang="en">Agentic Code Workspace</small>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- series-related:end -->
+    <footer class="ws-footer">
+      <div class="ws-wrap ws-footer-inner">
+        <div>
+          YatCC · <a href="https://arcsysu.tech/">arcSYSu Lab</a> ·
+          <span data-english="Sun Yat-sen University">中山大学</span>
+        </div>
+        <a href="https://yatcc-ai.com/"><span data-english="YatCC home">YatCC 官网</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

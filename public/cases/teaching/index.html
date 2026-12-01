@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101d20" />
+    <title>YatCC · 教学实践</title>
+    <link rel="stylesheet" href="edassets/teaching.css" />
+    <link rel="stylesheet" href="edassets/series.css" />
+    <script defer src="edassets/series.js"></script>
+    <script defer src="edassets/example.js"></script>
+  </head>
+  <body data-title-zh="YatCC · 教学实践" data-title-en="Teaching Workspace · YatCC">
+    <a class="ws-bypass" href="#main"><span data-english="Skip to content">跳至正文</span></a>
+
+    <!-- series-nav:start -->
+    <header class="ws-shell">
+      <div class="ws-wrap ws-shell-inner">
+        <a class="ws-home" data-route href="../index.html"
+           aria-label="YatCC Workspace Atlas">
+          <svg class="ws-logo" viewBox="0 0 36 36" aria-hidden="true"
+               fill="none" stroke="currentColor" stroke-width="4">
+            <path d="m3 5 14 14v12M12 4l10 10L32 4M26 17l6-6"/>
+          </svg>
+          <strong>YatCC</strong>
+          <span class="ws-wordmark">Workspace Atlas</span>
+        </a>
+        <div class="ws-toolbar">
+          <nav class="ws-menu" aria-label="工作空间导航"
+               data-aria-zh="工作空间导航" data-aria-en="Workspace navigation">
+            <a data-route href="../index.html"
+               data-english="Index">总览</a>
+            <a data-route href="index.html" aria-current="page"
+               data-english="Teaching">教学实践</a>
+            <a data-route href="../hpc/index.html"
+               data-english="HPC">科学计算</a>
+            <a data-route href="../embodied/index.html"
+               data-english="Embodied">具身智能</a>
+            <a data-route href="../codegen/index.html"
+               data-english="Code Gen">代码生成</a>
+          </nav>
+          <button type="button" class="ws-language" data-language-toggle
+                  aria-label="Switch to English">EN</button>
+        </div>
+      </div>
+    </header>
+    <!-- series-nav:end -->
+    <main id="main">
+      <!-- 场景标题、摘要、主操作及插图。 -->
+      <section class="ws-intro">
+        <div class="ws-wrap ws-intro-grid">
+          <div>
+            <p class="ws-eyebrow" lang="en">Teaching Workspace</p>
+            <h1 data-english="Compiler construction lab">编译器构造实验</h1>
+            <p
+              class="ws-lede"
+              data-english="Follow the compiler lab from tokens and syntax trees to LLVM IR and target code. Find the guide, source and assessment notes for your current task."
+            >
+              从词法分析、语法树到 LLVM IR
+              和目标代码，沿课程实验路线找到当前任务的指引、源码与评测说明
+            </p>
+            <a class="ws-button" href="#practice"
+              ><span data-english="Explore the lab sequence">查看实验路线</span></a
+            >
+          </div>
+          <figure class="ws-art">
+            <img src="edassets/syntax.webp" width="900" height="490" alt="" />
+            <figcaption class="ws-caption">
+              <span data-english="Syntax tree · x + y × 2">语法树 · x + y × 2</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="ws-wrap ws-section" id="practice">
+        <h2 class="ws-h2" data-english="Find your lab">按实验进度进入</h2>
+        <p class="ws-deck" data-english="Open the official task guide for your current stage.">
+          依照 YatCC 编译实验的四个阶段，直接打开对应任务文档
+        </p>
+        <div class="ws-resource-grid">
+          <article class="ws-resource">
+            <small class="ws-eyebrow">Task0</small
+            ><strong data-english="Environment">实验准备</strong
+            ><span data-english="Set up the toolchain and get to know the framework."
+              >配置工具链，熟悉框架与测试流程</span
+            >
+            <p><a href="https://docs.yatcc-ai.com/task0_doc/task0/">Task0</a></p>
+          </article>
+          <article class="ws-resource">
+            <small class="ws-eyebrow">Task1–2</small
+            ><strong data-english="Compiler frontend">编译前端</strong
+            ><span data-english="Build a syntax tree from tokens and preserve precedence."
+              >从词法单元构造语法树，处理运算优先级</span
+            >
+            <p>
+              <a href="https://docs.yatcc-ai.com/task1_doc/overview/">Task1</a> ·
+              <a href="https://docs.yatcc-ai.com/task2_doc/overview/">Task2</a>
+            </p>
+          </article>
+          <article class="ws-resource">
+            <small class="ws-eyebrow">Task3–4</small
+            ><strong data-english="LLVM middle end">LLVM 中端</strong
+            ><span data-english="Emit LLVM IR and check program behavior after optimization."
+              >生成 LLVM IR，并检验优化前后的程序行为</span
+            >
+            <p>
+              <a href="https://docs.yatcc-ai.com/task3_doc/overview/">Task3</a> ·
+              <a href="https://docs.yatcc-ai.com/task4_doc/overview/">Task4</a>
+            </p>
+          </article>
+          <article class="ws-resource">
+            <small class="ws-eyebrow">Task5</small
+            ><strong data-english="Target code generation">目标代码生成</strong
+            ><span data-english="Lower the intermediate representation to RV64 instructions."
+              >将中间表示映射到 RV64 指令</span
+            >
+            <p><a href="https://docs.yatcc-ai.com/task5_doc/overview/">Task5</a></p>
+          </article>
+        </div>
+      </section>
+      <section class="ws-wrap ws-section">
+        <h2 class="ws-h2" data-english="One expression, three representations">
+          一个表达式，三种表示
+        </h2>
+        <p
+          class="ws-deck"
+          data-english="Follow x + y * 2 through tokens, an abstract syntax tree and LLVM IR. Notice where multiplication takes precedence."
+        >
+          以整数表达式 x + y * 2 为例，对照词法单元、语法树和 LLVM IR，观察乘法优先级如何保留下来
+        </p>
+        <div class="ed-example">
+          <div class="ed-tabs" aria-label="表示方式" role="group">
+            <button type="button" data-sample="tokens" aria-pressed="true">Tokens</button
+            ><button type="button" data-sample="ast" aria-pressed="false">AST</button
+            ><button type="button" data-sample="ir" aria-pressed="false">LLVM IR</button>
+          </div>
+          <pre
+            id="sample-output"
+            aria-live="polite"
+          ><code>IDENT(x)  PLUS  IDENT(y)  STAR  INTEGER(2)</code></pre>
+        </div>
+      </section>
+      <section class="ws-wrap ws-section">
+        <h2 class="ws-h2" data-english="Course resources">课程与实践资源</h2>
+        <p class="ws-deck" data-english="Open the course platform or look up the lab requirements.">
+          进入课程平台或查阅实验要求。
+        </p>
+        <div class="ws-resource-grid">
+          <a class="ws-resource" href="https://ol.yatcc.arcsysu.cn/"
+            ><strong data-english="Open OL Lab">进入 OL Lab</strong
+            ><span data-english="Open the course lab environment.">打开课程实验环境</span></a
+          >
+          <a class="ws-resource" href="https://docs.yatcc-ai.com/introduction/finalscore/"
+            ><strong data-english="Assessment guide">评测说明</strong
+            ><span data-english="Review the final assessment procedure."
+              >查看实验的最终评测方式</span
+            ></a
+          >
+          <a class="ws-resource" href="https://github.com/arcsysu/YatCC"
+            ><strong data-english="Framework source">框架源码</strong
+            ><span data-english="Browse the YatCC codebase on GitHub."
+              >查看 YatCC 代码和实验框架</span
+            ></a
+          >
+          <a class="ws-resource" href="https://yatcc-ai.com/teaching-practice/"
+            ><strong data-english="Courses and archives">课程资料与历年网站</strong
+            ><span data-english="Find lectures, videos and past course schedules."
+              >查找讲义、视频与历年安排</span
+            ></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- series-related:start -->
+    <section class="ws-related" id="ecosystem" aria-labelledby="related-title">
+      <div class="ws-wrap">
+        <div class="ws-related-head">
+          <h2 class="ws-h2" id="related-title" data-english="Other workspaces">其他工作空间</h2>
+          <a data-route href="../index.html#workspaces"
+             data-english="All workspaces">返回场景总览</a>
+        </div>
+        <div class="ws-peers">
+          <a class="ws-peer" data-route href="../hpc/index.html">
+            <strong data-english="HPC">科学计算</strong>
+            <small lang="en">HPC Workspace</small>
+          </a>
+          <a class="ws-peer" data-route href="../embodied/index.html">
+            <strong data-english="Embodied">具身智能</strong>
+            <small lang="en">Embodied Workspace</small>
+          </a>
+          <a class="ws-peer" data-route href="../codegen/index.html">
+            <strong data-english="Code Gen">智能代码生成</strong>
+            <small lang="en">Agentic Code Workspace</small>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- series-related:end -->
+    <footer class="ws-footer">
+      <div class="ws-wrap ws-footer-inner">
+        <div>
+          YatCC · <a href="https://arcsysu.tech/">arcSYSu Lab</a> ·
+          <span data-english="Sun Yat-sen University">中山大学</span>
+        </div>
+        <a href="https://yatcc-ai.com/"><span data-english="YatCC home">YatCC 官网</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101d20" />
+    <title>YatCC · 科学计算</title>
+    <link rel="stylesheet" href="hpassets/series.css" />
+    <script defer src="hpassets/series.js"></script>
+  </head>
+  <body data-title-zh="YatCC · 科学计算" data-title-en="HPC Workspace · YatCC">
+    <a class="ws-bypass" href="#main"><span data-english="Skip to content">跳至正文</span></a>
+
+    <!-- series-nav:start -->
+    <header class="ws-shell">
+      <div class="ws-wrap ws-shell-inner">
+        <a class="ws-home" data-route href="../index.html"
+           aria-label="YatCC Workspace Atlas">
+          <svg class="ws-logo" viewBox="0 0 36 36" aria-hidden="true"
+               fill="none" stroke="currentColor" stroke-width="4">
+            <path d="m3 5 14 14v12M12 4l10 10L32 4M26 17l6-6"/>
+          </svg>
+          <strong>YatCC</strong>
+          <span class="ws-wordmark">Workspace Atlas</span>
+        </a>
+        <div class="ws-toolbar">
+          <nav class="ws-menu" aria-label="工作空间导航"
+               data-aria-zh="工作空间导航" data-aria-en="Workspace navigation">
+            <a data-route href="../index.html"
+               data-english="Index">总览</a>
+            <a data-route href="../teaching/index.html"
+               data-english="Teaching">教学实践</a>
+            <a data-route href="index.html" aria-current="page"
+               data-english="HPC">科学计算</a>
+            <a data-route href="../embodied/index.html"
+               data-english="Embodied">具身智能</a>
+            <a data-route href="../codegen/index.html"
+               data-english="Code Gen">代码生成</a>
+          </nav>
+          <button type="button" class="ws-language" data-language-toggle
+                  aria-label="Switch to English">EN</button>
+        </div>
+      </div>
+    </header>
+    <!-- series-nav:end -->
+    <main id="main">
+      <!-- 场景标题、摘要、主操作及插图。 -->
+      <section class="ws-intro">
+        <div class="ws-wrap ws-intro-grid">
+          <div>
+            <p class="ws-eyebrow" lang="en">HPC Workspace</p>
+            <h1 data-english="Flow past a sphere">球体绕流实验</h1>
+            <p
+              class="ws-lede"
+              data-english="Compare two Reynolds numbers in a sphere-flow study. Follow parameter review, a simulated job and validation in one research workflow."
+            >
+              比较两组雷诺数下的球体绕流。从参数审查、模拟作业到结果核验，跟随一项 CFD
+              任务走完整个科研工作流
+            </p>
+            <a class="ws-button" data-route href="demo.html"
+              ><span data-english="Open the CFD demo">进入绕流演示</span></a
+            >
+          </div>
+          <figure class="ws-art">
+            <img src="hpassets/flow.webp" width="900" height="490" alt="" />
+            <figcaption class="ws-caption">
+              <span data-english="Illustrative sphere flow">球体绕流 · 示意</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="ws-wrap ws-section">
+        <h2 class="ws-h2" data-english="Follow a scientific computing task">
+          跟随一项科学计算任务
+        </h2>
+        <p
+          class="ws-deck"
+          data-english="The HPC Asia 2027 tutorial follows a VirtualFluids sphere-flow study. Prepared data lets you explore review and reproducibility in the browser."
+        >
+          HPC Asia 2027 教程以 VirtualFluids
+          球体绕流为背景。演示使用预设数据，可在浏览器中走完审查与复现流程
+        </p>
+        <div class="ws-resource-grid">
+          <article class="ws-resource">
+            <strong data-english="Set the two conditions">设置两组工况</strong
+            ><span
+              data-english="Review the sphere diameter, kinematic viscosity and two Reynolds numbers."
+              >确认球体直径、运动黏度和两个雷诺数，保存本轮计算的参数</span
+            >
+          </article>
+          <article class="ws-resource">
+            <strong data-english="Review and submit">审查并提交</strong
+            ><span
+              data-english="Inspect the proposed plan and input path, then approve the simulated run."
+              >检查 Agent 提议的计划与输入路径，批准后跟踪模拟作业事件</span
+            >
+          </article>
+          <article class="ws-resource">
+            <strong data-english="Validate and replay">核验与复现</strong
+            ><span
+              data-english="Compare the prepared results and export the parameters and event record."
+              >对照两组工况的示例结果，导出包含参数和事件记录的实验包</span
+            >
+          </article>
+        </div>
+      </section>
+      <section class="ws-wrap ws-section">
+        <h2 class="ws-h2" data-english="Tutorial and materials">教程与实验材料</h2>
+        <p
+          class="ws-deck"
+          data-english="The interactive demo ships with this source. The tutorial website hosts the agenda and current materials."
+        >
+          演示页已随源码提供。课程议程与最新材料可从教程官网获取
+        </p>
+        <div class="ws-resource-grid">
+          <a class="ws-resource" href="https://yatcc-ai.com/hpcasia2027/"
+            ><strong data-english="HPC Asia 2027 tutorial">HPC Asia 2027 教程</strong
+            ><span data-english="Read the agenda, architecture and supporting materials."
+              >查看课程安排、架构和配套材料</span
+            ></a
+          >
+          <a class="ws-resource" href="https://yatcc-ai.com/hpcasia2027/demo.html"
+            ><strong data-english="Official demo">官方演示页</strong
+            ><span data-english="Open the online version maintained with the tutorial."
+              >打开教程官网维护的在线版本</span
+            ></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- series-related:start -->
+    <section class="ws-related" id="ecosystem" aria-labelledby="related-title">
+      <div class="ws-wrap">
+        <div class="ws-related-head">
+          <h2 class="ws-h2" id="related-title" data-english="Other workspaces">其他工作空间</h2>
+          <a data-route href="../index.html#workspaces"
+             data-english="All workspaces">返回场景总览</a>
+        </div>
+        <div class="ws-peers">
+          <a class="ws-peer" data-route href="../teaching/index.html">
+            <strong data-english="Teaching">教学实践</strong>
+            <small lang="en">Teaching Workspace</small>
+          </a>
+          <a class="ws-peer" data-route href="../embodied/index.html">
+            <strong data-english="Embodied">具身智能</strong>
+            <small lang="en">Embodied Workspace</small>
+          </a>
+          <a class="ws-peer" data-route href="../codegen/index.html">
+            <strong data-english="Code Gen">智能代码生成</strong>
+            <small lang="en">Agentic Code Workspace</small>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- series-related:end -->
+    <footer class="ws-footer">
+      <div class="ws-wrap ws-footer-inner">
+        <div>
+          YatCC · <a href="https://arcsysu.tech/">arcSYSu Lab</a> ·
+          <span data-english="Sun Yat-sen University">中山大学</span>
+        </div>
+        <a href="https://yatcc-ai.com/"><span data-english="YatCC home">YatCC 官网</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

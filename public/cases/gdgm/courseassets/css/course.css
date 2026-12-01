@@ -1,0 +1,688 @@
+/* 课程首页的色彩、字体和导航；工作台组件见 studio.css。 */
+:root {
+  --paper: #f8f7f1;
+  --ink: #192222;
+  --mute: #495550;
+  --blue: #263fc2;
+  --line: #d6d7c9;
+  --frame: min(1280px, calc(100% - clamp(40px, 9.3vw, 150px)));
+  --sans:
+    "Instrument Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+}
+[hidden] {
+  display: none !important;
+}
+.frame,
+.page {
+  width: var(--frame);
+  margin-inline: auto;
+}
+body {
+  color: var(--ink);
+  background: var(--paper);
+}
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #b43a25;
+  outline-offset: 5px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+.nav-row {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.identity strong {
+  font-family: "Instrument Sans", Arial, sans-serif;
+  font-size: 1.95rem;
+  line-height: 1;
+  letter-spacing: -0.095em;
+}
+.identity span {
+  padding-left: 16px;
+  border-left: 1px solid #a9afa9;
+  font-size: 0.95rem;
+  letter-spacing: 0.025em;
+  font-weight: 600;
+}
+.nav-row nav {
+  display: flex;
+  gap: clamp(14px, 2.3vw, 36px);
+}
+.nav-row nav a,
+.course-footer a {
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.nav-row nav a:hover,
+.course-footer a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+/* 课程首屏与工作室情境图。 */
+.course-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 78px);
+  padding-block: clamp(36px, 4.2vw, 70px);
+}
+.hero-message {
+  padding: 8px 0;
+}
+.institution {
+  color: #445349;
+  font-weight: 650;
+  font-size: clamp(0.84rem, 1.1vw, 1.02rem);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.institution:before {
+  content: "";
+  width: 23px;
+  height: 3px;
+  background: var(--blue);
+  flex: none;
+}
+.course-hero h1 {
+  font-size: clamp(3.4rem, 5.65vw, 6.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.068em;
+  margin: 22px 0 18px;
+  font-weight: 750;
+}
+.course-hero h1 em {
+  font-family: "Baskerville", "Times New Roman", serif;
+  font-size: 1.12em;
+  font-weight: 500;
+  color: var(--blue);
+  letter-spacing: -0.085em;
+}
+.promise {
+  max-width: 29em;
+  font-size: clamp(1.03rem, 1.3vw, 1.24rem);
+  line-height: 1.8;
+  color: var(--mute);
+  text-wrap: pretty;
+}
+.hero-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 29px;
+}
+.primary-link,
+.outline-link,
+.quiet-link,
+.inline-action,
+.download-brief,
+.case-back {
+  font: 650 0.94rem/1.45 var(--sans);
+  text-underline-offset: 5px;
+}
+.primary-link,
+.outline-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 4px;
+}
+.primary-link {
+  background: var(--ink);
+  color: white;
+}
+.primary-link:hover {
+  background: var(--blue);
+}
+.quiet-link,
+.inline-action,
+.case-back {
+  color: var(--ink);
+}
+.quiet-link:hover,
+.inline-action:hover,
+.case-back:hover {
+  color: var(--blue);
+}
+.outline-link {
+  border: 1px solid #abb0a3;
+  color: var(--ink);
+  background: transparent;
+}
+.outline-link:hover {
+  background: #e9ebe0;
+  border-color: var(--ink);
+}
+.studio-photo {
+  position: relative;
+  isolation: isolate;
+  margin: 0 6px 6px 0;
+}
+.studio-photo:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 9px -8px -8px 10px;
+  border-radius: 2px 56px 2px 2px;
+  background: var(--blue);
+}
+.studio-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.52;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 48%;
+  border-radius: 2px 56px 2px 2px;
+}
+.studio-photo figcaption {
+  position: absolute;
+  bottom: 10px;
+  right: 13px;
+  font-size: 0.73rem;
+  color: white;
+  font-weight: 550;
+  background: #162020b5;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+/* 课程路径、阶段交付物与项目卡片。 */
+.path-band {
+  background: #222f59;
+  color: #fff;
+}
+.path-row {
+  display: grid;
+  grid-template-columns: 0.85fr 3.7fr;
+  gap: 26px;
+  padding-block: 27px;
+  align-items: center;
+}
+.path-title h2 {
+  font: 650 0.88rem/1.45 var(--sans);
+  margin: 0;
+  color: #dfe6ff;
+  letter-spacing: 0.04em;
+}
+.path-title p {
+  font-size: 1.18rem;
+  line-height: 1.55;
+  white-space: nowrap;
+  font-weight: 650;
+}
+.path-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.path-steps li {
+  border-left: 1px solid #6580a0;
+  padding-left: clamp(12px, 1.7vw, 28px);
+}
+.path-steps strong {
+  display: block;
+  font-size: clamp(1.02rem, 1.45vw, 1.35rem);
+  font-weight: 650;
+}
+.path-steps span {
+  display: block;
+  margin-top: 3px;
+  line-height: 1.5;
+  font-size: 0.88rem;
+  color: #d4dded;
+}
+.course-section {
+  padding-block: clamp(45px, 5.2vw, 82px);
+}
+.section-intro {
+  display: flex;
+  gap: 22px;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+.section-intro h2,
+.resource-heading h2 {
+  font-size: clamp(1.9rem, 3.25vw, 3.1rem);
+  line-height: 1.18;
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.section-intro p,
+.resource-heading p {
+  margin-top: 9px;
+  color: var(--mute);
+  font-size: 1rem;
+}
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(17px, 2vw, 34px);
+  align-items: start;
+}
+.project {
+  border-bottom: 1px solid var(--line);
+}
+.project summary,
+.resource-list summary {
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+.project summary > img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 1.62;
+  display: block;
+  border-radius: 4px;
+}
+.card-info {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  padding: 14px 0 18px;
+  gap: 4px 12px;
+}
+.category {
+  font-weight: 650;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #495b62;
+}
+.card-info strong {
+  grid-row: 2;
+  font-size: clamp(1.19rem, 1.7vw, 1.65rem);
+  line-height: 1.33;
+  letter-spacing: -0.035em;
+}
+.expand-icon {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--blue);
+}
+.expand-icon:before,
+.expand-icon:after {
+  content: "";
+  background: currentColor;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.expand-icon:before {
+  width: 12px;
+  height: 2px;
+}
+.expand-icon:after {
+  width: 2px;
+  height: 12px;
+}
+details[open] > summary .expand-icon:after {
+  display: none;
+}
+.card-info .expand-icon {
+  grid-area: 1 / 2 / 3 / 3;
+  border: 1px solid #a4adae;
+  border-radius: 50%;
+}
+.project summary:hover .card-info strong,
+.resource-list summary:hover {
+  color: var(--blue);
+}
+.project-content {
+  padding: 1px 0 19px;
+}
+.commission {
+  font-weight: 650;
+  line-height: 1.65;
+}
+.project-content dl,
+.resource-detail dl {
+  margin: 12px 0;
+}
+.project-content dl > div,
+.resource-detail dl > div {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px;
+  align-items: baseline;
+  margin: 6px 0;
+}
+.project-content dt,
+.resource-detail dt {
+  font-weight: 650;
+}
+.project-content dd,
+.resource-detail dd {
+  color: var(--mute);
+}
+.project-content dl {
+  font-size: 0.95rem;
+}
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.inline-action,
+.download-brief {
+  color: var(--blue);
+}
+.download-brief {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-decoration: underline;
+}
+/* 教师资源：网页中按需展开，打印时显示完整提要。 */
+.resources {
+  background: #edeee4;
+  border-block: 1px solid #d6d9cd;
+}
+.resource-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.6fr;
+  gap: clamp(30px, 6vw, 95px);
+  padding-block: clamp(38px, 4.5vw, 65px);
+}
+.resource-heading .outline-link {
+  margin-top: 17px;
+}
+.resource-list details {
+  border-top: 1px solid #acb4a9;
+}
+.resource-list details:last-child {
+  border-bottom: 1px solid #acb4a9;
+}
+.resource-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+  font-weight: 650;
+  font-size: clamp(1rem, 1.45vw, 1.18rem);
+}
+.resource-detail {
+  padding: 0 14px 20px 0;
+  max-width: 56em;
+}
+.resource-detail p + p {
+  margin-top: 10px;
+}
+.resource-detail a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+.course-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 20px;
+  font-size: 0.86rem;
+  color: var(--mute);
+}
+.course-footer b {
+  color: var(--ink);
+  letter-spacing: -0.055em;
+}
+.case-back {
+  display: inline-block;
+  margin-bottom: 23px;
+}
+#studio {
+  min-height: 65vh;
+  scroll-margin-top: 12px;
+}
+#studio .section-head {
+  align-items: end;
+}
+@media (max-width: 880px) {
+  .course-hero {
+    gap: 23px;
+    grid-template-columns: 0.94fr 1.06fr;
+  }
+  .course-hero h1 {
+    font-size: clamp(3.05rem, 5.9vw, 4.6rem);
+  }
+  .path-row {
+    grid-template-columns: 1fr;
+  }
+  .path-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .path-steps li:first-child {
+    border: 0;
+    padding-left: 0;
+  }
+  .section-intro {
+    align-items: center;
+  }
+}
+@media (max-width: 690px) {
+  :root {
+    --frame: calc(100% - 36px);
+  }
+  .nav-row {
+    min-height: 56px;
+    gap: 10px;
+  }
+  .identity {
+    gap: 7px;
+  }
+  .identity strong {
+    font-size: 1.48rem;
+  }
+  .identity span {
+    display: none;
+  }
+  .nav-row nav {
+    gap: 14px;
+  }
+  .nav-row nav a {
+    font-size: 0.85rem;
+  }
+  .course-hero {
+    grid-template-columns: 1fr;
+    gap: 21px;
+    padding-block: 29px 27px;
+  }
+  .hero-message {
+    padding: 0;
+  }
+  .course-hero h1 {
+    font-size: clamp(3.15rem, 10.6vw, 4.5rem);
+    margin: 13px 0 12px;
+  }
+  .institution {
+    font-size: 0.85rem;
+  }
+  .promise {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .hero-links {
+    gap: 21px;
+    margin-top: 17px;
+  }
+  .studio-photo img {
+    aspect-ratio: 1.9;
+    border-top-right-radius: 34px;
+  }
+  .studio-photo:before {
+    border-top-right-radius: 34px;
+  }
+  .path-row {
+    padding-block: 18px 21px;
+    gap: 13px;
+  }
+  .path-steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+  }
+  .path-steps li {
+    padding-left: 12px;
+  }
+  .path-steps li:nth-child(odd) {
+    border: 0;
+    padding-left: 0;
+  }
+  .section-intro {
+    display: block;
+  }
+  .section-intro .outline-link {
+    margin-top: 12px;
+  }
+  .project-gallery {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .project summary > img {
+    aspect-ratio: 1.95;
+  }
+  .card-info {
+    padding-block: 12px 14px;
+  }
+  .resource-grid {
+    grid-template-columns: 1fr;
+    gap: 21px;
+  }
+  .course-footer {
+    gap: 7px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  @page {
+    margin: 13mm;
+  }
+  html,
+  body {
+    background: white;
+    color: black;
+    font: 10.5pt/1.5 sans-serif;
+  }
+  .site-header,
+  .course-hero,
+  .course-section,
+  .course-footer,
+  .skip,
+  #studio,
+  .resource-heading button,
+  .expand-icon {
+    display: none !important;
+  }
+  #course-home {
+    display: block !important;
+  }
+  .frame {
+    width: 100%;
+  }
+  .path-band,
+  .resources {
+    background: white;
+    color: black;
+    border: 0;
+  }
+  .path-row,
+  .resource-grid {
+    display: block;
+    padding: 0;
+  }
+  .path-title h2,
+  .path-title p,
+  .path-steps span {
+    color: black;
+  }
+  .path-title:before {
+    content: "艺术设计与 AI 创新创业 · 教师授课提要";
+    display: block;
+    font-size: 20pt;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+  .path-title h2,
+  .resource-heading h2 {
+    font-size: 14pt;
+  }
+  .path-steps {
+    margin: 10px 0 20px;
+    gap: 8px;
+  }
+  .path-steps li {
+    padding-left: 5px;
+    border-color: #666;
+  }
+  .path-steps strong,
+  .path-steps span {
+    font-size: 10pt;
+  }
+  .resource-heading p {
+    display: none;
+  }
+  .resource-list summary {
+    font-size: 12pt;
+    padding: 10px 0 4px;
+  }
+  .resource-detail {
+    padding: 0 0 8px;
+  }
+  .resource-detail dl {
+    margin: 6px 0;
+  }
+  .resource-detail p,
+  .resource-detail dd {
+    color: black;
+  }
+}

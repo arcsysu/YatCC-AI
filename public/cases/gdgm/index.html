@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f1" />
+    <meta
+      name="description"
+      content="面向广东工贸职业技术学院艺术与教育学院的创新创业课程设计提案。依托 YatCC 探索 AI 共创、原型试用与创业验证。"
+    />
+    <title>艺术设计与 AI 创新创业 · 岭南 AI 创意工坊</title>
+    <link rel="stylesheet" href="courseassets/css/base.css" />
+    <link rel="stylesheet" href="courseassets/css/studio.css" />
+    <link rel="stylesheet" href="courseassets/css/course.css" />
+  </head>
+  <body>
+    <a class="skip" href="#lesson">跳至课程路径</a>
+    <header class="site-header">
+      <div class="frame nav-row">
+        <a class="identity" href="#top">
+          <strong lang="en">YatCC</strong>
+          <span>岭南 AI 创意工坊</span>
+        </a>
+        <nav aria-label="课程导航">
+          <a href="#lesson">课程路径</a>
+          <a href="#projects">项目选题</a>
+          <a href="#resources">教师资源</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div id="course-home">
+        <!-- 课程总览：首屏只说明服务对象、学习目标与两个主要入口。 -->
+        <section class="frame course-hero" id="top" aria-labelledby="course-title">
+          <div class="hero-message">
+            <p class="institution">广东工贸职业技术学院 · 艺术与教育学院</p>
+            <h1 id="course-title">
+              艺术设计与
+              <br />
+              <em lang="en">AI</em>
+              创新创业
+            </h1>
+            <p class="promise">
+              从身边的需求出发，用 AI 探索设计方案，用原型和真实反馈检验创意的价值。
+            </p>
+            <div class="hero-links">
+              <a class="primary-link" href="#lesson">查看课程路径</a>
+              <a class="quiet-link" href="#projects">探索项目选题</a>
+            </div>
+          </div>
+          <figure class="studio-photo">
+            <img
+              src="courseassets/images/course.webp"
+              width="1440"
+              height="960"
+              alt="创意工作室中，两位设计学习者对照纸样讨论原型"
+              fetchpriority="high"
+            />
+            <figcaption>工作室情境示意</figcaption>
+          </figure>
+        </section>
+        <!-- 四个模块可按实际教学周次拆分，交付物适用于所有选题。 -->
+        <section id="lesson" class="path-band" aria-labelledby="path-title">
+          <div class="frame path-row">
+            <div class="path-title">
+              <h2 id="path-title">课程路径</h2>
+              <p>从调研到路演</p>
+            </div>
+            <ol class="path-steps">
+              <li>
+                <strong>发现需求</strong>
+                <span>用户访谈与需求卡</span>
+              </li>
+              <li>
+                <strong>AI 共创</strong>
+                <span>创意草图与方案取舍</span>
+              </li>
+              <li>
+                <strong>打样试用</strong>
+                <span>可用原型与修改记录</span>
+              </li>
+              <li>
+                <strong>创业验证</strong>
+                <span>定价、渠道与项目路演</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+        <!-- 卡片默认只展示题目；展开后可查看交付要求、验收方法和任务书。 -->
+        <section id="projects" class="frame course-section" aria-labelledby="projects-title">
+          <div class="section-intro">
+            <div>
+              <h2 id="projects-title">项目选题</h2>
+              <p>从三种委托中选一个，也可以带着自己的题目开始。</p>
+            </div>
+            <button type="button" class="outline-link" id="blank-brief">下载自拟选题模板</button>
+          </div>
+          <div class="project-gallery">
+            <details
+              class="project"
+              id="project-tea"
+              name="course-project"
+              data-project="广府早茶点单卡"
+            >
+              <summary>
+                <img
+                  src="courseassets/images/kit.webp"
+                  width="1500"
+                  height="1000"
+                  loading="lazy"
+                  alt="广府点心插画卡、纸套与印刷样张"
+                />
+                <span class="card-info">
+                  <span class="category">文创产品</span>
+                  <strong>广府早茶点单卡</strong>
+                  <span class="expand-icon" aria-hidden="true"></span>
+                </span>
+              </summary>
+              <div class="project-content">
+                <p class="commission">让第一次喝广府早茶的游客，看图就能点对两款点心。</p>
+                <dl>
+                  <div>
+                    <dt>做什么</dt>
+                    <dd>3 张点心图卡、一只纸套和单套报价。</dd>
+                  </div>
+                  <div>
+                    <dt>怎样试</dt>
+                    <dd>请 3 位体验者限时 30 秒点单。记录误认，再改一版。</dd>
+                  </div>
+                  <div>
+                    <dt>谁会买</dt>
+                    <dd>向文化摊位询问订量，比较两种印量下的单套成本。</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <a class="inline-action" href="#studio">进入早茶工作台</a>
+                  <button type="button" class="download-brief">下载任务书</button>
+                </div>
+              </div>
+            </details>
+            <details
+              class="project"
+              id="project-art"
+              name="course-project"
+              data-project="社区触感拼贴课"
+            >
+              <summary>
+                <img
+                  src="courseassets/images/collage.webp"
+                  width="800"
+                  height="550"
+                  loading="lazy"
+                  alt="由布片、瓦楞纸和彩色图形组成的美育拼贴材料"
+                />
+                <span class="card-info">
+                  <span class="category">美育服务</span>
+                  <strong>社区触感拼贴课</strong>
+                  <span class="expand-icon" aria-hidden="true"></span>
+                </span>
+              </summary>
+              <div class="project-content">
+                <p class="commission">
+                  为社区亲子活动设计一堂 15 分钟的拼贴课，让新手也能独立带领。
+                </p>
+                <dl>
+                  <div>
+                    <dt>做什么</dt>
+                    <dd>一套触感材料、一页带领脚本和一份活动预算。</dd>
+                  </div>
+                  <div>
+                    <dt>怎样试</dt>
+                    <dd>请一位成人按脚本带另一人完成作品，记录停顿和追问。</dd>
+                  </div>
+                  <div>
+                    <dt>谁会买</dt>
+                    <dd>按 6 人活动核算材料、场地和带领工时，向社区活动点询价。</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <button type="button" class="download-brief">下载任务书</button>
+                </div>
+              </div>
+            </details>
+            <details
+              class="project"
+              id="project-media"
+              name="course-project"
+              data-project="校园修补摊招募短片"
+            >
+              <summary>
+                <img
+                  src="courseassets/images/repair.webp"
+                  width="800"
+                  height="550"
+                  loading="lazy"
+                  alt="用手机为修补工作台上的风扇拍摄短片"
+                />
+                <span class="card-info">
+                  <span class="category">数字传播</span>
+                  <strong>校园修补摊招募短片</strong>
+                  <span class="expand-icon" aria-hidden="true"></span>
+                </span>
+              </summary>
+              <div class="project-content">
+                <p class="commission">
+                  帮校园修补摊招募第一批体验者，让观众看完就知道带什么、去哪里。
+                </p>
+                <dl>
+                  <div>
+                    <dt>做什么</dt>
+                    <dd>一条 15 秒样片、两版结尾和制作报价。</dd>
+                  </div>
+                  <div>
+                    <dt>怎样试</dt>
+                    <dd>请同学各看一版，复述地点和参与方式，再比较理解差异。</dd>
+                  </div>
+                  <div>
+                    <dt>谁会买</dt>
+                    <dd>与摊主核对传播渠道和可接受的服务费，用工时核算报价。</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <button type="button" class="download-brief">下载任务书</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+        <!-- 教师参考：授课、平台接入与评价材料按需展开，也可统一打印。 -->
+        <section id="resources" class="resources" aria-labelledby="resource-title">
+          <div class="frame resource-grid">
+            <div class="resource-heading">
+              <h2 id="resource-title">教师资源</h2>
+              <p>课程安排、平台支持与评价依据。</p>
+              <button type="button" class="outline-link" id="print-plan">打印授课提要</button>
+            </div>
+            <div class="resource-list">
+              <details id="schedule">
+                <summary>
+                  课堂组织与交付物
+                  <span class="expand-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="resource-detail">
+                  <p>
+                    建议以 16 学时试教，四个模块各 4 学时，可按校方课表调整。每组 3–4
+                    人，轮换调研、设计、制作和记录职责。
+                  </p>
+                  <dl>
+                    <div>
+                      <dt>需求</dt>
+                      <dd>访谈潜在使用者，比较一种现有做法，写下可检验的需求假设。</dd>
+                    </div>
+                    <div>
+                      <dt>共创</dt>
+                      <dd>先手绘，再用 AI 提出备选。每人解释一次采纳或放弃的理由。</dd>
+                    </div>
+                    <div>
+                      <dt>试用</dt>
+                      <dd>用纸笔或手机做首稿，请目标用户试用，把观察落实为一次修改。</dd>
+                    </div>
+                    <div>
+                      <dt>验证</dt>
+                      <dd>用实际询价修正成本，说明购买者与渠道，做 90 秒路演并回应质询。</dd>
+                    </div>
+                  </dl>
+                </div>
+              </details>
+              <details id="platform">
+                <summary>
+                  YatCC 怎样支持共创
+                  <span class="expand-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="resource-detail">
+                  <p>
+                    备课时，老师可将授权素材、需求卡和评价表放入项目包。上课时，可在 YatCC AI Hub
+                    中向模型委托两项任务：
+                  </p>
+                  <dl>
+                    <div>
+                      <dt>创意陪练</dt>
+                      <dd>根据受众、预算和材料给出三种路线，请学生指出哪一条最值得打样。</dd>
+                    </div>
+                    <div>
+                      <dt>制作审稿</dt>
+                      <dd>列出可现场核查的问题，如图卡能否辨认，或短片结尾能否指引行动。</dd>
+                    </div>
+                  </dl>
+                  <p>
+                    本页的早茶工作台可在浏览器中打样、算价和导出版本。按组配置模型预算、通过 OL Lab
+                    分发模板及汇总班级档案属于拟接入服务。
+                    <a href="https://yatcc-ai.com/zh/">YatCC 平台介绍</a>
+                  </p>
+                </div>
+              </details>
+              <details id="research">
+                <summary>
+                  如何评价作品、积累教研成果
+                  <span class="expand-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="resource-detail">
+                  <p>
+                    建议量规满分 100 分。需求证据 25 分，设计表达 25 分，原型与迭代 30
+                    分，成本定价与路演 20 分。
+                  </p>
+                  <p>
+                    保留首稿、试用记录和二稿，两位教师匿名、打乱版本独立评分。用「二稿解决的问题数／可验证问题数」描述改进；后续可用等时、同题的平行班比较反馈方式。
+                  </p>
+                  <p>
+                    经授权的前后稿可编入教学案例集，报价单和路演材料可用于大创或竞赛。公开作品前另行取得同意，试用记录匿名化。
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- 案例工作台：控件 ID 对应 studio.js 中的事件、估算与导出逻辑。 -->
+      <section class="studio page section" id="studio" hidden aria-labelledby="studio-title">
+        <a class="case-back" href="#project-tea">返回课程选题</a>
+        <div class="section-head">
+          <div>
+            <p class="overline">文创产品 · 可选教学案例</p>
+            <h2 id="studio-title">广府早茶工作台</h2>
+          </div>
+          <p>选择一种委托，调整样稿、试算成本，记录试用后的修改。</p>
+        </div>
+        <div class="tracks" aria-label="选择项目委托">
+          <button type="button" data-track="order" aria-pressed="true">
+            <span>文创产品</span>
+            <strong>游客点单卡</strong>
+          </button>
+          <button type="button" data-track="play" aria-pressed="false">
+            <span>美育服务</span>
+            <strong>亲子配对游戏</strong>
+          </button>
+          <button type="button" data-track="film" aria-pressed="false">
+            <span>数字传播</span>
+            <strong>小店短片分镜</strong>
+          </button>
+        </div>
+        <div class="work-grid">
+          <div class="proof">
+            <div class="proof-bar">
+              <span id="proof-name">纸样预览</span>
+              <span>本地模板演示</span>
+            </div>
+            <canvas
+              id="proof-canvas"
+              width="1440"
+              height="880"
+              role="img"
+              aria-label="当前项目的设计样稿"
+            >
+              浏览器需支持 Canvas 才能预览或导出样稿。
+            </canvas>
+            <div class="proof-foot">
+              <span id="proof-caption">点单卡 · 正面样稿</span>
+              <button class="small-button" type="button" id="export-image">下载样稿 PNG</button>
+            </div>
+          </div>
+          <div class="brief">
+            <p class="overline">Project brief</p>
+            <h3 id="brief-title">帮第一次喝早茶的人点单</h3>
+            <p id="brief-text"></p>
+            <dl class="brief-facts">
+              <div>
+                <dt>交付物</dt>
+                <dd id="deliverable"></dd>
+              </div>
+              <div>
+                <dt>怎么验证</dt>
+                <dd id="test-method"></dd>
+              </div>
+            </dl>
+            <fieldset>
+              <legend>视觉方向</legend>
+              <div class="palettes">
+                <button type="button" data-palette="red" aria-pressed="true">
+                  <i style="--swatch: #c34328"></i>
+                  朱砂
+                </button>
+                <button type="button" data-palette="jade" aria-pressed="false">
+                  <i style="--swatch: #146150"></i>
+                  青瓷
+                </button>
+                <button type="button" data-palette="blue" aria-pressed="false">
+                  <i style="--swatch: #34457b"></i>
+                  靛蓝
+                </button>
+              </div>
+            </fieldset>
+            <label class="field" for="caption">
+              写给使用者的一句话
+              <small>最多 24 字</small>
+            </label>
+            <input id="caption" type="text" maxlength="24" autocomplete="off" />
+            <div class="actions compact">
+              <button class="button solid" type="button" id="save-version">保存这一版</button>
+              <button class="text-button" type="button" id="export-brief">下载项目任务书</button>
+            </div>
+          </div>
+        </div>
+        <details class="panel">
+          <summary>
+            给 AI 的设计委托
+            <span>可带入 YatCC AI Hub</span>
+          </summary>
+          <div class="panel-body">
+            <p>
+              学生先提供自己的草图、文化素材出处和观察，再用下面的委托向模型征集备选方案。保留一条采纳建议和一条放弃建议，分别写下理由。
+            </p>
+            <blockquote id="prompt"></blockquote>
+            <button type="button" class="small-button" id="copy-prompt">复制当前委托</button>
+          </div>
+        </details>
+        <div class="practice-grid">
+          <article class="practice-box">
+            <p class="overline">Price test</p>
+            <h3>这个方案做得起吗？</h3>
+            <p id="price-context"></p>
+            <div class="numbers">
+              <label>
+                固定投入（元）
+                <input id="fixed" type="number" min="0" step="0.01" />
+              </label>
+              <label>
+                单位变动成本（元）
+                <input id="cost" type="number" min="0" step="0.01" />
+              </label>
+              <label>
+                拟定单价（元）
+                <input id="price" type="number" min="0" step="0.01" />
+              </label>
+            </div>
+            <output id="economics" aria-live="polite"></output>
+            <small class="note">
+              课堂简算。先用样例，再以纸张、印制或制作工时的实际询价替换。意向与实际成交分别记录。
+            </small>
+          </article>
+          <article class="practice-box">
+            <p class="overline">Field notes</p>
+            <h3>下一版要改什么？</h3>
+            <p>试用前保存首稿。试用后记录一个具体动作或原话、据此做出的修改，再保存新版。</p>
+            <label class="field" for="observation">匿名试用观察</label>
+            <textarea
+              id="observation"
+              rows="2"
+              maxlength="400"
+              placeholder="例如，试用者把两张卡反复对照，仍未找到点单提示。"
+            ></textarea>
+            <label class="field" for="decision">设计取舍与修改理由</label>
+            <textarea
+              id="decision"
+              rows="2"
+              maxlength="400"
+              placeholder="哪条 AI 建议被采用或放弃？具体改了哪里？"
+            ></textarea>
+            <div class="actions compact">
+              <button type="button" class="small-button dark" id="save-note">
+                保存当前版本与记录
+              </button>
+              <button type="button" class="text-button" id="export-log">导出项目记录</button>
+            </div>
+            <p class="history" id="history"></p>
+          </article>
+        </div>
+        <div id="version-list" aria-label="最近保存的版本"></div>
+        <p class="note local-note" id="storage-note">
+          草稿与版本记录仅存于当前浏览器。课堂收集可使用导出的项目记录。
+        </p>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer class="frame course-footer">
+      <span>
+        <b>YatCC</b>
+        · 岭南 AI 创意工坊
+      </span>
+      <span>课程设计提案 · 图像为教学情境示意</span>
+      <a href="#top">回到课程首页</a>
+    </footer>
+    <p id="course-status" class="visually-hidden" role="status"></p>
+    <!-- 普通脚本按依赖顺序加载，可直接双击本地 HTML 运行。 -->
+    <script src="courseassets/js/studio-data.js"></script>
+    <script src="courseassets/js/studio.js"></script>
+    <script src="courseassets/js/course.js"></script>
+  </body>
+</html>
