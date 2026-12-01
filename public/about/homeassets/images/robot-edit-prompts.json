@@ -1,0 +1,10 @@
+{
+  "mode": "built-in imagegen",
+  "source": "workspace.webp",
+  "date": "2026-12-01",
+  "note": "Derived layers for the homepage robot. Generated PNGs converted to WebP at quality 90; original scene retained. CSS restricts the clean background to the old robot region.",
+  "prompts": {
+    "stage": "Use case: precise-object-edit. Asset type: layered website hero background. Edit target: the attached YatCC workspace scene. Remove ONLY the small beige robot on the lower left, including its cast shadow and reflection, and seamlessly reconstruct the dark green background and the black metallic tabletop behind it. Preserve EVERYTHING ELSE exactly: the 3:2 full canvas composition, perspective, console screen and its YatCC wordmark, waveform lines, metal ball, base platform, front tablet, lighting and all other details. No reframing, no crop, no redesign, no new objects. The output must align spatially with the original so that a separately animated robot can be overlaid in its original place. The robot is approximately in x=15.5% to30.5%, y=40% to77% of the canvas. Keep original image extent, 1440 by960 aspect. The empty tabletop should look entirely natural.",
+    "robot": "Use case: background-extraction. Asset type: transparent animated website character sprite. Edit target: the small beige robot in the lower-left of the attached YatCC scene. Isolate EXACTLY that same robot with transparent background, preserving its precise character identity, proportions, off-white/beige shell, two dark teal camera eyes, three-quarter facing-right view, mechanical joints, feet, pose, surface detail and original lighting. Remove every other part of the scene and all cast shadow/reflection. Show the whole robot head-to-feet upright, tightly centered with a small uniform transparent margin, on a portrait transparent canvas close to 2:3 aspect. Do not add text, logos, halos, light beams, extra limbs or any platform. Do not relight or animate the face; keep the lens centers dark because the website will add its own glow. True alpha transparency, crisp high-quality cutout, no checkerboard, no solid background."
+  }
+}

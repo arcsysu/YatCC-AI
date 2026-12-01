@@ -17,7 +17,13 @@
     <link rel="stylesheet" href="./homeassets/css/home.css" />
     <link rel="stylesheet" href="./homeassets/css/home.theme.css" />
     <link rel="stylesheet" href="./homeassets/css/home.motion.css" />
+    <link rel="stylesheet" href="./homeassets/css/home.robot.css" />
+    <link rel="stylesheet" href="./homeassets/css/home.simulation.css" />
+    <link rel="stylesheet" href="./homeassets/css/home.assistant.css" />
     <script src="./homeassets/js/home.js" defer></script>
+    <script src="./homeassets/js/home.robot.js" defer></script>
+    <script src="./homeassets/js/home.simulation.js" defer></script>
+    <script src="./homeassets/js/home.assistant.js" defer></script>
     <!-- 双语维护：中文写在元素正文，英文写在 data-en；图片和无障碍属性使用 data-en-alt / data-en-aria-label / data-en-content -->
   </head>
   <body>
@@ -183,15 +189,97 @@
             </p>
           </div>
           <div class="hero-visual">
-            <img
-              class="hero-image"
-              src="./homeassets/images/workspace.webp"
-              width="1440"
-              height="960"
-              alt="YatCC 智能工作空间概念图：计算工作台连接科学仿真、代码流程和机器人实验"
-              fetchpriority="high"
-              data-en-alt="YatCC workspace concept: a computing workbench connects scientific simulation, coding workflows, and robotics experiments"
-            />
+            <!-- 独立角色层：原图、局部补景、透明机器人与双眼光效共享同一坐标系 -->
+            <div class="hero-image hero-scene">
+              <img
+                class="hero-scene-base"
+                src="./homeassets/images/workspace.webp"
+                width="1440"
+                height="960"
+                alt="YatCC 智能工作空间概念图：计算工作台连接科学仿真、代码流程和机器人实验"
+                fetchpriority="high"
+                data-en-alt="YatCC workspace concept: a computing workbench connects scientific simulation, coding workflows, and robotics experiments"
+              />
+              <img
+                class="hero-scene-cleanplate"
+                src="./homeassets/images/workspace-stage-v5.webp"
+                width="1536"
+                height="1024"
+                alt=""
+                aria-hidden="true"
+              />
+              <!-- 屏幕流场：透明 Canvas 与原图共用透视平面，按钮提供真实的本地交互 -->
+              <div
+                class="simulation-surface"
+                id="hero-simulation"
+                role="group"
+                aria-label="可交互流场演示"
+                data-en-aria-label="Interactive flow visualization"
+                data-flow-mode="steady"
+              >
+                <canvas class="simulation-canvas" aria-hidden="true"></canvas>
+                <button
+                  class="simulation-hitbox"
+                  id="simulation-mode-toggle"
+                  type="button"
+                  aria-label="切换为扰动流场"
+                  aria-pressed="false"
+                  title="点击切换流态，移动指针扰动流线"
+                ></button>
+                <div class="simulation-bar" aria-hidden="true">
+                  <span class="simulation-tag" data-en="Flow demo">流场演示</span>
+                  <span class="simulation-mode" id="simulation-mode-label">稳态</span>
+                </div>
+                <span class="simulation-hint" data-en="Tap to change the flow" aria-hidden="true"
+                  >点按切换流态</span
+                >
+                <button
+                  class="simulation-pause"
+                  id="simulation-pause"
+                  type="button"
+                  aria-label="暂停流场动画"
+                  aria-pressed="false"
+                  title="暂停流场动画"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="simulation-icon-pause" d="M8 5v14M16 5v14"></path>
+                    <path class="simulation-icon-play" d="m8 5 11 7-11 7Z"></path>
+                  </svg>
+                </button>
+                <span
+                  class="sr-only"
+                  id="simulation-status"
+                  role="status"
+                  aria-live="polite"
+                ></span>
+              </div>
+              <button
+                class="hero-robot"
+                id="hero-robot"
+                type="button"
+                aria-label="和 Yatty 打个招呼"
+                data-en-aria-label="Say hello to Yatty"
+                title="点我，和 Yatty 一起开工"
+                data-en-title="Click to say hello to Yatty"
+              >
+                <span class="robot-shadow" aria-hidden="true"></span>
+                <span class="robot-body" aria-hidden="true">
+                  <img
+                    class="robot-sprite"
+                    src="./homeassets/images/yatty-active.webp"
+                    width="1254"
+                    height="1254"
+                    alt=""
+                    draggable="false"
+                  />
+                  <span class="robot-eye robot-eye-left"></span>
+                  <span class="robot-eye robot-eye-right"></span>
+                </span>
+                <span class="robot-speech" aria-hidden="true">
+                  <span data-en="Ready when you are">一起开工</span>
+                </span>
+              </button>
+            </div>
             <div class="hero-chip chip-compute">
               <svg class="icon"><use href="#icon-compute"></use></svg>
               <div>
@@ -874,7 +962,124 @@
         </div>
       </div>
     </footer>
+    <!-- 浮动工作空间向导：滚动时由首屏机器人接续，默认使用本地导览内容 -->
+    <aside
+      class="assistant-widget"
+      id="yatcc-assistant"
+      data-docked="false"
+      aria-label="Yatty 助手"
+      data-en-aria-label="Yatty workspace guide"
+    >
+      <section
+        class="assistant-panel"
+        id="assistant-panel"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="assistant-title"
+        hidden
+      >
+        <header class="assistant-header">
+          <span class="assistant-mark" aria-hidden="true"
+            ><svg class="icon"><use href="#icon-intelligence"></use></svg
+          ></span>
+          <div class="assistant-heading">
+            <h2 id="assistant-title" data-en="Yatty">Yatty</h2>
+            <p data-en="YatCC workspace guide">YatCC 工作空间向导</p>
+          </div>
+          <button
+            class="assistant-close"
+            id="assistant-close"
+            type="button"
+            aria-label="收起 Yatty 助手"
+            data-en-aria-label="Minimize Yatty"
+            title="收起 Yatty 助手"
+            data-en-title="Minimize Yatty"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"></path></svg>
+          </button>
+        </header>
+        <div class="assistant-mode-row">
+          <span class="assistant-mode" id="assistant-mode">站内导览</span
+          ><span class="assistant-mode-note" data-en="Compute · Intelligence · Data"
+            >算力 · 智能 · 数据</span
+          >
+        </div>
+        <div
+          class="assistant-messages"
+          id="assistant-messages"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions"
+          aria-label="交流记录"
+          data-en-aria-label="Conversation"
+        ></div>
+        <div
+          class="assistant-suggestions"
+          id="assistant-suggestions"
+          aria-label="选择一个方向"
+          data-en-aria-label="Choose a direction"
+        >
+          <button type="button" data-assistant-topic="teaching">
+            <svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg
+            ><span data-en="Teaching & labs">教学实践</span>
+          </button>
+          <button type="button" data-assistant-topic="codegen">
+            <svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg
+            ><span data-en="Code generation">智能代码生成</span>
+          </button>
+          <button type="button" data-assistant-topic="hpc">
+            <svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg
+            ><span data-en="Scientific computing">科学计算</span>
+          </button>
+          <button type="button" data-assistant-topic="embodied">
+            <svg class="icon" aria-hidden="true"><use href="#icon-workspace"></use></svg
+            ><span data-en="Embodied AI">具身智能</span>
+          </button>
+        </div>
+        <form class="assistant-compose" id="assistant-form">
+          <label class="sr-only" for="assistant-input" data-en="Ask Yatty">询问 Yatty</label>
+          <textarea
+            id="assistant-input"
+            rows="2"
+            maxlength="600"
+            placeholder="例如：我想生成 GPU 内核"
+            autocomplete="off"
+          ></textarea>
+          <button class="assistant-send" id="assistant-send" type="submit">
+            <span data-en="Send">发送</span>
+          </button>
+        </form>
+      </section>
+      <span class="assistant-invite" id="assistant-invite" aria-hidden="true"
+        ><strong data-en="An idea in mind?">有个想法？</strong
+        ><span data-en="Explore with Yatty">和 Yatty 一起探索</span></span
+      >
+      <button
+        class="assistant-launcher"
+        id="assistant-launcher"
+        type="button"
+        aria-label="打开 Yatty 助手"
+        aria-expanded="false"
+        aria-controls="assistant-panel"
+      >
+        <span class="assistant-avatar" aria-hidden="true">
+          <span class="robot-shadow"></span>
+          <span class="robot-body"
+            ><img
+              class="robot-sprite"
+              src="./homeassets/images/yatty-active.webp"
+              width="1254"
+              height="1254"
+              alt=""
+              draggable="false" /><span class="robot-eye robot-eye-left"></span
+            ><span class="robot-eye robot-eye-right"></span
+          ></span>
+        </span>
+        <span class="assistant-launcher-label" id="assistant-launcher-label">和 Yatty 聊聊</span>
+      </button>
+    </aside>
     <p class="sr-only" id="language-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <p class="sr-only" id="theme-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="sr-only" id="robot-status" role="status" aria-live="polite" aria-atomic="true"></p>
   </body>
 </html>

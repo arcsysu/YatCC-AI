@@ -1,0 +1,407 @@
+/*
+ * YatCC · 会回应的 Yatty 工作空间伙伴
+ * ------------------------------------------------------------
+ * 加载在 home.motion.css 之后；主场景沿用既有定位和整体轻浮动
+ * Yatty 独立于背景，额外的双眼高光只在暗色模式显示
+ * 素材替换后优先调整位置变量及眼睛中心，不修改动画关键帧
+ */
+
+/* 01 · 图像分层：背景、补景、机器人各自保留独立边界 */
+.hero-scene {
+  aspect-ratio: 3 / 2;
+}
+
+.hero-scene-base,
+.hero-scene-cleanplate {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-scene-cleanplate {
+  position: absolute;
+  inset: 0;
+  /* 只覆盖原机器人及脚边影子，其他屏幕、标识和台面继续显示原图 */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 14%, #000 15.5%, #000 30.5%, transparent 33%),
+    linear-gradient(to bottom, transparent 38%, #000 40%, #000 79%, transparent 83%);
+  mask-image:
+    linear-gradient(to right, transparent 14%, #000 15.5%, #000 30.5%, transparent 33%),
+    linear-gradient(to bottom, transparent 38%, #000 40%, #000 79%, transparent 83%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* 02 · 活力版素材：首屏和浮动助手共用眼位，坐标相对于 1254 × 1254 透明图 */
+.hero-robot,
+.assistant-avatar {
+  --eye-left-x: 42.12%;
+  --eye-left-y: 36.5%;
+  --eye-right-x: 57.5%;
+  --eye-right-y: 33.33%;
+  --eye-tilt: -12deg;
+}
+
+/* 脚底锚定工作台原位置；正方形素材保持自身比例 */
+.hero-robot {
+  --robot-x: 9.7%;
+  --robot-y: 41%;
+  --robot-width: 25%;
+  --robot-sway: 3.5px;
+  --robot-bob: -3px;
+  --robot-jump: -12px;
+
+  position: absolute;
+  z-index: 1;
+  top: var(--robot-y);
+  left: var(--robot-x);
+  display: block;
+  width: var(--robot-width);
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  text-align: center;
+  background: none;
+  border: 0;
+  border-radius: 24% 24% 16% 16%;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.hero-robot:focus-visible {
+  outline: 2px solid #b6f6d6;
+  outline-offset: 7px;
+}
+
+.robot-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  transform-origin: 55% 93%;
+  animation: robot-idle 8.2s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.robot-sprite {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.robot-shadow {
+  position: absolute;
+  top: 95.5%;
+  left: 25%;
+  width: 48%;
+  height: 4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #03140a70, transparent 70%);
+  transform: translateY(-50%) rotate(-6deg);
+  pointer-events: none;
+  animation: robot-shadow-idle 8.2s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+/* 03 · 暗色唤醒：小范围透镜高光与柔和外晕，避免盖住整张脸 */
+.robot-eye {
+  position: absolute;
+  z-index: 1;
+  width: 5.9%;
+  aspect-ratio: 0.57;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #f4fff8 0 13%,
+    #a0ffdc 24%,
+    #36ecc0c9 48%,
+    #34d4b22b 75%,
+    transparent 80%
+  );
+  box-shadow:
+    0 0 5px #97ffe2,
+    0 0 12px #57f2cda6;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--eye-tilt));
+  translate: var(--robot-look-x, 0px) var(--robot-look-y, 0px);
+  pointer-events: none;
+  transition: opacity 440ms ease;
+  animation: robot-blink 7.6s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.robot-eye::after {
+  position: absolute;
+  inset: -55%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #6cffda38, transparent 70%);
+  content: "";
+  pointer-events: none;
+  animation: robot-eye-breathe 3.6s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.robot-eye-left {
+  top: var(--eye-left-y);
+  left: var(--eye-left-x);
+}
+
+.robot-eye-right {
+  top: var(--eye-right-y);
+  left: var(--eye-right-x);
+}
+
+html[data-theme="dark"] .robot-eye {
+  opacity: 1;
+}
+
+/* 04 · 点击回应：短促动作与小气泡，不改变页面布局 */
+.robot-speech {
+  position: absolute;
+  z-index: 3;
+  left: 52%;
+  /* 活力版 Y 形天线接近图片上沿，气泡留在天线之上 */
+  bottom: calc(99% + 13px);
+  display: block;
+  width: max-content;
+  max-width: 180px;
+  padding: 9px 13px;
+  color: #0d3826;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+  background: #d9ffea;
+  border: 1px solid #a9e9c8;
+  border-radius: 12px;
+  box-shadow: 0 7px 20px #001c1233;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.robot-speech::after {
+  position: absolute;
+  left: calc(50% - 4px);
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  background: #d9ffea;
+  border-right: 1px solid #a9e9c8;
+  border-bottom: 1px solid #a9e9c8;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.hero-robot.is-awakening .robot-body {
+  animation: robot-wake 1.2s ease-out 1;
+  animation-play-state: paused;
+}
+
+.hero-robot.is-greeting .robot-body {
+  animation: robot-greet 1.1s ease-in-out 1;
+  animation-play-state: paused;
+}
+
+.hero-robot.is-greeting .robot-shadow {
+  animation: robot-shadow-greet 1.1s ease-in-out 1;
+  animation-play-state: paused;
+}
+
+.hero-robot.is-greeting .robot-speech {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 05 · 与现有视口及后台状态共用控制，不额外运行 JavaScript 帧循环 */
+.hero-visual.is-in-view .robot-body,
+.hero-visual.is-in-view .robot-shadow,
+.hero-visual.is-in-view .robot-eye,
+.hero-visual.is-in-view .robot-eye::after {
+  animation-play-state: running;
+}
+
+html.motion-paused .robot-body,
+html.motion-paused .robot-shadow,
+html.motion-paused .robot-eye,
+html.motion-paused .robot-eye::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes robot-idle {
+  0%,
+  14%,
+  54%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  24%,
+  32% {
+    transform: translate(calc(-1 * var(--robot-sway)), var(--robot-bob)) rotate(-2deg);
+  }
+  40%,
+  46% {
+    transform: translate(var(--robot-sway), 0) rotate(1.5deg);
+  }
+  76% {
+    transform: translate(0, calc(var(--robot-bob) * 0.55)) rotate(-0.6deg);
+  }
+}
+
+@keyframes robot-shadow-idle {
+  0%,
+  54%,
+  100% {
+    opacity: 0.8;
+    scale: 1;
+  }
+  28%,
+  76% {
+    opacity: 0.55;
+    scale: 0.9;
+  }
+}
+
+@keyframes robot-blink {
+  0%,
+  88%,
+  92%,
+  100% {
+    scale: 1 1;
+  }
+  90% {
+    scale: 1 0.12;
+  }
+}
+
+@keyframes robot-eye-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 0.9;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+
+@keyframes robot-wake {
+  0% {
+    transform: translateY(2px) rotate(0);
+  }
+  26% {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+  58% {
+    transform: translateY(0) rotate(2deg);
+  }
+  82%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes robot-greet {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  18% {
+    transform: translateY(2px) rotate(-4deg);
+  }
+  42% {
+    transform: translateY(var(--robot-jump)) rotate(4deg);
+  }
+  67% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  85% {
+    transform: translateY(-2px) rotate(0);
+  }
+}
+
+@keyframes robot-shadow-greet {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 0.8;
+  }
+  42% {
+    scale: 0.68;
+    opacity: 0.4;
+  }
+}
+
+/* 06 · 小屏将回应放在脸侧，避开 OL Lab 浮签并避免英文气泡越界 */
+@media (max-width: 980px) {
+  .robot-speech {
+    top: 25%;
+    left: 100%;
+    bottom: auto;
+    max-width: 158px;
+    white-space: normal;
+    transform: translate(4px, 0);
+  }
+
+  .hero-robot.is-greeting .robot-speech {
+    transform: translate(0, 0);
+  }
+
+  .robot-speech::after {
+    top: 12px;
+    left: -5px;
+    bottom: auto;
+    border-right: 0;
+    border-left: 1px solid #a9e9c8;
+  }
+}
+
+/* 小屏降低动作幅度；减少动态模式保留静态亮眼和点击文字反馈 */
+@media (max-width: 700px) {
+  .hero-robot {
+    --robot-sway: 2px;
+    --robot-bob: -2px;
+    --robot-jump: -8px;
+  }
+
+  .robot-speech {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-body,
+  .robot-shadow,
+  .robot-eye,
+  .robot-eye::after {
+    animation: none !important;
+  }
+
+  .robot-body {
+    transform: none;
+  }
+
+  .robot-eye {
+    translate: none;
+    scale: 1;
+  }
+
+  .robot-eye,
+  .robot-speech {
+    transition: none;
+  }
+}

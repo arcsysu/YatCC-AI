@@ -1,0 +1,220 @@
+/*
+ * YatCC · 屏幕内的流场演示
+ * ------------------------------------------------------------
+ * 百分比坐标以 1440 × 960 主场景为基准；斜切匹配原图的显示屏平面
+ * Canvas 只绘制透明流线与粒子，保留品牌、金属球和原有屏幕质感
+ * 控件与流场均是本地视觉演示，不表示后台计算任务或实时科研数据
+ */
+
+/* 01 · 透视平面：需要更换主图时，只校准这一组位置与角度 */
+.simulation-surface {
+  --screen-left: 31.75%;
+  --screen-top: 20.2%;
+  --screen-width: 46%;
+  --screen-height: 43.6%;
+  --screen-skew: -8.1deg;
+
+  position: absolute;
+  z-index: 1;
+  top: var(--screen-top);
+  left: var(--screen-left);
+  display: none;
+  width: var(--screen-width);
+  height: var(--screen-height);
+  overflow: hidden;
+  border-radius: 3% 3% 4% 4%;
+  transform: skewY(var(--screen-skew));
+  transform-origin: top left;
+  isolation: isolate;
+}
+
+.simulation-surface.is-ready {
+  display: block;
+}
+
+.simulation-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.86;
+  pointer-events: none;
+}
+
+html[data-theme="dark"] .simulation-canvas {
+  opacity: 1;
+}
+
+/* 02 · 全屏可点按，暂停按钮单独操作；不嵌套交互元素 */
+.simulation-hitbox {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  appearance: none;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.simulation-hitbox:focus-visible {
+  outline: 2px solid #aef6d2;
+  outline-offset: -3px;
+  background: #7fe5ba06;
+}
+
+.simulation-bar {
+  position: absolute;
+  z-index: 2;
+  right: 44px;
+  bottom: 8px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #c7f3dd;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.simulation-tag {
+  padding: 5px 8px;
+  background: #06251acc;
+  border: 1px solid #8ad5b43d;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px #001a151c;
+}
+
+.simulation-mode {
+  padding: 3px 6px;
+  color: #b5dbcb;
+  background: #04291a94;
+  border-radius: 4px;
+}
+
+.simulation-surface[data-flow-mode="wake"] .simulation-mode {
+  color: #dcf6b4;
+}
+
+.simulation-pause {
+  position: absolute;
+  z-index: 3;
+  right: 7px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #c7f3dd;
+  background: #06251acc;
+  border: 1px solid #8ad5b452;
+  border-radius: 8px;
+  appearance: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.simulation-pause svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.simulation-icon-play,
+.simulation-pause[aria-pressed="true"] .simulation-icon-pause {
+  display: none;
+}
+
+.simulation-pause[aria-pressed="true"] .simulation-icon-play {
+  display: block;
+}
+
+.simulation-pause:hover,
+.simulation-pause:focus-visible {
+  color: #effff5;
+  background: #164b32ed;
+  border-color: #b4f7d5;
+}
+
+.simulation-pause:focus-visible {
+  outline: 2px solid #c9fce1;
+  outline-offset: 2px;
+}
+
+.simulation-pause:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* 03 · 操作提示仅在指针或键盘进入时出现，移动端保留简洁标签 */
+.simulation-hint {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 49px;
+  padding: 5px 8px;
+  color: #d8f5e6;
+  font-size: 12px;
+  line-height: 1.3;
+  background: #06251ad9;
+  border: 1px solid #9de7bf33;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.simulation-surface:hover .simulation-hint,
+.simulation-surface:focus-within .simulation-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 980px) {
+  .simulation-bar {
+    bottom: 7px;
+    left: 6px;
+  }
+
+  .simulation-tag {
+    padding: 4px 6px;
+  }
+
+  .simulation-mode,
+  .simulation-hint {
+    display: none;
+  }
+
+  .simulation-pause {
+    right: 5px;
+    bottom: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simulation-pause,
+  .simulation-hint {
+    transition: none;
+  }
+}

@@ -75,13 +75,14 @@
     zh: element.textContent,
     en: element.getAttribute("data-en"),
   }));
-  const attributeTranslations = ["alt", "aria-label", "content"].flatMap((attribute) =>
-    [...document.querySelectorAll(`[data-en-${attribute}]`)].map((element) => ({
-      element,
-      attribute,
-      zh: element.getAttribute(attribute),
-      en: element.getAttribute(`data-en-${attribute}`),
-    })),
+  const attributeTranslations = ["alt", "aria-label", "content", "title", "placeholder"].flatMap(
+    (attribute) =>
+      [...document.querySelectorAll(`[data-en-${attribute}]`)].map((element) => ({
+        element,
+        attribute,
+        zh: element.getAttribute(attribute),
+        en: element.getAttribute(`data-en-${attribute}`),
+      })),
   );
 
   function setMenu(open) {

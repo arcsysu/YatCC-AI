@@ -1,6 +1,6 @@
 {
   "source_repository": "https://github.com/arcsysu/YatCC-AI",
-  "processing": "Original image bytes copied without resizing, editing or regeneration. Visual placement is handled in page CSS.",
+  "processing": "Existing source image files retain their original bytes. v5 adds two derived layers edited from workspace.webp with the built-in imagegen tool, then converted from PNG to WebP using ImageMagick at quality 90. CSS uses the clean plate only in the original robot region and positions the independent transparent sprite. No additional visual retouching was applied after imagegen. v7 reuses the previously designed active Yatty mascot (Friendly Jade Robot Dragon Mascot.png), preserving its pose, colors and transparency, with format conversion to WebP quality 92 only. Shared CSS eye coordinates are recalibrated to the 1254 × 1254 image.",
   "assets": [
     {
       "file": "teaching.webp",
@@ -71,6 +71,54 @@
         0,
         255
       ]
+    },
+    {
+      "file": "workspace-stage-v5.webp",
+      "derived_from": "workspace.webp",
+      "reference_source_url": "https://raw.githubusercontent.com/arcsysu/YatCC-AI/main/public/cases/atlasassets/workspace.webp",
+      "edit_tool": "built-in imagegen",
+      "edit_date": "2026-12-01",
+      "prompt_file": "robot-edit-prompts.json",
+      "format_processing": "PNG output converted to WebP with ImageMagick, quality 90; no resizing or additional visual retouching",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 135356,
+      "notes": "基于 workspace.webp 移除机器人及阴影并补全背景、台面；仅通过局部 CSS 遮罩覆盖原机器人区域，其余主图沿用原始文件。",
+      "suggested_alt": "YatCC 工作空间的机器人背景补景图层"
+    },
+    {
+      "file": "workspace-robot-v5.webp",
+      "derived_from": "workspace.webp",
+      "reference_source_url": "https://raw.githubusercontent.com/arcsysu/YatCC-AI/main/public/cases/atlasassets/workspace.webp",
+      "edit_tool": "built-in imagegen",
+      "edit_date": "2026-12-01",
+      "prompt_file": "robot-edit-prompts.json",
+      "format_processing": "PNG output converted to WebP with ImageMagick, quality 90; no resizing or additional visual retouching",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "bytes": 159504,
+      "notes": "基于 workspace.webp 中的米白色机器人生成透明独立角色图层，供 CSS 晃动、唤醒和眼部发光使用；图像本身不含动态光效。",
+      "suggested_alt": "YatCC 工作空间中的独立机器人角色",
+      "alpha_extrema": [
+        0,
+        254
+      ]
+    },
+    {
+      "file": "yatty-active.webp",
+      "source_filename": "Friendly Jade Robot Dragon Mascot.png",
+      "source_file_id": "file_00000000781881fd8a8c110ae5103a60",
+      "source_library_file_id": "libfile_fde3_f-8f082ab4d3ec8191ab1e2d4772584cb4_b5e92b3fb26c8191aaa4fce96cfdc910",
+      "source_type": "Previously generated, user-selected Yatty mascot",
+      "format_processing": "PNG converted to WebP, quality 92; original dimensions, pose, colors and transparency retained; no regeneration or retouching",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "bytes": 144648,
+      "notes": "Yatty 活力版：暖白机身、中大绿，少量紫色天线尖、小翼和尾尖；挥手迈步，用于首屏角色与全页浮动向导",
+      "suggested_alt": "Yatty，YatCC 的活力版机器人伙伴"
     }
   ],
   "source_tree_sha": "aa0cf19ade972415cfcaf2c020d099f039eb19e4"
