@@ -1,3 +1,4 @@
+December 5, 2026: YatCC won the “Most Valuable to Industry” Award in [Huanxin Community](https://aihuanxin.cn/)’s Young Scientists Support Program.
 November 27, 2026: YatCC presented at the [28th China Hi-Tech Fair](https://chtfair.com/) (Shenzhen), Trusted Token Cloud Services Forum.
 November 1, 2026: YatCC tutorial accepted at [HPC Asia 2027]() (Seoul, Korea), “From Models to Scientific Workflows: Building Intelligent HPC Workspaces with YatCC.”
 October 19, 2026: YatCC presented at the [CCF HPC 2026](https://ccf.org.cn/hpcchina2026) (Shenzhen), forum “[From Tasks to Agents: New Challenges for HPC Systems in the Agent Era](https://mp.weixin.qq.com/s/PLXsN1FULU2lG382uEXeMA)”.

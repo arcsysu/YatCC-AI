@@ -1,3 +1,4 @@
+2026年12月5日：YatCC 获评[“焕新社区”](https://aihuanxin.cn/)青年科学家托举计划项目“最具产业价值奖”。
 2026年11月27日：YatCC 亮相 [第28届中国国际高新技术成果交易会](https://chtfair.com/)（深圳）·可信 Token 云服务论坛。
 2026年11月1日：Tutorial 入选 [HPC Asia 2027](https://hpcasia2027.org/2027/)（South Korea）， “From Models to Scientific Workflows: Building Intelligent HPC Workspaces with YatCC“。
 2026年10月19日：YatCC 亮相[高性能计算学术大会](https://ccf.org.cn/hpcchina2026)（CCF HPC 2026）论坛， “[从任务到智能体：Agent 时代高性能计算系统的新挑战](https://mp.weixin.qq.com/s/PLXsN1FULU2lG382uEXeMA)”。
