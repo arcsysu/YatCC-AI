@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <meta
+      name="theme-color"
+      content="#0c2223"
+    />
+    <meta
+      name="description"
+      content="YatCC 典型应用：贯通环境适配、跨架构执行与架构级深度优化，体验 coMtainer、coMulator、HStencil、SMEAtten 与 HSPref 的协同设计"
+    />
+    <title>YatCC · 架构适配与深度优化</title>
+    <link
+      rel="icon"
+      href="archassets/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link
+      rel="stylesheet"
+      href="archassets/style.css"
+    />
+    <script
+      defer
+      src="archassets/content.js"
+    ></script>
+    <script
+      defer
+      src="archassets/model.js"
+    ></script>
+    <script
+      defer
+      src="archassets/app.js"
+    ></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#workspace"
+      data-en="Skip to workspace"
+    >
+      跳至体验工作台
+    </a>
+    <!-- 顶部导航与语言切换 -->
+    <header class="header">
+      <div class="wrap header-inner">
+        <a
+          class="brand"
+          href="https://yatcc-ai.com/cases/"
+          aria-label="YatCC Workspace Atlas"
+        >
+          <svg
+            viewBox="0 0 36 36"
+            aria-hidden="true"
+          >
+            <path d="m3 5 14 14v12M12 4l10 10L32 4M26 17l6-6" />
+          </svg>
+          <strong>YatCC</strong>
+          <span>Workspace Atlas</span>
+        </a>
+        <nav aria-label="导航">
+          <a
+            href="#story"
+            data-en="The approach"
+          >
+            能力全景
+          </a>
+          <a
+            href="#workspace"
+            data-en="Workspace"
+          >
+            交互体验
+          </a>
+          <a
+            href="#research"
+            data-en="Research"
+          >
+            研究基础
+          </a>
+          <a
+            href="https://yatcc-ai.com/cases/"
+            data-en="All cases"
+          >
+            全部案例
+          </a>
+        </nav>
+        <button
+          id="language"
+          class="language"
+          type="button"
+          aria-label="Switch language"
+        >
+          EN
+        </button>
+      </div>
+    </header>
+    <main>
+      <!-- 首屏：主标题、简介和动态芯片示意 -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow light">ADAPT &amp; ACCELERATE</p>
+            <h1>
+              <span data-en="Across architectures">让应用跨越架构</span>
+              <br />
+              <em data-en="Closer to the silicon">让性能深入芯片</em>
+            </h1>
+            <p
+              class="lede"
+              data-en="Bring environment adaptation, cross-ISA execution and architecture-specific optimization into one YatCC workspace. Find the right path, then validate it."
+            >
+              将环境适配、跨 ISA 执行与架构级优化融入同一个 YatCC
+              工作空间，找到合适的路径，再用证据验证
+            </p>
+            <div class="hero-actions">
+              <a
+                class="button mint"
+                href="#workspace"
+                data-en="Explore the workspace"
+              >
+                开始交互体验
+              </a>
+              <a
+                class="hero-link"
+                href="#story"
+                data-en="See how research connects"
+              >
+                看研究如何协同
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span>HPC + AI</span>
+              <span data-en="Five research foundations">五项研究基础</span>
+              <span data-en="One coherent experience">一个完整体验</span>
+            </div>
+          </div>
+          <div
+            class="hero-visual"
+            aria-label="从应用到体系结构的能力示意"
+            role="img"
+          >
+            <div class="visual-top">
+              <span class="mono">PROGRAM × ARCHITECTURE</span>
+              <span data-en="CONCEPT VIEW">能力示意</span>
+            </div>
+            <div class="source-orbit">
+              <span class="source-icon">{ }</span>
+              <div>
+                <strong>Application</strong>
+                <small>source · build · dependencies</small>
+              </div>
+            </div>
+            <div class="visual-line line-a"></div>
+            <div class="chip-scene">
+              <div class="chip-shadow"></div>
+              <div class="chip">
+                <span class="chip-kicker">ARCHITECTURE-AWARE</span>
+                <div
+                  class="chip-grid"
+                  id="hero-grid"
+                  aria-hidden="true"
+                ></div>
+                <div class="chip-label">
+                  <b>Arm SME</b>
+                  <span>Matrix × Vector</span>
+                </div>
+              </div>
+              <span class="float-tag tag-left">coMtainer</span>
+              <span class="float-tag tag-right">coMulator</span>
+              <span class="float-tag tag-bottom">HSPref</span>
+            </div>
+            <div class="kernel-pair">
+              <span>
+                <i></i>
+                HStencil
+              </span>
+              <span>
+                <i></i>
+                SMEAtten
+              </span>
+            </div>
+            <div class="visual-bottom">
+              <span>x86_64</span>
+              <span>AArch64</span>
+              <span>RISC-V</span>
+              <b data-en="Match capabilities, not labels">匹配能力，不止识别架构名</b>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 三类能力：环境适配、执行适配、架构优化 -->
+      <section
+        class="story wrap"
+        id="story"
+      >
+        <div class="section-heading">
+          <div>
+            <p
+              class="eyebrow"
+              data-en="FROM PORTABILITY TO PERFORMANCE"
+            >
+              从可移植，到高性能
+            </p>
+            <h2 data-en="Adapt environments, port code, optimize performance">
+              环境适配、跨架构执行、深度优化
+            </h2>
+          </div>
+          <p data-en="Adapt the environment. Bridge the ISA. Optimize the bottleneck.">
+            先适配环境，再打通执行，最后深入性能瓶颈
+          </p>
+        </div>
+        <div class="story-columns">
+          <article>
+            <span
+              class="story-symbol environment-symbol"
+              aria-hidden="true"
+            >
+              ▱
+            </span>
+            <p class="mini-label">ENVIRONMENT</p>
+            <h3 data-en="Can the environment adapt?">环境能否适配？</h3>
+            <p
+              data-en="Bring build knowledge to the target platform, then align its toolchains and dependencies."
+            >
+              让构建知识跟随应用，匹配目标平台的工具链与软件依赖
+            </p>
+            <button
+              data-paper="comtainer"
+              type="button"
+              class="paper-chip"
+            >
+              coMtainer
+              <small>SC ’25</small>
+            </button>
+          </article>
+          <article>
+            <span
+              class="story-symbol portability-symbol"
+              aria-hidden="true"
+            >
+              ⌘
+            </span>
+            <p class="mini-label">PORTABILITY</p>
+            <h3 data-en="Can the application run?">程序能否跨架构运行？</h3>
+            <p
+              data-en="Assess native rebuilding first; use coordinated compilation and emulation when dependencies constrain portability."
+            >
+              评估原生重建；遇到受限依赖时，探索编译与仿真协同的混合路径
+            </p>
+            <button
+              data-paper="comulator"
+              type="button"
+              class="paper-chip purple"
+            >
+              coMulator
+              <small>MICRO ’26</small>
+            </button>
+          </article>
+          <article>
+            <span
+              class="story-symbol specialization-symbol"
+              aria-hidden="true"
+            >
+              ▦
+            </span>
+            <p class="mini-label">SPECIALIZATION</p>
+            <h3 data-en="Can the hardware do more?">架构潜力能否充分发挥？</h3>
+            <p
+              data-en="Match compute patterns to matrix/vector units, and tune data supply for the actual bottleneck."
+            >
+              将算子映射到矩阵与向量单元，围绕实际瓶颈优化数据供给
+            </p>
+            <div class="paper-chip-row">
+              <button
+                data-paper="hstencil"
+                type="button"
+                class="paper-chip"
+              >
+                HStencil
+              </button>
+              <button
+                data-paper="smeatten"
+                type="button"
+                class="paper-chip"
+              >
+                SMEAtten
+              </button>
+              <button
+                data-paper="hspref"
+                type="button"
+                class="paper-chip purple"
+              >
+                HSPref
+              </button>
+            </div>
+          </article>
+        </div>
+        <div class="story-note">
+          <span>YatCC</span>
+          <p
+            data-en="Research mechanisms are established individually. Their online orchestration and joint optimization below are an integration design to be validated."
+          >
+            论文机制各有研究基础；以下在线编排与联合优化是待验证的集成设计，按应用和能力选择，不要求五项技术全部串联
+          </p>
+        </div>
+      </section>
+      <!-- 交互工作台：左侧配置，右侧项目、路径和结果 -->
+      <section
+        class="workspace-section"
+        id="workspace"
+      >
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p
+                class="eyebrow"
+                data-en="HANDS-ON WORKSPACE"
+              >
+                选一个应用，看路径如何变化
+              </p>
+              <h2 data-en="Your application. Its best-fit path.">面向应用的架构优化工作台</h2>
+            </div>
+            <span
+              class="badge purple"
+              data-en="INTERACTIVE DEMO"
+            >
+              交互演示
+            </span>
+          </div>
+          <p class="demo-banner">
+            <span aria-hidden="true">◈</span>
+            <span
+              data-en="Browser-only demo · no code upload, model calls or real jobs · timings and test results are synthetic"
+            >
+              浏览器本地演示 · 不上传代码、不调用模型、不提交真实任务 · 耗时与测试结果均为模拟数据
+            </span>
+          </p>
+          <div class="workbench">
+            <aside class="sidebar">
+              <p
+                class="mini-label"
+                data-en="WORKLOAD"
+              >
+                应用场景
+              </p>
+              <div
+                id="workloads"
+                class="workload-list"
+              ></div>
+              <div class="sidebar-settings">
+                <label
+                  for="target"
+                  data-en="Target profile"
+                >
+                  目标平台画像
+                </label>
+                <select id="target"></select>
+                <div
+                  id="target-features"
+                  class="feature-list"
+                ></div>
+                <p
+                  class="field-help"
+                  data-en="Profiles describe proposed capabilities, not connected machines. Arm does not automatically imply SME."
+                >
+                  画像描述拟接入能力，并非在线机器；Arm 不等于一定支持 SME
+                </p>
+                <label
+                  for="source-isa"
+                  data-en="Source ISA"
+                >
+                  原始 ISA
+                </label>
+                <select id="source-isa">
+                  <option value="x86_64">x86_64</option>
+                  <option value="aarch64">AArch64</option>
+                  <option value="riscv64">RISC-V 64</option>
+                </select>
+                <label class="switch-line">
+                  <span data-en="Deep optimization">架构深度优化</span>
+                  <input
+                    id="deep"
+                    type="checkbox"
+                    checked
+                  />
+                  <span
+                    class="switch-track"
+                    aria-hidden="true"
+                  ></span>
+                </label>
+                <label class="switch-line">
+                  <span data-en="Evaluate HSPref">评估 HSPref 组合</span>
+                  <input
+                    id="prefetch"
+                    type="checkbox"
+                    checked
+                  />
+                  <span
+                    class="switch-track"
+                    aria-hidden="true"
+                  ></span>
+                </label>
+                <p
+                  id="optimization-note"
+                  class="field-help"
+                ></p>
+                <details class="settings-details">
+                  <summary data-en="Budget & execution settings">预算与执行设置</summary>
+                  <label
+                    for="budget"
+                    data-en="Token budget"
+                  >
+                    Token 预算
+                  </label>
+                  <select id="budget">
+                    <option value="6000">6,000</option>
+                    <option
+                      value="16000"
+                      selected
+                    >
+                      16,000
+                    </option>
+                    <option value="32000">32,000</option>
+                  </select>
+                  <label
+                    for="repeats"
+                    data-en="Expected runs"
+                  >
+                    预计运行次数
+                  </label>
+                  <input
+                    id="repeats"
+                    type="number"
+                    min="1"
+                    max="100000"
+                    value="100"
+                  />
+                  <label
+                    for="backend"
+                    data-en="Execution adapter (design)"
+                  >
+                    执行适配器（设计项）
+                  </label>
+                  <select id="backend">
+                    <option value="ollab">OL Lab</option>
+                    <option
+                      value="baremetal"
+                      data-en="Lab bare-metal cluster"
+                    >
+                      实验室裸机集群
+                    </option>
+                  </select>
+                </details>
+              </div>
+              <div class="sidebar-bottom">
+                <span class="agent-avatar">Y</span>
+                <div>
+                  <b>Yatty</b>
+                  <small data-en="Evidence before decisions">依据证据，选择路径</small>
+                </div>
+              </div>
+            </aside>
+            <div class="workspace-main">
+              <div class="workspace-top">
+                <div>
+                  <p
+                    class="mini-label"
+                    id="project-path"
+                  ></p>
+                  <h3 id="project-name"></h3>
+                </div>
+                <button
+                  id="reset"
+                  type="button"
+                  class="button quiet small"
+                  data-en="Reset"
+                >
+                  重置体验
+                </button>
+              </div>
+              <div
+                class="workspace-tabs"
+                role="tablist"
+                aria-label="工作台步骤"
+              >
+                <button
+                  id="tab-source"
+                  role="tab"
+                  aria-controls="panel-source"
+                  aria-selected="true"
+                  data-tab="source"
+                  type="button"
+                >
+                  <span data-en="Project & evidence">项目与证据</span>
+                </button>
+                <button
+                  id="tab-plan"
+                  role="tab"
+                  aria-controls="panel-plan"
+                  aria-selected="false"
+                  data-tab="plan"
+                  type="button"
+                >
+                  <span data-en="Adaptation path">智能路径</span>
+                </button>
+                <button
+                  id="tab-results"
+                  role="tab"
+                  aria-controls="panel-results"
+                  aria-selected="false"
+                  data-tab="results"
+                  disabled
+                  type="button"
+                >
+                  <span data-en="Validation & delivery">验证与交付</span>
+                </button>
+              </div>
+              <section
+                id="panel-source"
+                class="workspace-panel"
+                role="tabpanel"
+                aria-labelledby="tab-source"
+              >
+                <div class="input-heading">
+                  <div>
+                    <h4 data-en="Understand the workload before changing it">
+                      分析应用，选择适配路径
+                    </h4>
+                    <p id="opportunity"></p>
+                  </div>
+                  <span
+                    id="source-mode"
+                    class="badge"
+                  ></span>
+                </div>
+                <div class="source-grid">
+                  <div class="editor">
+                    <div class="editor-heading">
+                      <span
+                        class="traffic"
+                        aria-hidden="true"
+                      >
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                      </span>
+                      <span
+                        id="filename"
+                        class="mono"
+                      ></span>
+                      <span
+                        class="editor-status"
+                        data-en="LOCAL ONLY"
+                      >
+                        仅本地
+                      </span>
+                    </div>
+                    <label
+                      for="code"
+                      class="sr-only"
+                      data-en="Source code"
+                    >
+                      源代码
+                    </label>
+                    <textarea
+                      id="code"
+                      spellcheck="false"
+                      autocomplete="off"
+                    ></textarea>
+                    <div class="editor-footer">
+                      <span id="code-size"></span>
+                      <span data-en="Editing a sample enters preflight mode">
+                        编辑样例即转为预检模式
+                      </span>
+                    </div>
+                  </div>
+                  <div
+                    id="evidence-preview"
+                    class="evidence-preview"
+                  ></div>
+                </div>
+                <div
+                  class="upload-row"
+                  id="drop-zone"
+                >
+                  <div>
+                    <b data-en="Bring your own code">也可以带入自己的代码</b>
+                    <p
+                      data-en="C / C++ / Python / build text · up to 20 files, 1 MB each · read locally"
+                    >
+                      C / C++ / Python / 构建文本 · 最多 20 个，每个 1 MB · 本地读取
+                    </p>
+                  </div>
+                  <label class="button outline small file-button">
+                    <span data-en="Select files">选择文件</span>
+                    <input
+                      id="file-input"
+                      type="file"
+                      multiple
+                      accept=".c,.cc,.cpp,.cxx,.h,.hpp,.py,.txt,.cmake,.mk,.json,.yaml,.yml"
+                    />
+                  </label>
+                </div>
+                <p
+                  id="file-list"
+                  class="file-list"
+                  aria-live="polite"
+                ></p>
+                <div class="panel-footer">
+                  <span data-en="Compare the same application across target profiles">
+                    切换目标平台，观察同一应用的不同路径
+                  </span>
+                  <button
+                    id="analyze"
+                    class="button primary"
+                    type="button"
+                    data-en="Generate adaptation plan"
+                  >
+                    生成适配方案
+                  </button>
+                </div>
+              </section>
+              <section
+                id="panel-plan"
+                class="workspace-panel"
+                role="tabpanel"
+                aria-labelledby="tab-plan"
+                hidden
+              ></section>
+              <section
+                id="panel-results"
+                class="workspace-panel"
+                role="tabpanel"
+                aria-labelledby="tab-results"
+                hidden
+              ></section>
+            </div>
+          </div>
+          <div class="downloads">
+            <span data-en="No account needed · no code leaves the browser">
+              无需登录 · 代码不离开浏览器
+            </span>
+
+
+          </div>
+        </div>
+      </section>
+      <!-- 研究卡片由 content.js 提供，app.js 负责切换 -->
+      <section
+        class="research wrap"
+        id="research"
+      >
+        <div class="section-heading">
+          <div>
+            <p
+              class="eyebrow"
+              data-en="RESEARCH INTO REUSABLE CAPABILITY"
+            >
+              把持续研究转化为可复用能力
+            </p>
+            <h2 data-en="Five foundations. Different responsibilities.">五项研究，一套适配能力</h2>
+          </div>
+          <p
+            data-en="Explore each mechanism and its applicability. No paper speedups are multiplied into a service claim."
+          >
+            点击查看每项机制及适用边界；不将论文加速比相乘为服务承诺
+          </p>
+        </div>
+        <div
+          id="research-map"
+          class="research-map"
+        ></div>
+        <div
+          id="research-detail"
+          class="research-detail"
+          aria-live="polite"
+        ></div>
+        <div class="yatcc-platform">
+          <div>
+            <span class="eyebrow">BUILT ON YatCC</span>
+            <h3 data-en="From a research prototype to a shared workspace">
+              研究成果接入 YatCC 工作空间
+            </h3>
+          </div>
+          <div class="platform-modules">
+            <span>
+              Agent Core
+              <small data-en="Plan & decide">规划与决策</small>
+            </span>
+            <span>
+              AI Hub
+              <small data-en="Models & tokens">模型与 Token</small>
+            </span>
+            <span>
+              Tool Box
+              <small data-en="Research adapters">研究工具适配</small>
+            </span>
+            <span>
+              Data Fab
+              <small data-en="Evidence & artifacts">证据与制品</small>
+            </span>
+            <span>
+              OL Lab
+              <small data-en="Compute execution">算力执行</small>
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- 页脚与状态提示 -->
+    <footer class="footer">
+      <div class="wrap">
+        <a href="https://yatcc-ai.com/">YatCC · SYSU</a>
+        <span data-en="Adapt the environment. Bridge the architecture. Unlock performance.">
+          适配环境 · 跨越架构 · 深入性能
+        </span>
+        <a
+          href="https://arcsysu.tech/research"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          arcSYSu Lab
+        </a>
+      </div>
+    </footer>
+    <div
+      id="toast"
+      class="toast"
+      role="status"
+      hidden
+    ></div>
+    <noscript>
+      <p>请启用 JavaScript 使用交互体验 / Enable JavaScript for the interactive workspace</p>
+    </noscript>
+  </body>
+</html>
