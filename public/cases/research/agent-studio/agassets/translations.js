@@ -1,0 +1,331 @@
+/* English UI copy, keyed by the original Chinese text
+ * Edit this file for wording changes; user code and evidence records are not translated
+ */
+window.AGENT_STUDIO_TRANSLATIONS = {
+  "YatCC Agent Studio：以 SkCC 适配 Agent Skill，以 RAMP 验证连续任务表现，让技能可迁移、能力可比较":
+    "YatCC Agent Studio: adapt skills with SkCC, assess continuous tasks with RAMP, and compare capabilities across frameworks",
+  "YatCC · Skill 迁移与 Agent 能力验证": "YatCC · Skill Portability & Agent Assessment",
+  跳至交互工作台: "Skip to the workspace",
+  "YatCC 应用案例概览": "YatCC research cases",
+  "系统研究 · 示范应用": "Research in Action",
+  案例导航: "Case navigation",
+  概览: "Overview",
+  代码适配: "Adapt & accelerate",
+  "Token 服务": "Token services",
+  "Agent 能力": "Agent capabilities",
+  "YatCC 官网 ↗": "YatCC website ↗",
+  本页导航: "On this page",
+  案例主线: "Story",
+  交互体验: "Interactive demo",
+  研究基础: "Research",
+  "让 Skill 跨越框架": "Skills across frameworks",
+  让能力经得起验证: "Capabilities you can verify",
+  "用 SkCC 适配技能，用 ToolSched 协调工具执行":
+    "Adapt skills with SkCC and coordinate tools with ToolSched.",
+  "用 RAMP 留下可比较的能力证据": "Use RAMP to collect comparable evidence of capability",
+  体验迁移与评测: "Try adaptation & assessment",
+  了解研究基础: "Explore the research",
+  技能编译: "Skill compilation",
+  运行评估: "Runtime assessment",
+  共享主机调度: "Shared-host scheduling",
+  "Skill 经 SkIR 适配到不同 Agent 框架，再汇集执行轨迹与能力证据的概念图":
+    "A concept diagram of adapting skills through SkIR to Agent frameworks, then collecting execution traces and capability evidence",
+  能力示意: "Concept illustration",
+  "语义保留 · 目标适配": "Preserve intent · Adapt to targets",
+  "Shell MCP · 资源感知执行": "Shell MCP · Resource-aware execution",
+  "沿执行过程，留下能力证据": "Collect capability evidence throughout execution",
+  "可迁移的 Skill × 可观察的 Agent": "Portable skills × Observable agents",
+  从迁移到验证: "FROM PORTABILITY TO VERIFICATION",
+  "格式迁移完成后，": "Beyond format conversion,",
+  "还要回答“能否把任务做完”": "can the agent finish the task?",
+  "同一个 Skill，框架的提示组织、工具协议与执行循环可能不同":
+    "The same skill can encounter different prompt structures, tool protocols and execution loops",
+  "YatCC 把适配、运行和证据留存连起来，支持有依据的方案选择":
+    "YatCC connects adaptation, execution and evidence to support informed choices",
+  "保留意图，适配表达": "Preserve intent, adapt expression",
+  "从 Skill 源文件到统一表示，再生成面向不同框架的产物":
+    "Convert a skill source into a common representation, then generate framework-specific artifacts",
+  "连贯运行，定位失效": "Run continuous tasks, locate failures",
+  "沿串行任务记录结果、工具交互与资源消耗，观察失败如何传播":
+    "Record outcomes, tool interactions and resource use along a task chain to observe failure propagation",
+  "复用技能，积累证据": "Reuse skills, accumulate evidence",
+  "统一模型入口与运行环境，将技能版本和执行记录关联起来":
+    "Connect skill versions with execution records through shared model access and environments",
+  "一个工作台，看清迁移与能力差异": "One workspace for portability and capability",
+  "交互原型 · 本地演示": "Interactive prototype · Local demo",
+  实验配置: "Experiment setup",
+  重置: "Reset",
+  主要目标框架: "Primary framework",
+  对照目标框架: "Comparison framework",
+  "每组演示 Token 预算": "Demo token budget per configuration",
+  诊断恢复: "Diagnostic recovery",
+  "失败后注入参考产物，继续观察下游":
+    "Inject reference artifacts after failure to assess downstream stages",
+  "AI Hub 模型别名": "AI Hub model alias",
+  "OL Lab 环境": "OL Lab environment",
+  统一编译工具链样例: "Shared compiler toolchain example",
+  任务集: "Task suite",
+  "编译构造 T0–T5": "Compiler construction T0–T5",
+  播放完整演示: "Play full demo",
+  停止回放: "Stop playback",
+  框架用于说明适配目标: "Frameworks illustrate adaptation targets",
+  演示轨迹不代表框架或模型排名: "Demo traces are not framework or model rankings",
+  "Skill 迁移与能力验证": "Skill portability & capability assessment",
+  等待开始: "Ready to start",
+  工作台步骤: "Workspace steps",
+  技能适配: "Skill adaptation",
+  并行评估: "Parallel assessment",
+  能力证据: "Capability evidence",
+  "一次表达任务意图，面向不同框架适配": "Express intent once, adapt it to different frameworks",
+  "从源文件到结构化预览，再检查目标差异":
+    "Build a structured preview, then inspect target-specific differences",
+  载入本地文件: "Load a local file",
+  "支持本页示例字段的轻量解析，不执行文件或脚本":
+    "Lightweight parsing of the example fields, without executing files or scripts",
+  预览内容: "Preview content",
+  统一表示: "Common representation",
+  目标产物: "Target artifact",
+  "点击适配，查看技能结构与工具映射": "Adapt the skill to inspect its structure and tool mappings",
+  适配流程: "Adaptation steps",
+  "本地模板预览 · 正式产物需接入 SkCC 编译器验证":
+    "Local template preview · Production artifacts require SkCC compiler validation",
+  "适配 Skill": "Adapt skill",
+  导出适配草案: "Export adaptation draft",
+  "放进同一条任务链，观察不同配置的表现": "Compare configurations on the same task chain",
+  "原始与适配后对照，同时保留另一框架的执行视角":
+    "Compare original and adapted skills, with another framework as a reference",
+  通过: "Passed",
+  失败: "Failed",
+  恢复后通过: "Passed after recovery",
+  依赖阻断: "Dependency blocked",
+  预算停止: "Budget exhausted",
+  "恢复让问题可诊断，不把失败改成成功":
+    "Recovery enables diagnosis without turning failures into passes",
+  "失败阶段保留原结果，参考产物只用于恢复后续任务的前置条件":
+    "Failed stages keep their result; reference artifacts only restore prerequisites for later tasks",
+  "完成 Skill 适配后即可开始": "Adapt a skill before starting",
+  "自定义技能不改变预设轨迹，数值仅用于展示评估流程":
+    "Custom skills do not change the preset traces; values illustrate the assessment process",
+  开始评估回放: "Start assessment playback",
+  "选择 Agent，需要一份可解释的证据": "Choose an agent with evidence you can explain",
+  "同时看自主推进、阶段完成和资源消耗":
+    "Consider independent progress, stage completion and resource use together",
+  示例数据: "Example data",
+  完成回放后查看对照结果: "Complete playback to view the comparison",
+  导出评估记录: "Export assessment record",
+  导入运行记录: "Import execution record",
+  "不调用真实模型，不运行真实 Agent，不产生 Token 费用":
+    "No live model calls, agent execution or token charges",
+  "单文件 HTML": "Standalone HTML",
+  源码与接入说明: "Source & integration notes",
+  "多个 Agent 同时工作，工具执行也需要协调":
+    "Concurrent agents also need coordinated tool execution",
+  附件研究机制示意: "Illustration of the supplied research",
+  "把资源竞争，与 Agent 能力分开看": "Distinguish resource contention from agent capability",
+  "Shell MCP 接收命令与 CPU、内存、I/O 需求提示，结合运行采样决定准入时机，让资源密集命令错开执行":
+    "Shell MCP receives commands and CPU, memory and I/O hints, then uses runtime sampling to stagger resource-intensive commands",
+  主机调度方式: "Host scheduling policy",
+  直接并发: "Uncoordinated concurrency",
+  "ToolSched 式准入": "ToolSched-style admission",
+  "资源提示是估计，不是保证；真实系统仍需观测、修正和恢复":
+    "Resource hints are estimates; real systems still need monitoring, adjustment and recovery",
+  "ToolSched：恢复执行状态": "ToolSched: restore execution state",
+  "资源错误后重排命令；对非幂等命令先恢复文件系统检查点，再重试，后台进程依赖恢复命令重建":
+    "Reschedule commands after resource errors; restore filesystem checkpoints before retrying non-idempotent commands, and recreate background processes with recovery commands",
+  "RAMP：恢复诊断前提": "RAMP: restore diagnostic prerequisites",
+  "任务失败后注入参考产物，继续考察后续阶段；原任务仍记为失败，不计作 Agent 自主修复":
+    "Inject reference artifacts after a task fails to assess later stages; the original task remains failed and does not count as autonomous repair",
+  "从一份 Skill，到可复用的能力资产": "From one skill to reusable capabilities",
+  "平台协同设计 · 后续实施入口": "Platform integration design · Implementation starting points",
+  技能与执行编排: "Skill and execution orchestration",
+  "关联 Skill 版本、框架适配器与执行状态":
+    "Associate skill versions, framework adapters and execution state",
+  模型接入与计量: "Model access and usage accounting",
+  "固定模型版本和策略，记录请求与用量":
+    "Pin model versions and policies, and record requests and usage",
+  工具与隔离环境: "Tools and isolated environments",
+  "提供独立工作区，以 ToolSched 协调共享主机工具调用":
+    "Provide isolated workspaces and coordinate shared-host tool calls with ToolSched",
+  轨迹与证据资产: "Traces and evidence",
+  "留存任务版本、参考产物和评估记录，支持复查":
+    "Retain task versions, reference artifacts and assessment records for review",
+  "三项研究，连接技能、执行与能力证据":
+    "Three research efforts connect skills, execution and evidence",
+  查看实验室成果: "Explore lab publications",
+  "同一份技能，如何跨框架使用": "How can one skill work across frameworks?",
+  "通过 SkIR 解耦技能语义与框架表达，以多目标生成和编译期检查支持技能迁移":
+    "SkIR separates skill semantics from framework representation, supporting portability through multi-target generation and compile-time checks",
+  解析: "Parse",
+  检查与优化: "Check & optimize",
+  目标生成: "Generate targets",
+  "编译适配不等于任意工具、权限或执行语义完全等价":
+    "Compilation does not guarantee equivalence of arbitrary tools, permissions or execution semantics",
+  论文: "Paper",
+  代码: "Code",
+  研究主页: "Project website",
+  "Agent 能否持续完成实际任务": "Can an agent complete a continuous task chain?",
+  "以连续编译任务观察执行结果和过程，通过参考产物恢复区分当前失败与下游能力":
+    "Observe outcomes and execution across compiler tasks, using reference-artifact recovery to distinguish current failures from downstream capability",
+  连续任务: "Task chains",
+  运行轨迹: "Execution traces",
+  恢复诊断: "Recovery-based diagnosis",
+  多维评估: "Multi-dimensional assessment",
+  "arXiv 研究工作 · 构建于 YatCC": "arXiv research · Built on YatCC",
+  恢复后的阶段完成与端到端自主完成需要分开报告:
+    "Report post-recovery stage completion separately from autonomous end-to-end completion",
+  "共享主机，如何高效执行工具": "How can tools run efficiently on a shared host?",
+  "以 Shell MCP 承接命令和资源提示，结合采样、准入与检查点恢复，协调多 Agent 的资源竞争":
+    "Shell MCP combines commands and resource hints with sampling, admission and checkpoint recovery to coordinate resource contention across agents",
+  资源提示: "Resource hints",
+  准入选择: "Admission selection",
+  运行采样: "Runtime sampling",
+  状态恢复: "State recovery",
+  附件论文研究原型: "Research prototype in the supplied paper",
+  "文件名为 ShellSched，正文标题使用 ToolSched；文件系统快照不包含进程内存，也不能回滚外部服务副作用":
+    "The supplied file is named ShellSched; the paper uses ToolSched. Filesystem snapshots exclude process memory and cannot reverse external service side effects",
+  依据所附论文整理: "Based on the supplied paper",
+  研究机制与本页演示: "Research mechanisms and this demo",
+  "本页将三项研究组织成 YatCC 的应用设计，展示数据为独立预设样例，不代表三项系统已完成集成，也不复用论文结果作为当前运行成绩":
+    "This page presents an application design around three research efforts. Independent demo fixtures do not imply completed integration or reuse paper measurements as current results",
+  "可迁移的技能 · 可验证的能力": "Portable skills · Verifiable capabilities",
+  全部示范应用: "All research cases",
+  任务意图与框架表达分开维护: "Maintain task intent separately from framework representation",
+  "点击“适配 Skill”生成结构化预览": "Select “Adapt skill” to generate a structured preview",
+  适配预览中: "Preparing adaptation preview",
+  评估回放中: "Playing assessment",
+  "外部记录 · 待复核": "Imported record · Unverified",
+  "回放完成 · 示例": "Playback complete · Demo",
+  回放已停止: "Playback stopped",
+  适配草案就绪: "Adaptation draft ready",
+  解析源文件: "Parse source",
+  构建统一表示: "Build common representation",
+  检查工具依赖: "Check tool dependencies",
+  生成目标预览: "Generate target preview",
+  "本页统一表示 · 非正式 SkIR 序列化": "Demo representation · Not an official SkIR serialization",
+  "XML 语义分层": "XML semantic structure",
+  "Markdown / YAML 策略": "Markdown / YAML policy",
+  "Markdown 策略": "Markdown policy",
+  "外部导入 · 未复核": "Imported · Unverified",
+  阶段记录来自文件: "Stage records loaded from file",
+  环境与预算需核对原始报告: "Check environment and budget against the original report",
+  "任务：编译构造 T0–T5": "Task: compiler construction T0–T5",
+  "模型：demo-model": "Model: demo-model",
+  关闭: "Off",
+  环境准备: "Environment setup",
+  词法分析: "Lexical analysis",
+  语法分析: "Syntax analysis",
+  "IR 生成": "IR generation",
+  "IR 优化": "IR optimization",
+  汇编生成: "Assembly generation",
+  "原始 Skill": "Original skill",
+  跨框架对照: "Cross-framework comparison",
+  待执行: "Pending",
+  参考产物注入: "Reference artifact injected",
+  工具链与构建配置: "Toolchain and build configuration",
+  "Token 流": "Token stream",
+  "优化后 IR": "Optimized IR",
+  "RV64 汇编": "RV64 assembly",
+  "AST 字段与下一阶段输入约定不一致": "AST fields do not match the next stage's input contract",
+  优化后语义回归未通过: "Semantic regression failed after optimization",
+  汇编产物未通过目标检查: "Assembly output failed target validation",
+  边界输入上的优化正确性检查失败: "Optimization correctness failed on boundary inputs",
+  语法测试中出现未处理的分支: "An unhandled branch was found in syntax tests",
+  目标指令选择存在未覆盖输入: "Target instruction selection leaves some inputs uncovered",
+  在参考产物恢复后的上下文中通过: "Passed in the context restored with reference artifacts",
+  阶段检查通过: "Stage checks passed",
+  "上游产物无效，本页以依赖阻断示意失败传播":
+    "Invalid upstream artifacts; dependency blocking illustrates failure propagation",
+  "剩余预算不足，不将此项解释为模型能力不足":
+    "Insufficient remaining budget; this does not indicate insufficient model capability",
+  "RAMP 式诊断：替换参考产物，原阶段仍记为失败":
+    "RAMP-style diagnosis: inject reference artifacts; the original stage remains failed",
+  "先留下执行轨迹，再比较实际能力": "Collect execution traces before comparing capabilities",
+  "完成回放，或导入符合约定的运行记录": "Complete playback or import a compatible execution record",
+  "导入文件仅在浏览器解析，不上传数据": "Imported files are parsed locally without uploading data",
+  "演示数据 · 非实测": "Demo data · Not measured",
+  最长自主连续通过: "Longest autonomous pass sequence",
+  遇到首次失败或外部恢复即停止累计: "Stops at the first failure or external recovery",
+  参考产物恢复: "Reference-artifact recovery",
+  "恢复后通过单独标记，不视为自主完成":
+    "Post-recovery passes are marked separately from autonomous completion",
+  "合计 Token": "Total tokens",
+  "演示计数，不是账单或 tokenizer 结果": "Demo counts, not billing data or tokenizer output",
+  "来自导入记录，计量来源需单独核查": "Imported counts; verify the source of usage accounting",
+  未指定模型: "Unspecified model",
+  完整自主完成: "Autonomous completion",
+  未完整自主完成: "Not autonomously completed",
+  记录未完成: "Incomplete record",
+  执行配置: "Configuration",
+  自主连续: "Autonomous sequence",
+  阶段通过: "Stages passed",
+  耗时: "Time",
+  端到端: "End to end",
+  "对照结果来自导入记录，需复核模型版本、任务版本与运行条件":
+    "Imported results require verification of model versions, task versions and execution conditions",
+  "能完成多少阶段，与能否独立完成整条流程，是两种能力":
+    "Stage completion and autonomous end-to-end completion measure different capabilities",
+  "比较 Skill 适配效果时固定框架与模型；比较框架时固定可用模型、工具、环境与预算；共享主机调度单独对照，避免把资源竞争误判为模型能力":
+    "Hold framework and model fixed when testing skill adaptation; hold model, tools, environment and budget fixed when comparing frameworks. Evaluate shared-host scheduling separately from model capability",
+  "以上为直观计数，不是 RAMP 官方综合评分":
+    "These are descriptive counts, not official RAMP composite scores",
+  "当前为部分轨迹，不据此给出完整能力结论":
+    "Partial traces do not support a complete capability conclusion",
+  "内容或配置已变化，请重新适配": "Content or configuration changed; adapt the skill again",
+  正在构建本地适配预览: "Building the local adaptation preview",
+  "加载固定演示轨迹，三组配置使用同一任务链":
+    "Loading fixed demo traces; all three configurations use the same task chain",
+  保留失败并注入参考产物: "Keep the failure and inject reference artifacts",
+  下游以依赖阻断展示: "Show downstream stages as dependency blocked",
+  阶段记录已生成: "Stage records generated",
+  点击格子查看每组的工具反馈与产物信息: "Select a cell to inspect tool feedback and artifacts",
+  "回放完成，已保留自主通过与恢复后的区别":
+    "Playback complete; autonomous and post-recovery passes remain distinct",
+  "已停止，保留已经形成的记录": "Stopped; existing records are preserved",
+  "内存预留 / 4 GiB": "Memory reserved / 4 GiB",
+  "CPU 需求 / 4 核": "CPU demand / 4 cores",
+  "I/O 需求 / 100 MB/s": "I/O demand / 100 MB/s",
+  "概念示意 · 非实测": "Concept illustration · Not measured",
+  准入示意: "Admitted (illustration)",
+  等待准入: "Awaiting admission",
+  "先筛选内存可行命令，再检查 CPU / I/O 预算；软资源允许一次越界后停止继续派发":
+    "Filter commands by memory feasibility, then check CPU / I/O budgets; stop dispatching after one soft-resource overshoot",
+  "全部同时准入时，声明的内存需求超过容量；此处展示竞争风险，不模拟真实 OOM":
+    "Admitting all commands exceeds declared memory capacity; this illustrates contention risk rather than simulating a real OOM",
+  "内存筛选得到 A、B、D，累计 3.8 GiB；派发 A、B 后 I/O 需求达到 120 MB/s，超过软预算，D 留待下一轮":
+    "Memory filtering selects A, B and D (3.8 GiB). Dispatching A and B raises I/O demand to 120 MB/s, above the soft budget, so D waits",
+  "没有协调时，每个 Agent 只看到自己的执行环境，合计资源需求可能超过主机容量":
+    "Without coordination, each agent sees only its own environment, and aggregate demand may exceed host capacity",
+  "对照框架已调整，保持两个目标不同": "Comparison framework adjusted to keep the targets different",
+  "请选择不超过 160 KB 的 Markdown 或 TXT 文件":
+    "Choose a Markdown or TXT file no larger than 160 KB",
+  不支持二进制内容: "Binary content is not supported",
+  "已载入本地文件，内容未上传": "Local file loaded without uploading",
+  "报告不得超过 500 KB": "The report must not exceed 500 KB",
+  "记录已导入，来源与实际执行情况仍需复核":
+    "Record imported; verify its source and execution claims",
+  "文件超过 40,000 字符，请使用精简的技能描述":
+    "The file exceeds 40,000 characters; use a shorter skill description",
+  "需要以 --- 包围的元信息，包含 name、description、tools":
+    "Add front matter between --- delimiters with name, description and tools",
+  "name 使用 3–64 个小写字母、数字或连字符":
+    "Use 3–64 lowercase letters, digits or hyphens for name",
+  "缺少 description 描述": "Missing description",
+  "需要声明 tools，例如 read_file, edit_file, run_command":
+    "Declare tools, such as read_file, edit_file, run_command",
+  技能正文不能为空: "The skill body must not be empty",
+  "建议增加约束与失败处理，明确任务边界":
+    "Add constraints and failure handling to define task boundaries",
+  "检测到需要人工复核的文本模式；本页不做完整安全审计":
+    "A text pattern needs manual review; this page does not perform a full security audit",
+  "报告 schema 应为 yatcc.agent-evidence.v1": "Report schema must be yatcc.agent-evidence.v1",
+  "报告需包含 1–6 组执行记录": "The report must contain 1–6 execution configurations",
+  "缺少 complete 状态": "Missing complete flag",
+  "每组最多 6 阶段，完整报告需要 6 阶段":
+    "Each configuration allows at most 6 stages; complete reports require all 6",
+  阶段编号或状态不符合约定: "Invalid stage ID or status",
+  "Token 和耗时必须为有效非负数": "Tokens and time must be valid non-negative numbers",
+  "需要明确 assisted 与 restored 字段": "Explicit assisted and restored fields are required",
+  只有失败阶段可以标记参考产物恢复:
+    "Only failed stages may be marked as restored from reference artifacts",
+  "恢复之后的阶段必须标注 assisted": "Stages following recovery must be marked assisted",
+};

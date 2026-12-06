@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <meta
+      name="theme-color"
+      content="#201b32"
+    />
+    <meta
+      name="description"
+      content="YatCC 典型应用：以 gLLM 为主线，将私有 GPU 的推理能力接入 AI Hub，支撑科研、教学与工程智能服务"
+    />
+    <title>YatCC · 私有算力与智能服务</title>
+    <link
+      rel="icon"
+      href="tokassets/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link
+      rel="stylesheet"
+      href="tokassets/style.css"
+    />
+    <script
+      defer
+      src="tokassets/content.js"
+    ></script>
+    <script
+      defer
+      src="tokassets/model.js"
+    ></script>
+    <script
+      defer
+      src="tokassets/app.js"
+    ></script>
+  </head>
+  <body>
+    <a
+      class="skip"
+      href="#workspace"
+      data-en="Skip to the workspace"
+    >
+      跳至交互工作台
+    </a>
+    <!-- 首屏：私有算力、推理引擎和智能应用的可视化关系 -->
+    <header class="site-header wrap">
+      <a
+        class="brand"
+        href="https://yatcc-ai.com/cases/"
+        aria-label="YatCC cases"
+      >
+        <svg
+          viewBox="0 0 36 36"
+          aria-hidden="true"
+        >
+          <path d="m3 5 14 14v12M12 4l10 10L32 4M26 17l6-6" />
+        </svg>
+        <strong>YatCC</strong>
+        <span>Workspace Atlas</span>
+      </a>
+      <nav aria-label="主导航">
+        <a
+          href="#story"
+          data-en="Service path"
+        >
+          服务链路
+        </a>
+        <a
+          href="#workspace"
+          data-en="Try the workspace"
+        >
+          交互体验
+        </a>
+        <a
+          href="#research"
+          data-en="Research"
+        >
+          研究基础
+        </a>
+      </nav>
+      <button
+        id="language"
+        class="language"
+        type="button"
+        aria-label="Switch to English"
+      >
+        EN
+      </button>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">PRIVATE COMPUTE · SHARED INTELLIGENCE</p>
+          <h1>
+            <span data-en="Your compute">让私有算力</span>
+            <br />
+            <em data-en="Your AI services">成为可用的智能</em>
+          </h1>
+          <p
+            class="hero-description"
+            data-en="Deploy with gLLM, bring inference into AI Hub, and serve science, education and engineering from one workspace"
+          >
+            用 gLLM 部署模型，将推理能力接入 AI Hub，为科研、教学与工程提供统一的智能服务
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button primary"
+              href="#workspace"
+              data-en="Explore Token Studio"
+            >
+              体验 Token 工作台
+            </a>
+            <a
+              class="text-link"
+              href="#mechanisms"
+              data-en="See how it works"
+            >
+              看推理如何加速
+            </a>
+          </div>
+          <div class="hero-foot">
+            <span>
+              gLLM
+              <small>SC ’25</small>
+            </span>
+            <span>
+              DynaPipe
+              <small>NeurIPS ’25</small>
+            </span>
+            <span>
+              Bullet
+              <small>ASPLOS ’26</small>
+            </span>
+          </div>
+        </div>
+        <div
+          class="hero-visual"
+          role="img"
+          aria-label="私有 GPU 经 gLLM 生成 Token，AI Hub 将服务接入智能应用的概念图"
+        >
+          <div class="visual-caption">
+            <span>TOKEN STUDIO</span>
+            <span data-en="Concept view">能力示意</span>
+          </div>
+          <div
+            class="gpu-rack"
+            aria-hidden="true"
+          >
+            <div>
+              GPU 0
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+            <div>
+              GPU 1
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+            <div>
+              GPU 2
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+            <div>
+              GPU 3
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+          </div>
+          <div class="flow-line vertical"><i></i></div>
+          <div class="engine-card">
+            <span class="engine-symbol">g</span>
+            <div>
+              <strong>gLLM</strong>
+              <small data-en="Private inference · balanced pipelines">私有推理 · 均衡流水线</small>
+            </div>
+            <span class="engine-chip">
+              TOKEN
+              <br />
+              THROTTLING
+            </span>
+          </div>
+          <div
+            class="token-channel"
+            aria-hidden="true"
+          >
+            <span>t₁</span>
+            <span>t₂</span>
+            <span>t₃</span>
+            <span>t₄</span>
+            <span>t₅</span>
+            <span>t₆</span>
+            <span>t₇</span>
+            <span>t₈</span>
+          </div>
+          <div class="hub-card">
+            <strong>AI Hub</strong>
+            <span data-en="Route · quota · metering">路由 · 配额 · 计量</span>
+          </div>
+          <div class="visual-apps">
+            <span data-en="Science">科研助手</span>
+            <span data-en="Education">编程助教</span>
+            <span data-en="Engineering">工程助手</span>
+          </div>
+          <div
+            class="visual-note"
+            data-en="Tokens are generated on demand, not stored as a ready-made resource"
+          >
+            Token 随请求生成，服务能力按需共享
+          </div>
+        </div>
+      </section>
+      <!-- 叙事层：突出系统研究到服务能力的转化 -->
+      <section
+        id="story"
+        class="story wrap"
+      >
+        <div class="section-title">
+          <div>
+            <p
+              class="eyebrow"
+              data-en="FROM SYSTEMS TO SERVICES"
+            >
+              从系统研究到智能服务
+            </p>
+            <h2 data-en="A private engine, a shared gateway">推理引擎在内网，智能服务在身边</h2>
+          </div>
+          <p data-en="Keep compute, inference and service governance in distinct layers">
+            算力承载、推理执行、服务治理各司其职
+          </p>
+        </div>
+        <div class="service-path">
+          <article>
+            <span class="path-icon">▥</span>
+            <h3>OL Lab</h3>
+            <b data-en="Run on private compute">私有算力承载</b>
+            <p data-en="Manage environments and jobs on your GPU resources">
+              管理 GPU 资源、运行环境与部署任务
+            </p>
+          </article>
+          <article class="path-highlight">
+            <span class="path-icon">g</span>
+            <h3>gLLM</h3>
+            <b data-en="Generate tokens efficiently">持续生成 Token</b>
+            <p data-en="Execute models and coordinate distributed inference">
+              执行模型，协调分布式推理流水线
+            </p>
+          </article>
+          <article>
+            <span class="path-icon">◈</span>
+            <h3>AI Hub</h3>
+            <b data-en="Expose a governed service">形成统一服务</b>
+            <p data-en="Map model aliases to endpoints, quotas and usage records">
+              统一模型别名、端点路由、配额与用量
+            </p>
+          </article>
+          <article>
+            <span class="path-icon">⌘</span>
+            <h3>Workspace</h3>
+            <b data-en="Support real tasks">支撑智能任务</b>
+            <p data-en="Power assistants and agent workflows through a common interface">
+              通过统一入口支持助手与 Agent 工作流
+            </p>
+          </article>
+        </div>
+      </section>
+      <!-- 工作台：状态由 app.js 管理，示例配置集中在 content.js -->
+      <section
+        id="workspace"
+        class="workspace-section"
+      >
+        <div class="wrap">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">YatCC TOKEN STUDIO</p>
+              <h2 data-en="Build your private Token service">体验一条完整的私有 Token 服务链</h2>
+            </div>
+            <span
+              class="badge lavender"
+              data-en="Interactive demo · no real inference"
+            >
+              交互演示 · 不调用真实模型
+            </span>
+          </div>
+          <div class="studio">
+            <aside class="sidebar">
+              <div class="sidebar-heading">
+                <span
+                  class="mini-label"
+                  data-en="SERVICE PROFILE"
+                >
+                  服务方案
+                </span>
+                <button
+                  id="reset"
+                  class="link-button"
+                  type="button"
+                  data-en="Reset"
+                >
+                  重置
+                </button>
+              </div>
+              <div
+                id="profiles"
+                class="profile-list"
+              ></div>
+              <div class="config-block">
+                <label
+                  for="location"
+                  data-en="Deployment location"
+                >
+                  部署位置
+                </label>
+                <select id="location">
+                  <option value="ollab">YatCC OL Lab</option>
+                  <option
+                    value="intranet"
+                    data-en="Organization GPU cluster"
+                  >
+                    单位内网 GPU 集群
+                  </option>
+                </select>
+                <label
+                  for="quota"
+                  data-en="Illustrative Token quota"
+                >
+                  演示 Token 额度
+                </label>
+                <select id="quota">
+                  <option value="400">400</option>
+                  <option
+                    value="8000"
+                    selected
+                  >
+                    8,000
+                  </option>
+                  <option value="32000">32,000</option>
+                </select>
+                <p
+                  class="help"
+                  data-en="Preset configurations, not a live resource inventory"
+                >
+                  固定演示配置，并非在线资源列表
+                </p>
+              </div>
+              <div class="sidebar-summary">
+                <span data-en="Private source">私有来源</span>
+                <b id="sidebar-model"></b>
+                <small id="sidebar-resource"></small>
+              </div>
+              <button
+                id="play-all"
+                class="button primary wide"
+                type="button"
+                data-en="Play the full journey"
+              >
+                播放完整演示
+              </button>
+              <button
+                id="stop"
+                class="button subtle wide"
+                type="button"
+                hidden
+                data-en="Stop playback"
+              >
+                停止演示
+              </button>
+              <p
+                class="help"
+                data-en="Local playback only; no model downloads, GPU jobs or charges"
+              >
+                仅本地回放，不下载模型、不提交 GPU 任务、不产生费用
+              </p>
+            </aside>
+            <div class="studio-main">
+              <div class="studio-top">
+                <div>
+                  <span class="mini-label">private / inference / service</span>
+                  <h3 id="profile-heading">gLLM</h3>
+                </div>
+                <span
+                  id="studio-state"
+                  class="badge"
+                >
+                  待部署
+                </span>
+              </div>
+              <div
+                class="tabs"
+                role="tablist"
+                aria-label="服务体验步骤"
+              >
+                <button
+                  id="tab-deploy"
+                  data-tab="deploy"
+                  role="tab"
+                  aria-controls="panel-deploy"
+                  aria-selected="true"
+                  type="button"
+                  data-en="Private deployment"
+                >
+                  私有部署
+                </button>
+                <button
+                  id="tab-hub"
+                  data-tab="hub"
+                  role="tab"
+                  aria-controls="panel-hub"
+                  aria-selected="false"
+                  tabindex="-1"
+                  type="button"
+                  data-en="Connect AI Hub"
+                >
+                  接入 AI Hub
+                </button>
+                <button
+                  id="tab-app"
+                  data-tab="app"
+                  role="tab"
+                  aria-controls="panel-app"
+                  aria-selected="false"
+                  tabindex="-1"
+                  type="button"
+                  data-en="Intelligent services"
+                >
+                  智能应用
+                </button>
+              </div>
+              <section
+                id="panel-deploy"
+                class="tab-panel"
+                role="tabpanel"
+                aria-labelledby="tab-deploy"
+              ></section>
+              <section
+                id="panel-hub"
+                class="tab-panel"
+                role="tabpanel"
+                aria-labelledby="tab-hub"
+                hidden
+              ></section>
+              <section
+                id="panel-app"
+                class="tab-panel"
+                role="tabpanel"
+                aria-labelledby="tab-app"
+                hidden
+              ></section>
+              <div class="usage-strip">
+                <span data-en="Illustrative accounting">示例计量</span>
+                <div>
+                  <b id="used-count">0</b>
+                  <small data-en="Used tokens">已用 Token</small>
+                </div>
+                <div>
+                  <b id="remaining-count">8,000</b>
+                  <small data-en="Remaining quota">剩余额度</small>
+                </div>
+                <div>
+                  <b id="request-count">0</b>
+                  <small data-en="Demo requests">演示请求</small>
+                </div>
+                <button
+                  id="export"
+                  class="link-button"
+                  type="button"
+                  data-en="Export record"
+                >
+                  导出记录
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="workspace-foot">
+            <span
+              data-en="Scripted responses and illustrative accounting · no tokenizer or live telemetry"
+            >
+              回答为预设样例，用量为演示计数，不是 tokenizer 结果或实时遥测
+            </span>
+            <div>
+
+
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 机制层：形象解释三项研究，不展示拼接或虚构的论文加速比 -->
+      <section
+        id="mechanisms"
+        class="mechanisms wrap"
+      >
+        <div class="section-title">
+          <div>
+            <p
+              class="eyebrow"
+              data-en="WHAT MAKES THE DIFFERENCE"
+            >
+              研究如何改善推理服务
+            </p>
+            <h2 data-en="See the scheduling decisions">把看不见的调度，变成看得懂的过程</h2>
+          </div>
+          <p data-en="Conceptual diagrams, not benchmark traces">机制示意，不代表性能测量轨迹</p>
+        </div>
+        <div
+          class="mechanism-tabs"
+          role="group"
+          aria-label="研究机制"
+        >
+          <button
+            data-mechanism="gllm"
+            aria-pressed="true"
+            type="button"
+          >
+            gLLM
+          </button>
+          <button
+            data-mechanism="dynapipe"
+            aria-pressed="false"
+            type="button"
+          >
+            DynaPipe
+          </button>
+          <button
+            data-mechanism="bullet"
+            aria-pressed="false"
+            type="button"
+          >
+            Bullet
+          </button>
+        </div>
+        <div class="mechanism-content">
+          <div id="mechanism-copy"></div>
+          <div id="mechanism-visual"></div>
+        </div>
+      </section>
+      <!-- 研究基础与工程接入关系 -->
+      <section
+        id="research"
+        class="research-section"
+      >
+        <div class="wrap">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">arcSYSu Lab × YatCC</p>
+              <h2 data-en="A research foundation for useful services">
+                以持续研究，支撑可用的智能服务
+              </h2>
+            </div>
+            <a
+              href="https://arcsysu.tech/research"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-en="Explore lab research"
+            >
+              查看实验室研究
+            </a>
+          </div>
+          <div
+            id="research-cards"
+            class="research-grid"
+          ></div>
+          <div class="integration-note">
+            <strong data-en="Research evidence & integration design">研究事实与服务设计</strong>
+            <p
+              data-en="gLLM identifies YatCC as a user; DynaPipe has a gLLM-based implementation; Bullet is a separate SGLang-based prototype. This page demonstrates a proposed service journey, not a live control console"
+            >
+              gLLM 仓库已标明用于 YatCC，DynaPipe 具有基于 gLLM 的实现，Bullet 属于独立的 SGLang
+              研究后端；本页展示服务接入流程设计，不代表当前线上控制台
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a
+        class="brand"
+        href="https://yatcc-ai.com/"
+      >
+        YatCC
+      </a>
+      <span data-en="Private compute · Connected services · Useful intelligence">
+        私有算力 · 统一服务 · 智能应用
+      </span>
+      <a
+        href="https://yatcc-ai.com/cases/"
+        data-en="All cases"
+      >
+        全部示范应用
+      </a>
+    </footer>
+    <div
+      id="toast"
+      role="status"
+      hidden
+    ></div>
+    <noscript>
+      <p>请启用 JavaScript 体验部署与服务流程 / Enable JavaScript for the interactive demo</p>
+    </noscript>
+  </body>
+</html>

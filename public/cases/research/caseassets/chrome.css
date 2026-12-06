@@ -1,0 +1,289 @@
+/* Shared YatCC case identity
+ * Keep this file identical across the three standalone sites
+ * The combined bundle loads a single copy from caseassets
+ */
+:root {
+  --case-ink: #29263b;
+  --case-muted: #716d80;
+  --case-purple: #7051a6;
+  --case-green: #2b725a;
+  --case-paper: #f8f9fb;
+  --case-line: #e3e1e9;
+  --case-width: 1320px;
+  --case-font: Arial, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+}
+body {
+  font-family: var(--case-font);
+  background: var(--case-paper);
+}
+.wrap,
+.container,
+.case-container {
+  width: min(var(--case-width), calc(100% - 80px));
+  margin-inline: auto;
+}
+.case-header {
+  position: relative;
+  z-index: 30;
+  background: #fff;
+  border-bottom: 1px solid var(--case-line);
+  color: var(--case-ink);
+}
+.case-header a {
+  text-decoration: none;
+}
+.case-topbar {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.case-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  color: var(--case-ink);
+}
+.case-brand svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--case-purple);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.case-brand strong {
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+.case-brand span {
+  margin-left: 8px;
+  padding-left: 17px;
+  border-left: 1px solid var(--case-line);
+  color: var(--case-muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.case-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.case-nav a {
+  padding: 10px 17px;
+  border-radius: 7px;
+  color: #696478;
+  font-size: 13px;
+  white-space: nowrap;
+  transition:
+    background 160ms,
+    color 160ms;
+}
+.case-nav a:hover {
+  background: #f4f2f8;
+  color: var(--case-purple);
+}
+.case-nav a[aria-current="page"] {
+  background: #eee9f6;
+  color: #61418f;
+  font-weight: 700;
+}
+.case-home {
+  color: var(--case-green);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.case-subbar {
+  border-top: 1px solid #f0eef4;
+}
+.case-subbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  gap: 20px;
+}
+.case-page-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #5e576c;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.case-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--case-green);
+}
+.case-local-nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-left: auto;
+}
+.case-local-nav a {
+  color: var(--case-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.case-local-nav a:hover {
+  color: var(--case-purple);
+}
+.case-language {
+  min-width: 40px;
+  padding: 4px 8px;
+  margin: 0;
+  border: 1px solid var(--case-line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--case-muted);
+  font: 11px var(--case-font);
+  cursor: pointer;
+}
+.case-header a:focus-visible,
+.case-header button:focus-visible {
+  outline: 2px solid var(--case-purple);
+  outline-offset: 4px;
+}
+/* Common typography and geometry, while retaining each case's illustrations */
+body[data-case] .hero h1 {
+  font-size: clamp(35px, 3.5vw, 51px);
+  line-height: 1.36;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+body[data-case] .hero h1 em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--case-purple);
+}
+body[data-case] .button {
+  border-radius: 7px;
+}
+body[data-case] .button.primary {
+  background: var(--case-purple);
+  border-color: var(--case-purple);
+  color: #fff;
+}
+body[data-case] .hero:not(.hero-grid) {
+  padding-block: 64px;
+}
+body[data-case="adapt"] .hero:not(.hero-grid) {
+  background: var(--case-paper);
+  color: var(--case-ink);
+  padding-block: 0;
+}
+body[data-case="adapt"] .hero-grid {
+  padding-block: 64px;
+}
+body[data-case="adapt"] .hero .eyebrow {
+  color: var(--case-green);
+}
+body[data-case="adapt"] .hero .lede {
+  color: #686475;
+  font-size: 17px;
+}
+body[data-case="adapt"] .hero .hero-link {
+  color: var(--case-purple);
+}
+body[data-case="adapt"] .hero .button.mint {
+  background: var(--case-purple);
+  color: #fff;
+  border-color: var(--case-purple);
+}
+body[data-case="adapt"] .hero-meta {
+  color: var(--case-muted);
+}
+body[data-case="adapt"] .hero-meta span + span {
+  border-color: #d8d3e0;
+}
+body[data-case="adapt"] .hero-visual {
+  border-radius: 14px;
+  box-shadow: 0 18px 50px #2c1b4812;
+}
+body[data-case="adapt"] {
+  --ink: #29263b;
+  --paper: #f8f9fb;
+  --purple: #7051a6;
+  --sans: var(--case-font);
+}
+@media (max-width: 1050px) {
+  .case-brand span {
+    display: none;
+  }
+  .case-nav a {
+    padding-inline: 12px;
+  }
+  .wrap,
+  .container,
+  .case-container {
+    width: calc(100% - 48px);
+  }
+}
+@media (max-width: 700px) {
+  .wrap,
+  .container,
+  .case-container {
+    width: calc(100% - 32px);
+  }
+  .case-topbar {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 16px;
+  }
+  .case-brand strong {
+    font-size: 21px;
+  }
+  .case-brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .case-home {
+    margin-left: auto;
+  }
+  .case-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+    padding-block: 13px;
+  }
+  .case-nav a {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .case-subbar-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 10px;
+  }
+  .case-page-name {
+    flex: 1;
+    font-size: 11px;
+  }
+  .case-local-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 15px;
+  }
+  body[data-case] .hero:not(.hero-grid) {
+    padding-block: 40px;
+  }
+  body[data-case="adapt"] .hero:not(.hero-grid) {
+    padding-block: 0;
+  }
+  body[data-case="adapt"] .hero-grid {
+    padding-block: 40px;
+  }
+  body[data-case] .hero h1 {
+    font-size: clamp(30px, 7.8vw, 42px);
+  }
+}

@@ -36,8 +36,12 @@
       defer
       src="archassets/app.js"
     ></script>
+    <link
+      rel="stylesheet"
+      href="../caseassets/chrome.css"
+    />
   </head>
-  <body>
+  <body data-case="adapt">
     <a
       class="skip-link"
       href="#workspace"
@@ -46,12 +50,14 @@
       跳至体验工作台
     </a>
     <!-- 顶部导航与语言切换 -->
-    <header class="header">
-      <div class="wrap header-inner">
+    <!-- Shared navigation: update with the common case navigation -->
+    <header class="case-header">
+      <div class="case-container case-topbar">
         <a
-          class="brand"
-          href="https://yatcc-ai.com/cases/"
-          aria-label="YatCC Workspace Atlas"
+          class="case-brand"
+          data-case-link="overview"
+          href="../index.html"
+          aria-label="YatCC 应用案例概览"
         >
           <svg
             viewBox="0 0 36 36"
@@ -60,42 +66,91 @@
             <path d="m3 5 14 14v12M12 4l10 10L32 4M26 17l6-6" />
           </svg>
           <strong>YatCC</strong>
-          <span>Workspace Atlas</span>
+          <span data-en="Research in Action">系统研究 · 示范应用</span>
         </a>
-        <nav aria-label="导航">
+        <nav
+          class="case-nav"
+          aria-label="案例导航"
+        >
           <a
-            href="#story"
-            data-en="The approach"
+            data-case-link="overview"
+            href="../index.html"
+            data-en="Overview"
           >
-            能力全景
+            概览
           </a>
           <a
-            href="#workspace"
-            data-en="Workspace"
+            data-case-link="adapt"
+            href="../porting/index.html"
+            data-en="Adapt & accelerate"
+            aria-current="page"
           >
-            交互体验
+            代码适配
           </a>
           <a
-            href="#research"
-            data-en="Research"
+            data-case-link="token"
+            href="../token-studio/index.html"
+            data-en="Token services"
           >
-            研究基础
+            Token 服务
           </a>
           <a
-            href="https://yatcc-ai.com/cases/"
-            data-en="All cases"
+            data-case-link="agent"
+            href="../agent-studio/index.html"
+            data-en="Agent capabilities"
           >
-            全部案例
+            Agent 能力
           </a>
         </nav>
-        <button
-          id="language"
-          class="language"
-          type="button"
-          aria-label="Switch language"
+        <a
+          class="case-home"
+          href="https://yatcc-ai.com/about/"
+          data-en="YatCC website ↗"
         >
-          EN
-        </button>
+          YatCC 官网 ↗
+        </a>
+      </div>
+      <div class="case-subbar">
+        <div class="case-container case-subbar-inner">
+          <span class="case-page-name">
+            <span
+              class="case-dot"
+              aria-hidden="true"
+            ></span>
+            Adapt & Accelerate
+          </span>
+          <nav
+            class="case-local-nav"
+            aria-label="本页导航"
+          >
+            <a
+              href="#story"
+              data-en="Story"
+            >
+              案例主线
+            </a>
+            <a
+              href="#workspace"
+              data-en="Interactive demo"
+            >
+              交互体验
+            </a>
+            <a
+              href="#research"
+              data-en="Research"
+            >
+              研究基础
+            </a>
+          </nav>
+          <button
+            id="language"
+            class="case-language"
+            type="button"
+            aria-label="Switch to English"
+          >
+            EN
+          </button>
+        </div>
       </div>
     </header>
     <main>
@@ -644,8 +699,8 @@
             <span data-en="No account needed · no code leaves the browser">
               无需登录 · 代码不离开浏览器
             </span>
-
-
+            
+            
           </div>
         </div>
       </section>
@@ -714,7 +769,7 @@
     <!-- 页脚与状态提示 -->
     <footer class="footer">
       <div class="wrap">
-        <a href="https://yatcc-ai.com/">YatCC · SYSU</a>
+        <a href="https://yatcc-ai.com/">YatCC · 逸算智境</a>
         <span data-en="Adapt the environment. Bridge the architecture. Unlock performance.">
           适配环境 · 跨越架构 · 深入性能
         </span>

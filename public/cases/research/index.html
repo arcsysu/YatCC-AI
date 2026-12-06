@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <meta
+      name="description"
+      content="探索 YatCC 的三个研究示范工作台：跨架构适配、私有 Token 服务与 Agent 技能迁移及能力评估"
+    />
+    <meta
+      name="theme-color"
+      content="#7051a6"
+    />
+    <title>YatCC · 系统研究与示范应用</title>
+    <link
+      rel="icon"
+      href="caseassets/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link
+      rel="stylesheet"
+      href="caseassets/overview.css"
+    />
+    <link
+      rel="stylesheet"
+      href="caseassets/chrome.css"
+    />
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#cases"
+    >
+      跳至示范应用
+    </a>
+    <!-- Shared navigation: update with the common case navigation -->
+    <header class="case-header">
+      <div class="case-container case-topbar">
+        <a
+          class="case-brand"
+          data-case-link="overview"
+          href="index.html"
+          aria-label="YatCC 应用案例概览"
+        >
+          <svg
+            viewBox="0 0 36 36"
+            aria-hidden="true"
+          >
+            <path d="m3 5 14 14v12M12 4l10 10L32 4M26 17l6-6" />
+          </svg>
+          <strong>YatCC</strong>
+          <span data-en="Research in Action">系统研究 · 示范应用</span>
+        </a>
+        <nav
+          class="case-nav"
+          aria-label="案例导航"
+        >
+          <a
+            data-case-link="overview"
+            href="index.html"
+            data-en="Overview"
+            aria-current="page"
+          >
+            概览
+          </a>
+          <a
+            data-case-link="adapt"
+            href="porting/index.html"
+            data-en="Adapt & accelerate"
+          >
+            代码适配
+          </a>
+          <a
+            data-case-link="token"
+            href="token-studio/index.html"
+            data-en="Token services"
+          >
+            Token 服务
+          </a>
+          <a
+            data-case-link="agent"
+            href="agent-studio/index.html"
+            data-en="Agent capabilities"
+          >
+            Agent 能力
+          </a>
+        </nav>
+        <a
+          class="case-home"
+          href="https://yatcc-ai.com/about/"
+          data-en="YatCC website ↗"
+        >
+          YatCC 官网 ↗
+        </a>
+      </div>
+    </header>
+    <main>
+      <!-- Overview: three research tracks, one shared YatCC foundation -->
+      <section
+        class="overview-hero case-container"
+        aria-labelledby="page-title"
+      >
+        <div class="overview-copy">
+          <p class="eyebrow">
+            <span></span>
+            YatCC · RESEARCH IN ACTION
+          </p>
+          <h1 id="page-title">
+            让系统研究
+            <br />
+            <em>走进真实应用</em>
+          </h1>
+          <p class="hero-description">
+            从跨架构代码适配，到私有算力提供 Token，再到 Agent 技能迁移与能力验证
+            <br />
+            三个工作台，呈现 YatCC 连接研究与实践的不同路径
+          </p>
+          <div class="overview-actions">
+            <a
+              class="main-button"
+              href="#cases"
+            >
+              探索示范应用
+              <span aria-hidden="true">↓</span>
+            </a>
+            <span class="demo-label">
+              <i></i>
+              可交互的研究演示
+            </span>
+          </div>
+        </div>
+        <div
+          class="overview-map"
+          role="img"
+          aria-label="三条研究路径通过 YatCC 连接应用、算力与智能：代码适配、Token 服务、Agent 能力"
+        >
+          <div class="map-caption">
+            <span>ONE PLATFORM, THREE PERSPECTIVES</span>
+            <span class="live-dot"></span>
+          </div>
+          <div class="map-row">
+            <span class="map-index">01</span>
+            <div>
+              <strong>应用跨越架构</strong>
+              <small>Code → Platform → Performance</small>
+            </div>
+            <span class="map-chip green">ADAPT</span>
+          </div>
+          <div class="map-connector"><span></span></div>
+          <div class="map-row">
+            <span class="map-index">02</span>
+            <div>
+              <strong>算力转化为服务</strong>
+              <small>GPU → Token → AI Hub</small>
+            </div>
+            <span class="map-chip purple">SERVE</span>
+          </div>
+          <div class="map-connector"><span></span></div>
+          <div class="map-row">
+            <span class="map-index">03</span>
+            <div>
+              <strong>智能具备可验证的能力</strong>
+              <small>Skill → Execution → Evidence</small>
+            </div>
+            <span class="map-chip gold">VERIFY</span>
+          </div>
+          <div class="map-base">
+            <span class="base-mark">Y</span>
+            <strong>YatCC</strong>
+            <span>应用 · 运行时 · 算力</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Case cards: each card links to a complete, independent workspace -->
+      <section
+        class="case-catalog case-container"
+        id="cases"
+        aria-labelledby="cases-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EXPLORE THE WORKSPACES</p>
+            <h2 id="cases-title">选择一条路径，进入工作台</h2>
+          </div>
+          <p>
+            先看懂研究解决什么问题
+            <br />
+            再亲手体验它如何工作
+          </p>
+        </div>
+        <div class="case-grid">
+          <article class="case-card adapt-card">
+            <div
+              class="card-art art-adapt"
+              aria-hidden="true"
+            >
+              <div class="art-topline">
+                <span>ARCHITECTURE LAB</span>
+                <span>01 / ADAPT</span>
+              </div>
+              <div class="mini-code">
+                <span class="code-dot"></span>
+                <code>application.cc</code>
+                <span>⌘</span>
+              </div>
+              <div class="art-route">
+                <span></span>
+                <b>适配 · 移植 · 优化</b>
+                <span></span>
+              </div>
+              <div class="architecture-targets">
+                <span>x86_64</span>
+                <span>AArch64</span>
+                <span class="target-active">
+                  Arm SME
+                  <i>↗</i>
+                </span>
+              </div>
+              <div class="art-footer">
+                <span>coMtainer</span>
+                <span>coMulator</span>
+                <b>SME</b>
+              </div>
+            </div>
+            <div class="card-copy">
+              <p class="card-kicker">Adapt & Accelerate</p>
+              <h3>代码适配与深度优化</h3>
+              <p class="card-description">
+                把应用带到目标平台，再挖掘架构特性
+                <br />
+                从环境构建与跨架构处理，走向算子优化
+              </p>
+              <div class="research-tags">
+                <span>coMtainer</span>
+                <span>coMulator</span>
+                <span>HStencil</span>
+                <span>HSPref</span>
+                <span>SMEAtten</span>
+              </div>
+              <a
+                class="card-link"
+                data-case-link="adapt"
+                href="porting/index.html"
+              >
+                体验适配与优化
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="case-card token-card">
+            <div
+              class="card-art art-token"
+              aria-hidden="true"
+            >
+              <div class="art-topline">
+                <span>PRIVATE TOKEN CLOUD</span>
+                <span>02 / SERVE</span>
+              </div>
+              <div class="token-path">
+                <div class="gpu-stack">
+                  <span>GPU</span>
+                  <i></i>
+                  <i></i>
+                </div>
+                <div class="token-stream">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+                <div class="hub-node">
+                  AI Hub
+                  <small>统一模型入口</small>
+                </div>
+              </div>
+              <div class="token-meter">
+                <span>gLLM</span>
+                <div>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+                <b>TOKEN</b>
+              </div>
+              <div class="art-footer">
+                <span>私有部署</span>
+                <span>推理加速</span>
+                <b>智能服务</b>
+              </div>
+            </div>
+            <div class="card-copy">
+              <p class="card-kicker">Token Studio</p>
+              <h3>私有算力与智能服务</h3>
+              <p class="card-description">
+                以 gLLM 部署模型，把 GPU 变为 Token 服务
+                <br />
+                经 AI Hub 接入科研、教学与工程应用
+              </p>
+              <div class="research-tags">
+                <span>gLLM</span>
+                <span>DynaPipe</span>
+                <span>RServe</span>
+              </div>
+              <a
+                class="card-link"
+                data-case-link="token"
+                href="token-studio/index.html"
+              >
+                体验部署与服务
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="case-card agent-card">
+            <div
+              class="card-art art-agent"
+              aria-hidden="true"
+            >
+              <div class="art-topline">
+                <span>SKILL & CAPABILITY LAB</span>
+                <span>03 / VERIFY</span>
+              </div>
+              <div class="skill-source">
+                <span>SKILL</span>
+                <b>SkCC</b>
+                <span class="skill-arrow">↗ &nbsp; → &nbsp; ↘</span>
+              </div>
+              <div class="agent-lanes">
+                <div>
+                  <span>框架 A</span>
+                  <i class="pass">✓</i>
+                  <i class="pass">✓</i>
+                  <i class="pending">·</i>
+                  <i class="pending">·</i>
+                </div>
+                <div>
+                  <span>框架 B</span>
+                  <i class="pass">✓</i>
+                  <i class="pass">✓</i>
+                  <i class="pass">✓</i>
+                  <i class="pending">·</i>
+                </div>
+                <div>
+                  <span>框架 C</span>
+                  <i class="pass">✓</i>
+                  <i class="attention">!</i>
+                  <i class="pending">·</i>
+                  <i class="pending">·</i>
+                </div>
+              </div>
+              <div class="art-footer">
+                <span>技能迁移</span>
+                <span>工具执行</span>
+                <b>能力证据</b>
+              </div>
+            </div>
+            <div class="card-copy">
+              <p class="card-kicker">Agent Studio</p>
+              <h3>技能迁移与能力验证</h3>
+              <p class="card-description">
+                让同一 Skill 在不同 Agent 框架中运行
+                <br />
+                用连续任务与执行记录，比较真实能力
+              </p>
+              <div class="research-tags">
+                <span>SkCC</span>
+                <span>RAMP</span>
+                <span>ToolSched</span>
+              </div>
+              <a
+                class="card-link"
+                data-case-link="agent"
+                href="agent-studio/index.html"
+              >
+                体验迁移与评测
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <p class="catalog-note">
+          <span>演示说明</span>
+          页面以交互原型展示研究机制与服务路径，模拟结果不代表真实平台运行或论文实测数据
+        </p>
+      </section>
+
+      <!-- Shared foundation, not a claim that the three research projects form a mandatory pipeline -->
+      <section
+        class="foundation case-container"
+        aria-labelledby="foundation-title"
+      >
+        <div class="foundation-intro">
+          <p class="eyebrow">BUILT AROUND YatCC</p>
+          <h2 id="foundation-title">
+            不同的研究路径
+            <br />
+            <em>共享的平台底座</em>
+          </h2>
+          <p>可以独立使用，也可以围绕同一个科研或工程任务协同开展</p>
+        </div>
+        <div class="foundation-modules">
+          <div>
+            <span class="module-icon">↗</span>
+            <h3>OL Lab</h3>
+            <p>算力与实验环境</p>
+          </div>
+          <div>
+            <span class="module-icon">✦</span>
+            <h3>AI Hub</h3>
+            <p>模型与 Token 服务</p>
+          </div>
+          <div>
+            <span class="module-icon">⌘</span>
+            <h3>Tool Box</h3>
+            <p>工具接入与调用</p>
+          </div>
+          <div>
+            <span class="module-icon">▥</span>
+            <h3>Data Fab</h3>
+            <p>数据与执行证据</p>
+          </div>
+        </div>
+      </section>
+      <section class="closing case-container">
+        <div>
+          <span class="eyebrow">RESEARCH → PRACTICE</span>
+          <h2>从一项研究出发，探索一类应用</h2>
+        </div>
+        <a
+          href="https://arcsysu.tech/research"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          查看实验室研究
+          <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </main>
+    <footer class="overview-footer">
+      <div class="case-container">
+        <span>
+          <strong>YatCC</strong>
+          &nbsp; 逸算智境
+        </span>
+        <span>系统研究 · 示范应用</span>
+        <a href="https://yatcc-ai.com/about/">返回 YatCC 官网 ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>
