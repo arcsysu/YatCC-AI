@@ -1145,7 +1145,10 @@
       element.textContent = state.lang === "en" ? en : zh;
     });
     document.documentElement.lang = state.lang === "en" ? "en" : "zh-CN";
-    document.title = tr("YatCC · 架构适配与深度优化", "YatCC · Adapt & Accelerate");
+    document.title = tr(
+      "YatCC · 算力适配与代码优化",
+      "YatCC · Compute Adaptation & Code Optimization",
+    );
     $("#language").textContent = state.lang === "en" ? "中文" : "EN";
     $("#language").setAttribute(
       "aria-label",

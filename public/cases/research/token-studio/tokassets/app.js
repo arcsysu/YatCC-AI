@@ -811,7 +811,7 @@ ${escape(state.output || tr("点击下方按钮，观察请求经过 AI Hub 路�
       element.textContent = state.lang === "en" ? en : zh;
     });
     document.documentElement.lang = state.lang === "en" ? "en" : "zh-CN";
-    document.title = tr("YatCC · 私有算力与智能服务", "YatCC · Private Compute & AI Services");
+    document.title = tr("YatCC · 推理部署与智能服务", "YatCC · Inference Deployment & AI Services");
     $("#language").textContent = state.lang === "en" ? "中文" : "EN";
     $("#language").setAttribute(
       "aria-label",

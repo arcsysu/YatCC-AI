@@ -10,7 +10,7 @@ window.AGENT_STUDIO_TRANSLATIONS = {
   "系统研究 · 示范应用": "Research in Action",
   案例导航: "Case navigation",
   概览: "Overview",
-  代码适配: "Adapt & accelerate",
+  算力适配: "Compute adaptation",
   "Token 服务": "Token services",
   "Agent 能力": "Agent capabilities",
   "YatCC 官网 ↗": "YatCC website ↗",
