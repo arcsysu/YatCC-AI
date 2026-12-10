@@ -1,0 +1,5 @@
+/* CSS entry. Order matters: base → workspace → page sections → responsive. */
+@import url('./css/site.css');
+@import url('./css/workspace.css');
+@import url('./css/sections.css');
+@import url('./css/responsive.css');

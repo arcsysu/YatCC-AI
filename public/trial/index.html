@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="用一个示例任务体验 YatCC：调整资源配置、确认计划、观察运行、比较结果并导出项目"
+    />
+    <meta name="theme-color" content="#0b0d16" />
+    <title>YatCC Experience — 智能工作空间体验</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Generated classic script supports both HTTPS and direct file opening -->
+    <script defer src="app.bundle.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#experience">跳到交互体验</a>
+    <header class="nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">y</span>
+        YatCC
+        <span class="brand-sub">EXPERIENCE</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#experience">亲手体验</a>
+        <a href="#try-more">更多操作</a>
+        <button id="theme" class="icon-button" aria-label="切换明暗主题"></button>
+        <a class="nav-real" href="https://yatcc-ai.com/about/" target="_blank" rel="noopener">
+          了解 YatCC
+        </a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span></span>
+            YATCC · HANDS-ON TOUR
+          </div>
+          <h1>
+            亲手完成
+            <br />
+            <em>第一个任务</em>
+          </h1>
+          <p class="hero-description">
+            选择资源，确认计划，观察任务运行
+            <br />
+            调整一次配置，把结果带走
+          </p>
+          <div class="hero-actions">
+            <button class="button primary large" id="start">
+              开启引导体验
+              <span class="button-note">约 3 分钟</span>
+            </button>
+            <button class="button text-button" id="explore">自由探索</button>
+          </div>
+          <p class="hero-disclosure">无需注册 · 浏览器本地演示 · 不调用真实模型或算力</p>
+          <div class="hero-tags">
+            <span>可修改配置</span>
+            <span>可重复运行</span>
+            <span>可下载结果</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="人与智能助手在工作空间协作的概念插画">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="floating-label label-top">
+            <span class="tiny-icon">✦</span>
+            <div>
+              <strong>YatCC Workspace</strong>
+              <small>人机协作，过程可控</small>
+            </div>
+          </div>
+          <img
+            class="people"
+            src="assets/workspace-people.png"
+            alt="两位使用者与紫色智能助手共同完成项目的概念插画"
+            fetchpriority="high"
+          />
+          <div class="floating-label label-left">
+            <span class="status-light"></span>
+            <div>
+              <strong>Workspace ready</strong>
+              <small>模型 · 数据 · 环境</small>
+            </div>
+          </div>
+          <div class="floating-label label-bottom">
+            <span class="tiny-icon mint">✓</span>
+            <div>
+              <strong>Build. Verify. Reuse.</strong>
+              <small>保留配置、过程与成果</small>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="flow-band wrap">
+        <span>本次体验的六个环节</span>
+        <div>
+          进入
+          <i></i>
+          准备
+          <i></i>
+          协作
+          <i></i>
+          运行
+          <i></i>
+          迭代
+          <i></i>
+          复用
+        </div>
+      </div>
+      <section id="experience" class="experience-section wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">GUIDED EXPERIENCE</div>
+            <h2>体验一次完整的任务流程</h2>
+          </div>
+          <p>
+            以配置比较为例，
+            <br />
+            完成资源准备、执行监控与成果导出
+          </p>
+        </div>
+        <div class="workspace" id="workspace">
+          <div class="workspace-top">
+            <div class="window-dots">
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+            <strong>YatCC Workspace</strong>
+            <span class="demo-badge">交互沙盒</span>
+            <div class="workspace-tools">
+              <span id="saved-state">仅保存在本机</span>
+              <button
+                id="reset"
+                class="icon-button"
+                title="重置体验"
+                aria-label="重置体验"
+              ></button>
+            </div>
+          </div>
+          <div class="workspace-body">
+            <aside class="sidebar">
+              <div class="project-identity">
+                <span class="project-avatar" id="avatar">Y</span>
+                <div>
+                  <strong id="project-label">你的新项目</strong>
+                  <small id="user-label">访客体验空间</small>
+                </div>
+              </div>
+              <ol id="step-nav" aria-label="体验步骤"></ol>
+              <div class="sidebar-bottom">
+                <div class="progress-label">
+                  <span>体验进度</span>
+                  <b id="progress-text">0 / 6</b>
+                </div>
+                <div class="progress-track"><div id="overall-progress"></div></div>
+                <button class="mode-toggle" id="mode-toggle">切换自由探索</button>
+              </div>
+            </aside>
+            <div class="main-stage">
+              <div class="guide" id="guide">
+                <span class="guide-icon">✦</span>
+                <div>
+                  <strong id="guide-title"></strong>
+                  <p id="guide-text"></p>
+                </div>
+                <button id="guide-toggle" class="icon-button" aria-label="收起操作引导">−</button>
+              </div>
+              <div id="stage" tabindex="-1"></div>
+              <div class="stage-footer">
+                <span id="stage-context"></span>
+                <div>
+                  <button id="back" class="button subtle">上一步</button>
+                  <button id="next" class="button primary">继续</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="workspace-status">
+            <span>
+              <i class="status-light"></i>
+              LOCAL DEMO
+            </span>
+            <span id="status-context">真实操作反馈，模拟服务执行</span>
+            <button id="demo-help">演示说明</button>
+          </div>
+        </div>
+      </section>
+      <section id="try-more" class="try-more wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">TRY SOMETHING DIFFERENT</div>
+            <h2>再试一项操作</h2>
+          </div>
+          <p>
+            从这里进入相关步骤
+            <br />
+            观察配置、状态和结果如何变化
+          </p>
+        </div>
+        <div class="exploration-grid" id="exploration-grid"></div>
+        <details class="technical-notes">
+          <summary>这些操作与 YatCC 的技术组件有什么关系</summary>
+          <p>以下仅说明操作对应的职责，本页使用浏览器模拟服务调用</p>
+          <dl>
+            <div>
+              <dt>选择模型与预算</dt>
+              <dd>对应 AI Hub 的模型接入与用量管理，gLLM 是可接入的自研推理后端</dd>
+            </div>
+            <div>
+              <dt>确认计划与恢复运行</dt>
+              <dd>
+                对应 Agent Harness 的任务决策与工具使用，以及 Flow Engine 的步骤、状态和恢复管理
+              </dd>
+            </div>
+            <div>
+              <dt>选择环境与查看执行</dt>
+              <dd>对应 OL Lab 的开发环境、工具链与算力执行支撑</dd>
+            </div>
+            <div>
+              <dt>导入数据与导出产物</dt>
+              <dd>对应 DT Fab 的数据接入与项目产物组织方向</dd>
+            </div>
+          </dl>
+          <a href="https://yatcc-ai.com/about/#foundation" target="_blank" rel="noopener">
+            查看平台技术底座介绍
+          </a>
+        </details>
+      </section>
+      <section class="closing wrap">
+        <div class="closing-glow"></div>
+        <div class="eyebrow">BEYOND THE DEMO</div>
+        <h2>体验之后，了解真实的 YatCC</h2>
+        <p>
+          平台定位、示范场景、研究实践与最新进展
+          <br />
+          在 About 页集中介绍
+        </p>
+        <a
+          class="button primary large"
+          href="https://yatcc-ai.com/about/"
+          target="_blank"
+          rel="noopener"
+        >
+          了解平台与应用场景
+        </a>
+        <button id="restart-bottom" class="button text-button">再体验一次</button>
+      </section>
+    </main>
+    <footer class="footer wrap">
+      <a class="brand" href="#">
+        <span class="brand-mark">y</span>
+        YatCC
+      </a>
+      <p>
+        YatCC · 产品交互导览
+        <br />
+        本页不提供真实登录、模型推理、算力执行或团队授权
+      </p>
+      <a href="https://yatcc-ai.com/about/" target="_blank" rel="noopener">关于 YatCC</a>
+    </footer>
+    <dialog id="modal">
+      <div class="modal-top">
+        <span class="eyebrow" id="modal-kicker">YATCC EXPERIENCE</span>
+        <button id="close-modal" class="icon-button" aria-label="关闭">×</button>
+      </div>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <div id="modal-actions"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
